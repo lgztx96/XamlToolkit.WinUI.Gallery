@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.SwitchPresenterLayoutExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:XamlToolkit.WinUI"
+    mc:Ignorable="d">
+
+    <StackPanel>
+        <ComboBox
+            x:Name="Lookup"
+            Margin="0,0,0,8"
+            Header="Look up reservation"
+            SelectedIndex="0">
+            <x:String>Select an option</x:String>
+            <x:String>Confirmation Code</x:String>
+            <x:String>E-ticket number</x:String>
+            <x:String>Mileage Plan number</x:String>
+        </ComboBox>
+
+        <!--  SwitchPresenter binds to a value and only displays the Case with the matching Value  -->
+        <ctk:SwitchPresenter Value="{x:Bind Lookup.SelectedItem, Mode=OneWay}">
+            <ctk:Case Value="Confirmation Code">
+                <StackPanel>
+                    <TextBox
+                        x:Name="ConfirmationCodeValidator"
+                        ui:TextBoxExtensions.Regex="^[a-zA-Z]{6}$"
+                        Header="Confirmation code"
+                        PlaceholderText="6 letters" />
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="Is valid:" />
+                        <TextBlock FontWeight="SemiBold" Text="{x:Bind ConfirmationCodeValidator.(ui:TextBoxExtensions.IsValid), Mode=OneWay}" />
+                    </StackPanel>
+                </StackPanel>
+            </ctk:Case>
+            <ctk:Case Value="E-ticket number">
+                <StackPanel>
+                    <TextBox
+                        x:Name="TicketValidator"
+                        ui:TextBoxExtensions.Regex="(^\d{10}$)|(^\d{13}$)"
+                        Header="E-ticket number"
+                        PlaceholderText="10 or 13 numbers" />
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="Is valid:" />
+                        <TextBlock FontWeight="SemiBold" Text="{x:Bind TicketValidator.(ui:TextBoxExtensions.IsValid), Mode=OneWay}" />
+                    </StackPanel>
+                </StackPanel>
+            </ctk:Case>
+            <ctk:Case Value="Mileage Plan number">
+                <TextBox Header="Mileage Plan #" PlaceholderText="Mileage Plan #" />
+            </ctk:Case>
+            <!--  You can also provide a default case if no match is found  -->
+            <ctk:Case IsDefault="True">
+                <TextBlock Text="Please select a way to lookup your reservation above..." />
+            </ctk:Case>
+        </ctk:SwitchPresenter>
+    </StackPanel>
+</UserControl>

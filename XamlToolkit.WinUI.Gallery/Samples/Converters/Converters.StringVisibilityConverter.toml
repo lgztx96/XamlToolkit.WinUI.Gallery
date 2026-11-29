@@ -1,0 +1,34 @@
+title = "StringVisibilityConverter"
+
+description = """
+Converts a string value into a `Visibility` value (`Collapsed` if the value is `null` or empty). `ConverterParameter=True` inverts the logic.
+
+Type into the box to hide the message.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Converters"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Converters"
+name = "XamlToolkit.WinUI.Converters.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<converters:StringVisibilityConverter x:Key="StringVisibilityConverter" />
+
+<TextBlock Text="This text is visible when the input TextBox is empty"
+           Visibility="{x:Bind MyTextStringValue, Mode=OneWay, Converter={StaticResource StringVisibilityConverter}, ConverterParameter=True}" />
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Converters
+{
+    [webhosthidden]
+    [default_interface]
+    runtimeclass StringVisibilityConverter : XamlToolkit.WinUI.Converters.EmptyStringToObjectConverter
+    {
+        StringVisibilityConverter();
+    }
+}
+"""

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.SettingsExpanderBasicExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ctk:SettingsExpander
+        VerticalAlignment="Top"
+        Description="The SettingsExpander has the same properties as a Card, and you can set SettingsCard as part of the Items collection."
+        Header="SettingsExpander"
+        IsEnabled="{x:Bind IsCardEnabled, Mode=OneWay}"
+        IsExpanded="{x:Bind IsCardExpanded, Mode=OneWay}">
+        <ctk:SettingsExpander.HeaderIcon>
+            <FontIcon Glyph="&#xE91B;" />
+        </ctk:SettingsExpander.HeaderIcon>
+
+        <ComboBox SelectedIndex="0">
+            <ComboBoxItem Content="Option 1" />
+            <ComboBoxItem Content="Option 2" />
+            <ComboBoxItem Content="Option 3" />
+        </ComboBox>
+
+        <ctk:SettingsExpander.Items>
+            <ctk:SettingsCard Header="A basic SettingsCard within an SettingsExpander">
+                <Button Content="Button" />
+            </ctk:SettingsCard>
+
+            <ctk:SettingsCard
+                Description="SettingsCard within an Expander can be made clickable too!"
+                Header="This item can be clicked"
+                IsClickEnabled="True" />
+
+            <ctk:SettingsCard ContentAlignment="Left">
+                <CheckBox Content="Here the ContentAlignment is set to Left. This is great for e.g. CheckBoxes or RadioButtons." />
+            </ctk:SettingsCard>
+
+            <ctk:SettingsCard
+                HorizontalContentAlignment="Left"
+                ContentAlignment="Vertical"
+                Description="You can also align your content vertically. Make sure to set the HorizontalAlignment to Left when you do!"
+                Header="Vertically aligned">
+                <GridView SelectedIndex="1">
+                    <GridViewItem>
+                        <Border
+                            Width="64"
+                            Height="64"
+                            Background="#0078D4"
+                            CornerRadius="4" />
+                    </GridViewItem>
+                    <GridViewItem>
+                        <Border
+                            Width="64"
+                            Height="64"
+                            Background="#005EB7"
+                            CornerRadius="4" />
+                    </GridViewItem>
+                    <GridViewItem>
+                        <Border
+                            Width="64"
+                            Height="64"
+                            Background="#003D92"
+                            CornerRadius="4" />
+                    </GridViewItem>
+                    <GridViewItem>
+                        <Border
+                            Width="64"
+                            Height="64"
+                            Background="#001968"
+                            CornerRadius="4" />
+                    </GridViewItem>
+                </GridView>
+            </ctk:SettingsCard>
+
+            <ctk:SettingsCard Description="You can override the Left indention of a SettingsCard by overriding the SettingsCardLeftIndention" Header="Customization">
+                <ctk:SettingsCard.Resources>
+                    <x:Double x:Key="SettingsCardLeftIndention">40</x:Double>
+                </ctk:SettingsCard.Resources>
+            </ctk:SettingsCard>
+        </ctk:SettingsExpander.Items>
+    </ctk:SettingsExpander>
+</UserControl>

@@ -1,0 +1,65 @@
+description = """
+Acrylic is a type of brush that creates a translucent texture. You can apply acrylic to app surfaces to add depth and help establish a visual hierarchy.
+
+This sample applies an `AcrylicBrush` with a custom `BlurAmount`, `TintColor` and `TintOpacity`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Border.Background>
+    <media:AcrylicBrush BlurAmount="15" TintColor="Black" TintOpacity=".6" />
+</Border.Background>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Media
+{
+    [webhosthidden]
+    runtimeclass AcrylicBrush : XamlCompositionEffectBrushBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AcrylicBrush"/> class.
+        /// </summary>
+        AcrylicBrush();
+
+        /// <summary>
+        /// Gets or sets the blur amount for the effect (must be a positive value)
+        /// </summary>
+        Double BlurAmount;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty BlurAmountProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the tint for the effect
+        /// </summary>
+        Windows.UI.Color TintColor;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TintColorProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the tint opacity factor for the effect (default is 0.5, must be in the [0, 1] range)
+        /// </summary>
+        Double TintOpacity;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TintOpacityProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the <see cref="Uri"/> for the texture to use
+        /// </summary>
+        Windows.Foundation.Uri TextureUri;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TextureUriProperty{ get; };
+    };
+}
+"""

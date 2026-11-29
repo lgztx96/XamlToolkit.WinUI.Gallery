@@ -1,0 +1,85 @@
+description = """
+A custom action implements IAction and runs when triggered. ContentDialogPopUpAction shows a ContentDialog when the button is clicked.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<StackPanel MinHeight="240" Spacing="12">
+    <TextBlock Text="Click the button to show a ContentDialog via a custom action." />
+    <Button
+        x:Name="ShowDialogButton"
+        HorizontalAlignment="Stretch"
+        Content="Show dialog">
+        <Interactivity:Interaction.Behaviors>
+            <Interactivity:EventTriggerBehavior EventName="Click">
+                <local:ContentDialogPopUpAction />
+            </Interactivity:EventTriggerBehavior>
+        </Interactivity:Interaction.Behaviors>
+    </Button>
+</StackPanel>
+"""
+
+csharp = """
+public sealed partial class ContentDialogPopUpAction : DependencyObject, IAction
+{
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
+    public object Execute(object sender, object parameter)
+    {
+        var dialog = new ContentDialog
+        {
+            Title = "Custom action",
+            Content = "This dialog was shown by a custom IAction implementation (ContentDialogPopUpAction).",
+            CloseButtonText = "OK",
+        };
+
+        if (sender is UIElement element && element.XamlRoot is not null)
+        {
+            dialog.XamlRoot = element.XamlRoot;
+        }
+
+        _ = dialog.ShowAsync();
+        return null!;
+    }
+}
+"""
+
+cpp = """
+#include <winrt/XamlToolkit.WinUI.Interactivity.h>
+
+using namespace winrt::XamlToolkit::WinUI::Interactivity;
+
+// The app's own IAction (ContentDialogPopUpAction) attaches like any built-in action.
+EventTriggerBehavior trigger;
+trigger.EventName(L"Click");
+trigger.Actions().Append(contentDialogPopUpAction);
+
+Interaction::GetBehaviors(showDialogButton).Append(trigger);
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    /// <summary>
+    /// Interface implemented by all custom actions.
+    /// </summary>
+    [webhosthidden]
+    interface IAction
+    {
+        /// <summary>
+        /// Executes the action.
+        /// </summary>
+        /// <param name="sender">The object that is passed to the action by the behavior. Generally this is IBehavior.AssociatedObject or a target object.</param>
+        /// <param name="parameter">The value of this parameter is determined by the caller.</param>
+        /// <remarks> An example of parameter usage is EventTriggerBehavior, which passes the EventArgs as a parameter to its actions.</remarks>
+        /// <returns>Returns the result of the action.</returns>
+        Object Execute(Object sender, Object parameter);
+    }
+}
+"""

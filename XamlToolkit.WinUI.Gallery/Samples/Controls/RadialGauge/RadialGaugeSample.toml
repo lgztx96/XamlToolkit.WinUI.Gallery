@@ -1,0 +1,172 @@
+description = """
+The **RadialGauge** control displays a value in a certain range using a needle on a circular face. It makes data visualizations and dashboards more engaging with rich style and interactivity — ideal for clocks, industrial panels, automotive dashboards, and aircraft cockpits.
+
+The gauge supports animated transitions between configuration states: the needle, needle position, scale range, color range, and more all animate smoothly as they redraw.
+
+Set `IsInteractive` to let the user drag the needle to change `Value`. The scale span is controlled by `MinAngle`/`MaxAngle`, and every visual element (needle, ticks, scale) is independently configurable.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/RadialGauge"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<ctk:RadialGauge
+    Width="300"
+    Height="300"
+    HorizontalAlignment="Center"
+    IsEnabled="True"
+    IsInteractive="True"
+    MaxAngle="150"
+    Maximum="240"
+    MinAngle="-150"
+    Minimum="0"
+    NeedleLength="60"
+    NeedleWidth="4"
+    ScalePadding="0"
+    ScaleTickWidth="0"
+    ScaleWidth="12"
+    StepSize="30"
+    TickLength="6"
+    TickPadding="24"
+    TickSpacing="15"
+    TickWidth="2"
+    Value="120" />
+"""
+
+cpp = """
+#include <winrt/XamlToolkit.WinUI.Controls.h>
+
+using namespace winrt::XamlToolkit::WinUI::Controls;
+
+RadialGauge gauge;
+gauge.Minimum(0.0);
+gauge.Maximum(240.0);
+gauge.Value(120.0);
+gauge.MinAngle(-150);
+gauge.MaxAngle(150);
+gauge.IsInteractive(true);
+gauge.TickSpacing(15);
+gauge.StepSize(30.0);
+gauge.ValueStringFormat(L"{}");
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass RadialGauge : Microsoft.UI.Xaml.Controls.Primitives.RangeBase
+    {
+        RadialGauge();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsInteractiveProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleWidthProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty StepSizeProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty NeedleBrushProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty NeedleBorderBrushProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty UnitProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TrailBrushProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleBrushProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleTickBrushProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TickBrushProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ValueStringFormatProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty NeedleLengthProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty NeedleBorderThicknessProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty NeedleWidthProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ScalePaddingProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleTickWidthProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleTickLengthProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleTickCornerRadiusProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TickSpacingProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TickWidthProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TickLengthProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TickPaddingProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TickCornerRadiusProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty MinAngleProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty MaxAngleProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ValueAngleProperty{ get; };
+
+        Boolean IsInteractive;
+        Double ScaleWidth;
+        Double StepSize;
+        Microsoft.UI.Xaml.Media.SolidColorBrush NeedleBrush;
+        Microsoft.UI.Xaml.Media.SolidColorBrush NeedleBorderBrush;
+        String Unit;
+        Microsoft.UI.Xaml.Media.Brush TrailBrush;
+        Microsoft.UI.Xaml.Media.Brush ScaleBrush;
+        Microsoft.UI.Xaml.Media.SolidColorBrush ScaleTickBrush;
+        Microsoft.UI.Xaml.Media.SolidColorBrush TickBrush;
+        String ValueStringFormat;
+        Int32 TickSpacing;
+        Double NeedleLength;
+        Double NeedleBorderThickness;
+        Double NeedleWidth;
+        Double ScalePadding;
+        Double TickPadding;
+        Double ScaleTickWidth;
+        Double ScaleTickLength;
+        Double TickLength;
+        Double TickWidth;
+        Double ScaleTickCornerRadius;
+        Double TickCornerRadius;
+        Int32 MinAngle;
+        Int32 MaxAngle;
+        Double ValueAngle;
+    }
+}
+"""

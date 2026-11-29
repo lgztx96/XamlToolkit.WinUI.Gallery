@@ -1,0 +1,60 @@
+title = "HeaderedItemsControl"
+
+description = '''
+The `StickyHeaderBehavior` can also keep a `HeaderedItemsControl` header pinned while its items scroll inside a `ScrollViewer`.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ScrollViewer Height="300" VerticalAlignment="Top">
+    <ctk:HeaderedItemsControl>
+        <ctk:HeaderedItemsControl.Header>
+            <Grid MinHeight="100" Background="{ThemeResource AccentFillColorDefaultBrush}">
+                <interactivity:Interaction.Behaviors>
+                    <behaviors:StickyHeaderBehavior />
+                </interactivity:Interaction.Behaviors>
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Text="HeaderedItemsControl header" />
+            </Grid>
+        </ctk:HeaderedItemsControl.Header>
+        <ctk:HeaderedItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+                <Grid MinHeight="25" Margin="10">
+                    <TextBlock VerticalAlignment="Center" Text="{x:Bind}" />
+                </Grid>
+            </DataTemplate>
+        </ctk:HeaderedItemsControl.ItemTemplate>
+        <ctk:HeaderedItemsControl.Items>
+            <x:String>One</x:String>
+            <x:String>Two</x:String>
+            <x:String>Three</x:String>
+        </ctk:HeaderedItemsControl.Items>
+    </ctk:HeaderedItemsControl>
+</ScrollViewer>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Behaviors
+{
+    [webhosthidden]
+    runtimeclass StickyHeaderBehavior : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IBehavior
+    {
+        StickyHeaderBehavior();
+
+        /// <summary>
+        /// Show the header
+        /// </summary>
+        void Show();
+    }
+}
+"""

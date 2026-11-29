@@ -1,0 +1,90 @@
+description = """
+`OpacityMaskView` applies an `OpacityMask` to its content. Any `UIElement` can serve as the mask: the alpha
+channel of each pixel controls how much of the content shows through. The examples above use a radial
+gradient, a linear gradient, and text as masks.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/OpacityMaskView"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<StackPanel Spacing="12">
+    <labs:OpacityMaskView>
+        <labs:OpacityMaskView.OpacityMask>
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Offset="0" Color="White" />
+                        <GradientStop Offset="1" Color="Transparent" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </labs:OpacityMaskView.OpacityMask>
+        <Button Content="Hello Windows Community Toolkit" />
+    </labs:OpacityMaskView>
+    <labs:OpacityMaskView>
+        <labs:OpacityMaskView.OpacityMask>
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="White" />
+                        <GradientStop Offset="0.6" Color="Transparent" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </labs:OpacityMaskView.OpacityMask>
+        <Border
+            Width="96"
+            Height="96"
+            BorderBrush="Red"
+            BorderThickness="1"
+            CornerRadius="12">
+            <Image Source="ms-appx:///Assets/Owl3.jpg" />
+        </Border>
+    </labs:OpacityMaskView>
+    <labs:OpacityMaskView>
+        <labs:OpacityMaskView.OpacityMask>
+            <Rectangle>
+                <Rectangle.Fill>
+                    <media:RadialGradientBrush>
+                        <GradientStop Offset="0.2" Color="Transparent" />
+                        <GradientStop Offset="0.8" Color="White" />
+                        <GradientStop Offset="0.8" Color="Transparent" />
+                        <GradientStop Offset="0.9" Color="Transparent" />
+                        <GradientStop Offset="0.9" Color="White" />
+                    </media:RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </labs:OpacityMaskView.OpacityMask>
+        <Border
+            Width="96"
+            Height="96"
+            BorderBrush="Green"
+            BorderThickness="1"
+            CornerRadius="12">
+            <Image Source="ms-appx:///Assets/Owl3.jpg" />
+        </Border>
+    </labs:OpacityMaskView>
+</StackPanel>
+"""
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    runtimeclass OpacityMaskView : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+        OpacityMaskView();
+
+        Microsoft.UI.Xaml.UIElement OpacityMask;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty OpacityMaskProperty{ get; };
+    }
+}
+"""

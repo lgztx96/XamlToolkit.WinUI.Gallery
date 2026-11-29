@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Interactivity.PlaySoundActionExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Interactivity="using:XamlToolkit.WinUI.Interactivity"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:helper="using:XamlToolkit.WinUI.Gallery.Helpers"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <StackPanel MinHeight="240" Spacing="12">
+        <TextBlock Text="Click a button to play a sound." />
+
+        <Button
+            x:Name="PlayDingButton"
+            HorizontalAlignment="Stretch"
+            Content="Play Ding">
+            <Interactivity:Interaction.Behaviors>
+                <Interactivity:EventTriggerBehavior EventName="Click">
+                    <Interactivity:PlaySoundAction Source="{x:Bind helper:AssetHelper.ConvertAssetPath('ms-appx:///Assets/Ding.mp3')}" Volume="1" />
+                </Interactivity:EventTriggerBehavior>
+            </Interactivity:Interaction.Behaviors>
+        </Button>
+
+        <Button
+            x:Name="PlayCheerButton"
+            HorizontalAlignment="Stretch"
+            Content="Play Cheer">
+            <Interactivity:Interaction.Behaviors>
+                <Interactivity:EventTriggerBehavior EventName="Click">
+                    <Interactivity:PlaySoundAction Source="{x:Bind helper:AssetHelper.ConvertAssetPath('ms-appx:///Assets/Cheer.mp3')}" Volume="0.6" />
+                </Interactivity:EventTriggerBehavior>
+            </Interactivity:Interaction.Behaviors>
+        </Button>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,63 @@
+description = """
+GoToStateAction transitions a FrameworkElement to a specified VisualState when triggered. Toggling the check box moves the button between its Normal and Disabled visual states.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid MinHeight="240">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Button
+        x:Name="StateButton"
+        Margin="0,0,0,12"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch"
+        Content="Sample button" />
+
+    <CheckBox
+        x:Name="DisableCheckBox"
+        Grid.Row="1"
+        HorizontalAlignment="Center"
+        Content="Disabled visual state">
+        <Interactivity:Interaction.Behaviors>
+            <Interactivity:DataTriggerBehavior Binding="{x:Bind DisableCheckBox.IsChecked, Mode=OneWay}" Value="True">
+                <Interactivity:GoToStateAction StateName="Disabled" TargetObject="{x:Bind StateButton}" />
+            </Interactivity:DataTriggerBehavior>
+        </Interactivity:Interaction.Behaviors>
+    </CheckBox>
+</Grid>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    [webhosthidden]
+    runtimeclass GoToStateAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
+    {
+        GoToStateAction();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty UseTransitionsProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty StateNameProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetObjectProperty{ get; };
+
+        Boolean UseTransitions;
+        String StateName;
+        Microsoft.UI.Xaml.FrameworkElement TargetObject;
+    }
+}
+"""

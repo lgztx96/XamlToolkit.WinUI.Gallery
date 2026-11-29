@@ -1,0 +1,60 @@
+description = """
+A brush that blends the provided image with whatever is behind it in the application using the provided blend mode. The `Mode` property specifies how the image is blended with the backdrop.
+
+This sample blends a T-Rex image using the `ColorDodge` mode.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Border.Background>
+    <media:ImageBlendBrush
+        Mode="ColorDodge"
+        Source="ms-appx:///Assets/BrushAssets/Trex.png"
+        Stretch="None" />
+</Border.Background>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Media
+{
+    [webhosthidden]
+    runtimeclass ImageBlendBrush : Microsoft.UI.Xaml.Media.XamlCompositionBrushBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImageBlendBrush"/> class.
+        /// </summary>
+        ImageBlendBrush();
+
+        /// <summary>
+        /// Gets or sets the <see cref="ImageSource"/> source of the image to composite.
+        /// </summary>
+        Microsoft.UI.Xaml.Media.ImageSource Source;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets how to stretch the image within the brush.
+        /// </summary>
+        Microsoft.UI.Xaml.Media.Stretch Stretch;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty StretchProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets how to blend the image with the backdrop.
+        /// </summary>
+        ImageBlendMode Mode;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ModeProperty{ get; };
+    };
+}
+"""

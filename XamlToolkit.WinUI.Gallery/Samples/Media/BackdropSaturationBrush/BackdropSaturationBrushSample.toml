@@ -1,0 +1,41 @@
+description = """
+A brush that can increase or decrease the saturation of the brush's background in the application. The `Saturation` property specifies a double value from 0.0 (monochrome) to 1.0 (fully saturated).
+
+This sample desaturates the background to `0.2`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Border.Background>
+    <media:BackdropSaturationBrush Saturation=".2" />
+</Border.Background>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Media
+{
+    [webhosthidden]
+    runtimeclass BackdropSaturationBrush : XamlCompositionEffectBrushBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BackdropSaturationBrush"/> class.
+        /// </summary>
+        BackdropSaturationBrush();
+
+        /// <summary>
+        /// Gets or sets the saturation amount.
+        /// </summary>
+        Double Saturation;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty SaturationProperty{ get; };
+    };
+}
+"""

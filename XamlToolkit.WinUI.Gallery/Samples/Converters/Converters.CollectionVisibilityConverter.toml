@@ -1,0 +1,44 @@
+title = "CollectionVisibilityConverter"
+
+description = """
+Converts a collection size into a `Visibility` enumeration (`Collapsed` if the collection is empty or null). `ConverterParameter=True` inverts the logic.
+
+Note: this converter only checks the initial state of a collection and does not detect updates. For that scenario, an `IsNullOrEmptyStateTrigger` is more appropriate.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Converters"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Converters"
+name = "XamlToolkit.WinUI.Converters.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<converters:CollectionVisibilityConverter x:Key="CollectionVisibilityConverter" />
+
+<TextBlock
+    HorizontalAlignment="Center"
+    TextAlignment="Center"
+    Visibility="{x:Bind EmptyCollection, Mode=OneWay, Converter={StaticResource CollectionVisibilityConverter}, ConverterParameter=True}">
+    <Run FontWeight="SemiBold" Text="All done for the day" />
+    <LineBreak />
+    <Run Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Enjoy your empty inbox" />
+</TextBlock>
+'''
+
+csharp = '''
+public ObservableCollection<string> EmptyCollection { get; } = [];
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Converters
+{
+    [webhosthidden]
+    [default_interface]
+    runtimeclass CollectionVisibilityConverter : XamlToolkit.WinUI.Converters.EmptyCollectionToObjectConverter
+    {
+        CollectionVisibilityConverter();
+    }
+}
+"""

@@ -1,0 +1,55 @@
+title = "Aspect ratio"
+
+description = '''
+The most common use-case for the `ConstrainedBox` is to maintain the aspect ratio of its content.
+The `AspectRatio` property accepts either a colon-separated value (e.g. `"16:9"`) or a double value.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/ConstrainedBox"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:ConstrainedBox x:Name="ConstrainedBox" VerticalAlignment="Top" AspectRatio="16:3">
+    <Border Background="{ThemeResource AccentFillColorDefaultBrush}" />
+</ctk:ConstrainedBox>
+'''
+
+csharp = '''
+ConstrainedBox.AspectRatio = AspectRatio.ConvertToAspectRatio("16:3");
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass ConstrainedBox : Microsoft.UI.Xaml.Controls.ContentPresenter
+    {
+        ConstrainedBox();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleXProperty{ get; };
+        Double ScaleX;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ScaleYProperty{ get; };
+        Double ScaleY;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty MultipleXProperty{ get; };
+        Int32 MultipleX;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty MultipleYProperty{ get; };
+        Int32 MultipleY;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AspectRatioProperty{ get; };
+        AspectRatio AspectRatio;
+    }
+}
+"""

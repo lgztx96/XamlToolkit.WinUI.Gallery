@@ -1,0 +1,80 @@
+title = "Dragging Settings Cards"
+
+description = """
+A list of `SettingsCard` / `SettingsExpander` items can be reordered with a drag-handle UI. Enable `CanDragItems`, `CanReorderItems` and `AllowDrop` on the `ListView`, set `SelectionMode="None"`, and use a dedicated drag handle area so it does not conflict with the Settings control interactions.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/SettingsControls"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ListView
+    AllowDrop="True"
+    CanDragItems="True"
+    CanReorderItems="True"
+    ItemsSource="{x:Bind MyDataSet}"
+    SelectionMode="None">
+    <ListView.ItemTemplate>
+        <DataTemplate x:DataType="sc:ExpandedCardInfo">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <!--  Provide a custom area that can be manipulated by the user, this could be before or after the card.  -->
+                <Border
+                    Width="36"
+                    Height="75"
+                    Margin="1,1,1,1"
+                    VerticalAlignment="Top"
+                    Background="Transparent"
+                    CornerRadius="{ThemeResource ControlCornerRadius}">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontFamily="Segoe UI Symbol"
+                        FontSize="20"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        Text="&#x283F;" />
+                </Border>
+                <ctk:SettingsExpander
+                    Grid.Column="1"
+                    Description="{x:Bind Info}"
+                    Header="{x:Bind Name}"
+                    IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}">
+                    <ToggleSwitch
+                        IsOn="{x:Bind IsExpanded, Mode=TwoWay}"
+                        OffContent="Off"
+                        OnContent="On" />
+                    <ctk:SettingsExpander.Items>
+                        <ctk:SettingsCard Header="{x:Bind LinkDescription}">
+                            <HyperlinkButton Content="{x:Bind Url}" NavigateUri="{x:Bind Url}" />
+                        </ctk:SettingsCard>
+                    </ctk:SettingsExpander.Items>
+                </ctk:SettingsExpander>
+            </Grid>
+        </DataTemplate>
+    </ListView.ItemTemplate>
+</ListView>
+'''
+
+csharp = '''
+public partial class ExpandedCardInfo : ObservableObject
+{
+    public string Name { get; set; } = string.Empty;
+
+    public string Info { get; set; } = string.Empty;
+
+    public string LinkDescription { get; set; } = string.Empty;
+
+    public Uri Url { get; set; } = new("https://microsoft.com/");
+
+    [ObservableProperty]
+    public partial bool IsExpanded { get; set; }
+}
+'''

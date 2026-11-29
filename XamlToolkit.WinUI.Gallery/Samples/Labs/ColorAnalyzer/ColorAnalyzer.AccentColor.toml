@@ -1,0 +1,62 @@
+title = "Accent colors"
+
+description = """
+Points a `ColorPaletteSampler` at an image through a `UIColorSource` and attaches an
+`AccentColorPaletteSelector` to pull out the colors that stand out most. The swatches and gradient
+bind to each `SelectedColors` entry, and `ContrastHelper.Opponent` flips the label text so it stays
+readable. The palette is recomputed when the image finishes loading.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/ColorAnalyzer"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:ColorPaletteSampler x:Name="Sampler">
+    <labs:ColorPaletteSampler.Source>
+        <labs:UIColorSource Source="{x:Bind SampledImage}" />
+    </labs:ColorPaletteSampler.Source>
+    <labs:AccentColorPaletteSelector x:Name="AccentPalette" MinColorCount="3" />
+</labs:ColorPaletteSampler>
+
+<SolidColorBrush Color="{x:Bind AccentPalette.SelectedColors[0], FallbackValue=Transparent, Mode=OneWay}" />
+'''
+
+csharp = '''
+private void SampledImage_ImageOpened(object sender, RoutedEventArgs e)
+{
+    Sampler.UpdatePalette();
+}
+'''
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    [contentproperty("PaletteSelectors")]
+    runtimeclass ColorPaletteSampler : Microsoft.UI.Xaml.DependencyObject
+    {
+        ColorPaletteSampler();
+
+        void UpdatePalette();
+
+        Windows.Foundation.IAsyncAction UpdatePaletteAsync();
+
+        event Windows.Foundation.EventHandler<Object> PaletteUpdated;
+
+        ColorSource Source;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
+
+        [noexcept]
+        Windows.Foundation.Collections.IVector<ColorPaletteSelector> PaletteSelectors;
+
+        Windows.Foundation.Collections.IVectorView<PaletteColor> Palette{ get; };
+    }
+}
+"""

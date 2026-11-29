@@ -1,0 +1,40 @@
+title = "Contrast on a TextBlock"
+
+description = """
+Applies the `ContrastHelper` attached properties to a `TextBlock`. `Opponent` receives the
+background color and either keeps the foreground or flips it to black/white so the contrast ratio
+stays above `MinRatio`. The computed `ContrastRatio` is read back from the first `TextBlock` into
+the second.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/ColorAnalyzer"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<TextBlock
+    x:Name="BoundTextBlock"
+    labs:ContrastHelper.MinRatio="{x:Bind MinRatio, Mode=OneWay}"
+    labs:ContrastHelper.Opponent="{x:Bind ConvertStringToColor(BackgroundColor), Mode=OneWay}"
+    FontSize="24"
+    Text="Contrast Ratio:">
+    <TextBlock.Foreground>
+        <SolidColorBrush Color="{x:Bind ConvertStringToColor(ForegroundColor), Mode=OneWay}" />
+    </TextBlock.Foreground>
+</TextBlock>
+
+<TextBlock
+    Margin="4,0,0,0"
+    labs:ContrastHelper.MinRatio="{x:Bind MinRatio, Mode=OneWay}"
+    labs:ContrastHelper.Opponent="{x:Bind ConvertStringToColor(BackgroundColor), Mode=OneWay}"
+    FontSize="24"
+    Text="{x:Bind BoundTextBlock.(labs:ContrastHelper.ContrastRatio), Mode=OneWay}">
+    <TextBlock.Foreground>
+        <SolidColorBrush Color="{x:Bind ConvertStringToColor(ForegroundColor), Mode=OneWay}" />
+    </TextBlock.Foreground>
+</TextBlock>
+'''

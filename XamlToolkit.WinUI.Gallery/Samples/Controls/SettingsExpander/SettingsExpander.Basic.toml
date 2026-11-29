@@ -1,0 +1,109 @@
+title = "SettingsExpander basics"
+
+description = """
+The **SettingsExpander** groups multiple `SettingsCard`s into a single collapsible group. It has the same properties as a card, plus an `Items` collection of additional settings.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/SettingsControls"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:SettingsExpander
+    Description="The SettingsExpander has the same properties as a Card, and you can set SettingsCard as part of the Items collection."
+    Header="SettingsExpander"
+    IsExpanded="True">
+    <ctk:SettingsExpander.HeaderIcon>
+        <FontIcon Glyph="&#xE91B;" />
+    </ctk:SettingsExpander.HeaderIcon>
+    <ComboBox SelectedIndex="0">
+        <ComboBoxItem Content="Option 1" />
+        <ComboBoxItem Content="Option 2" />
+        <ComboBoxItem Content="Option 3" />
+    </ComboBox>
+    <ctk:SettingsExpander.Items>
+        <ctk:SettingsCard Header="A basic SettingsCard within an SettingsExpander">
+            <Button Content="Button" />
+        </ctk:SettingsCard>
+        <ctk:SettingsCard
+            Description="SettingsCard within an Expander can be made clickable too!"
+            Header="This item can be clicked"
+            IsClickEnabled="True" />
+    </ctk:SettingsExpander.Items>
+</ctk:SettingsExpander>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    [contentproperty("Content")]
+    runtimeclass SettingsExpander : Microsoft.UI.Xaml.Controls.Control
+    {
+        SettingsExpander();
+
+        Object Content;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ContentProperty{ get; };
+
+        Object Header;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+
+        Object Description;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
+
+        Microsoft.UI.Xaml.Controls.IconElement HeaderIcon;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty HeaderIconProperty{ get; };
+
+        Microsoft.UI.Xaml.UIElement ItemsHeader;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemsHeaderProperty{ get; };
+
+        Microsoft.UI.Xaml.UIElement ItemsFooter;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemsFooterProperty{ get; };
+
+        Boolean IsExpanded;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsExpandedProperty{ get; };
+
+        Windows.Foundation.Collections.IVector<Object> Items;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemsProperty{ get; };
+
+        Object ItemsSource;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemsSourceProperty{ get; };
+
+        Object ItemTemplate;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemTemplateProperty{ get; };
+
+        Microsoft.UI.Xaml.Controls.StyleSelector ItemContainerStyleSelector;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemContainerStyleSelectorProperty{ get; };
+
+        event Windows.Foundation.EventHandler<Object> Expanded;
+
+        event Windows.Foundation.EventHandler<Object> Collapsed;
+    }
+}
+"""

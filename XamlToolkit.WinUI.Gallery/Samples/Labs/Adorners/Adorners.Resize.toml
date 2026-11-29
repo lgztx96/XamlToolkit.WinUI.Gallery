@@ -1,0 +1,29 @@
+title = "ResizeElementAdorner on a Canvas"
+
+description = """
+A `ResizeElementAdorner` adorner adds resize handles to a `Rectangle` placed on a `Canvas`. The
+adorner is overlaid on the element, so the element's layout and the `Canvas` position are untouched.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/Adorners"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<Canvas MinHeight="400" Margin="12">
+    <Rectangle
+        Canvas.Left="150"
+        Canvas.Top="150"
+        Width="200"
+        Height="100"
+        Fill="Red">
+        <labs:AdornerLayer.Xaml>
+            <labs:ResizeElementAdorner Visibility="{x:Bind IsAdornerVisible, Mode=OneWay}" />
+        </labs:AdornerLayer.Xaml>
+    </Rectangle>
+</Canvas>
+'''

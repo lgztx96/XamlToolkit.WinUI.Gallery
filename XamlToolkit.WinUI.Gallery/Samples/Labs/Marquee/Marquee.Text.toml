@@ -1,0 +1,97 @@
+title = "Text content"
+
+description = """
+Drives a text `Marquee` imperatively. Use the buttons to start, stop, pause and resume the animation while adjusting `Speed`, `Direction`, `Behavior` and `AutoPlay` from the options pane.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/Marquee"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:Marquee
+    x:Name="MarqueeControl"
+    AutoPlay="True"
+    Behavior="Ticker"
+    Content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    Direction="Left"
+    FontSize="18"
+    RepeatBehavior="Forever"
+    Speed="96" />
+
+<Button Click="StartMarquee_Click" Content="Start Marquee" />
+<Button Click="StopMarquee_Click" Content="Stop Marquee" />
+<Button Click="PauseMarquee_Click" Content="Pause Marquee" />
+<Button Click="ResumeMarquee_Click" Content="Resume Marquee" />
+'''
+
+csharp = '''
+private void StartMarquee_Click(object sender, RoutedEventArgs e) => MarqueeControl.StartMarquee();
+
+private void StopMarquee_Click(object sender, RoutedEventArgs e) => MarqueeControl.StopMarquee();
+
+private void PauseMarquee_Click(object sender, RoutedEventArgs e) => MarqueeControl.PauseMarquee();
+
+private void ResumeMarquee_Click(object sender, RoutedEventArgs e) => MarqueeControl.ResumeMarquee();
+'''
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    runtimeclass Marquee : Microsoft.UI.Xaml.Controls.ContentControl
+    {
+        Marquee();
+
+        void StartMarquee();
+
+        void RestartMarquee();
+
+        void ResumeMarquee();
+
+        void PauseMarquee();
+
+        void StopMarquee();
+
+        event Windows.Foundation.TypedEventHandler<Marquee, Object> MarqueeStarted;
+
+        event Windows.Foundation.TypedEventHandler<Marquee, Object> MarqueeStopped;
+
+        event Windows.Foundation.TypedEventHandler<Marquee, Object> MarqueeResumed;
+
+        event Windows.Foundation.TypedEventHandler<Marquee, Object> MarqueePaused;
+
+        event Windows.Foundation.TypedEventHandler<Marquee, Object> MarqueeCompleted;
+
+        Boolean AutoPlay;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AutoPlayProperty{ get; };
+
+        Double Speed;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty SpeedProperty{ get; };
+
+        Microsoft.UI.Xaml.Media.Animation.RepeatBehavior RepeatBehavior;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty RepeatBehaviorProperty{ get; };
+
+        MarqueeBehavior Behavior;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty BehaviorProperty{ get; };
+
+        MarqueeDirection Direction;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty DirectionProperty{ get; };
+    }
+}
+"""
+

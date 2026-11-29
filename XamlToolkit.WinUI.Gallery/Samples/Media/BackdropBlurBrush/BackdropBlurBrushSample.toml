@@ -1,0 +1,41 @@
+description = """
+A brush that blurs the background in the application.
+
+This sample applies a `BackdropBlurBrush` with `Amount="5.0"` to a border laid over an image.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Border.Background>
+    <media:BackdropBlurBrush Amount="5.0" />
+</Border.Background>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Media
+{
+    [webhosthidden]
+    runtimeclass BackdropBlurBrush : XamlCompositionEffectBrushBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BackdropBlurBrush"/> class.
+        /// </summary>
+        BackdropBlurBrush();
+
+        /// <summary>
+        /// Gets or sets the amount of gaussian blur to apply to the background.
+        /// </summary>
+        Double Amount;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AmountProperty{ get; };
+    };
+}
+"""

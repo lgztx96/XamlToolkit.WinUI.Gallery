@@ -1,0 +1,92 @@
+description = """
+A sample showing how to use a `RivePlayer` to drive a Rive state machine: bind `BoolInput` and
+`NumberInput` values to controls, and fire `TriggerInput` from code to move the state machine
+between states.
+"""
+
+source = "https://github.com/lgztx96/XamlToolkit.WinUI.Rive/tree/master/XamlToolkit.WinUI.Rive"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Rive"
+name = "XamlToolkit.WinUI.Rive"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<Grid>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+
+    <rive:RivePlayer
+        x:Name="RivePlayer"
+        Grid.Column="0"
+        Width="400"
+        Height="320"
+        Source="https://public.rive.app/community/runtime-files/2244-7248-animated-login-character.riv">
+        <rive:BoolInput Target="isChecking" Value="{x:Bind IsChecking.IsChecked, Mode=OneWay}" />
+        <rive:NumberInput Target="numLook" Value="{x:Bind NumLook.Value, Mode=OneWay}" />
+        <rive:BoolInput Target="isHandsUp" Value="{x:Bind IsHandsUp.IsChecked, Mode=OneWay}" />
+        <rive:TriggerInput x:Name="FailureTrigger" Target="trigFail" />
+        <rive:TriggerInput x:Name="SuccessTrigger" Target="trigSuccess" />
+    </rive:RivePlayer>
+
+    <StackPanel
+        Grid.Column="1"
+        MinWidth="240"
+        Padding="20,4,20,0"
+        VerticalAlignment="Top"
+        Spacing="10">
+        <CheckBox x:Name="IsChecking" Content="Looking" />
+        <Slider
+            x:Name="NumLook"
+            IsEnabled="{x:Bind (x:Boolean)IsChecking.IsChecked, Mode=OneWay}"
+            Maximum="100"
+            Minimum="0"
+            Value="0" />
+        <CheckBox x:Name="IsHandsUp" Content="Hands Up" />
+        <Button Click="FailureButton_Click" Content="Failure" />
+        <Button Click="SuccessButton_Click" Content="Success" />
+    </StackPanel>
+</Grid>
+'''
+
+csharp = '''
+private void FailureButton_Click(object sender, RoutedEventArgs e) => FailureTrigger.Fire();
+
+private void SuccessButton_Click(object sender, RoutedEventArgs e) => SuccessTrigger.Fire();
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Rive
+{
+    [contentproperty("StateMachineInputCollection")]
+    runtimeclass RivePlayer : Microsoft.UI.Xaml.Controls.Control
+    {
+        RivePlayer();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
+        String Source;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ArtboardProperty{ get; };
+        String Artboard;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty StateMachineProperty{ get; };
+        String StateMachine;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty StateMachineInputCollectionProperty{ get; };
+        StateMachineInputCollection StateMachineInputCollection;
+
+        void SetBool(String name, Boolean value);
+
+        void SetNumber(String name, Single value);
+
+        void FireTrigger(String name);
+    }
+}
+"""

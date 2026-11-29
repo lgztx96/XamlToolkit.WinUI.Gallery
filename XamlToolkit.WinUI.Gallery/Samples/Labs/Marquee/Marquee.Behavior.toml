@@ -1,0 +1,80 @@
+title = "Pointer-driven behavior"
+
+description = """
+Uses pointer events to trigger the `Marquee`: the first marquee starts on hover (and loops once with `RepeatBehavior="1x"`), while the second pauses on hover and resumes on leave. The second also shows hyperlink content via `ContentTemplate`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/Marquee"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:Marquee
+    x:Name="Loop1Marquee"
+    Background="Transparent"
+    Behavior="Ticker"
+    Content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    FontSize="18"
+    Speed="256" />
+
+<labs:Marquee
+    x:Name="MarqueeControl"
+    AutoPlay="True"
+    Background="Transparent"
+    Behavior="Looping"
+    FontSize="18"
+    Speed="96">
+    <labs:Marquee.ContentTemplate>
+        <DataTemplate>
+            <StackPanel Spacing="4">
+                <RichTextBlock>
+                    <Paragraph>
+                        <Run Text="Lorem ipsum dolor sit amet, " />
+                        <Hyperlink>consectetur adipiscing elit</Hyperlink>
+                        <Run Text=", sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. " />
+                        <Hyperlink>Ut enim ad minim veniam</Hyperlink>
+                        <Run Text=", quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." />
+                    </Paragraph>
+                </RichTextBlock>
+            </StackPanel>
+        </DataTemplate>
+    </labs:Marquee.ContentTemplate>
+</labs:Marquee>
+'''
+
+csharp = '''
+Loop1Marquee.RepeatBehavior = new RepeatBehavior(1);
+MarqueeControl.RepeatBehavior = new RepeatBehavior() { Type = RepeatBehaviorType.Forever };
+Loaded += MarqueeBehaviorExample_Loaded;
+Unloaded += MarqueeBehaviorExample_Unloaded;
+
+// Subscribed here rather than in the XAML: a handler added by the XAML parser is never removed again,
+// and a pointer handler left attached to the marquee keeps the sample alive. Wiring it in code allows
+// the symmetric unsubscribe on unload, and re-subscribing on load keeps a second visit working.
+private void MarqueeBehaviorExample_Loaded(object sender, RoutedEventArgs e)
+{
+    Loop1Marquee.PointerEntered -= Loop1Marquee_PointerEntered;
+    Loop1Marquee.PointerEntered += Loop1Marquee_PointerEntered;
+    MarqueeControl.PointerEntered -= MarqueeControl_PointerEntered;
+    MarqueeControl.PointerEntered += MarqueeControl_PointerEntered;
+    MarqueeControl.PointerExited -= MarqueeControl_PointerExited;
+    MarqueeControl.PointerExited += MarqueeControl_PointerExited;
+}
+
+private static void Loop1Marquee_PointerEntered(object sender, PointerRoutedEventArgs e) => (sender as Marquee).StartMarquee();
+
+private static void MarqueeControl_PointerEntered(object sender, PointerRoutedEventArgs e) => (sender as Marquee).PauseMarquee();
+
+private static void MarqueeControl_PointerExited(object sender, PointerRoutedEventArgs e) => (sender as Marquee).StartMarquee();
+
+private void MarqueeBehaviorExample_Unloaded(object sender, RoutedEventArgs e)
+{
+    Loop1Marquee.PointerEntered -= Loop1Marquee_PointerEntered;
+    MarqueeControl.PointerEntered -= MarqueeControl_PointerEntered;
+    MarqueeControl.PointerExited -= MarqueeControl_PointerExited;
+}
+'''

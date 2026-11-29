@@ -1,0 +1,42 @@
+title = "NavigateToUriAction"
+
+description = """
+The `NavigateToUriAction` opens the specified `NavigateUri` when the associated control is clicked, similar to a `HyperlinkButton`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Button Content="Click to navigate">
+    <interactivity:Interaction.Behaviors>
+        <interactivity:EventTriggerBehavior EventName="Click">
+            <behaviors:NavigateToUriAction NavigateUri="https://github.com/lgztx96/CommunityToolkit.WinUI" />
+        </interactivity:EventTriggerBehavior>
+    </interactivity:Interaction.Behaviors>
+</Button>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Behaviors
+{
+    [webhosthidden]
+    runtimeclass NavigateToUriAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
+    {
+        NavigateToUriAction();
+
+        /// <summary>
+        /// Gets or sets the Uniform Resource Identifier (URI) to navigate to when the object is clicked.
+        /// </summary>
+        Windows.Foundation.Uri NavigateUri;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty NavigateUriProperty { get; };
+    }
+}
+"""

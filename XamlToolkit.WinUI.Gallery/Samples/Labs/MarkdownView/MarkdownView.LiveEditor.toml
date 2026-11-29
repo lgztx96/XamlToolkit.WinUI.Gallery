@@ -1,0 +1,64 @@
+title = "Interactive live editor"
+
+description = """
+Type Markdown into the text box on the right and watch `MarkdownView` render it in real time on the left. The control's `Text` property is bound to the `TextBox`, so every keystroke re-parses and re-lays out the document. Math (LaTeX) and Mermaid diagrams are rendered by the Direct2D control as well.
+"""
+
+source = "https://github.com/lgztx96/XamlToolkit.WinUI.Markdown/tree/master/winui-markdown"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Markdown"
+name = "XamlToolkit.WinUI.Markdown"
+version = "0.1.2-alpha"
+
+[code]
+xaml = '''
+<TextBlock
+    Margin="0,0,0,12"
+    FontSize="16"
+    FontWeight="Bold"
+    Text="Try it live! Type in the text box below and see the markdown rendered in real-time:" />
+<Grid Height="420">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+    <md:MarkdownView
+        x:Name="MarkdownView"
+        Grid.Column="0"
+        Margin="0,0,6,0"
+        Text="{x:Bind MarkdownTextBox.Text, Mode=OneWay}" />
+    <TextBox
+        x:Name="MarkdownTextBox"
+        Grid.Column="1"
+        Margin="6,0,0,0"
+        AcceptsReturn="True"
+        PlaceholderText="Type your markdown here..."
+        ScrollViewer.VerticalScrollBarVisibility="Auto" />
+</Grid>
+'''
+
+csharp = '''
+MarkdownTextBox.Text = """
+    # Hello World
+
+    Try typing some **markdown** here!
+
+    - Item 1
+    - Item 2
+    - [ ] Task item
+
+    > This is a blockquote
+
+    Inline math $E = mc^2$ and a diagram:
+
+    ```mermaid
+    flowchart LR
+        A[Write] --> B[Render]
+    ```
+
+    ```csharp
+    Console.WriteLine("Hello, World!");
+    ```
+    """;
+'''

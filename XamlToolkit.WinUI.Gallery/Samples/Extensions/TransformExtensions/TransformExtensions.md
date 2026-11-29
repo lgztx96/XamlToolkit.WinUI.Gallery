@@ -1,0 +1,1 @@
+The Transform Extensions (`RotateTransformExtensions`, `ScaleTransformExtensions`, `SkewTransformExtensions`, and `TranslateTransformExtensions`) provide the ability to retrieve the Matrix of the transform.  This is similar to the `Value` property on the [System.Windows.Media.Transform](https://learn.microsoft.com/dotnet/api/system.windows.media.transform) class.

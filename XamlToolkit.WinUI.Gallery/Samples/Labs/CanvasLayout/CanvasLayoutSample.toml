@@ -1,0 +1,88 @@
+description = """
+`CanvasLayout` is a `VirtualizingLayout` for an `ItemsRepeater` that positions each item at the `Left`/`Top`
+coordinates supplied by its data. Items implement `ICanvasLayoutItem` (`Left`, `Top`, `Width`, `Height`,
+`IsInView`). Because layout is virtualized, items far off screen (such as those at `Top = 3500`) are only
+realized when scrolled into view.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/CanvasLayout"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<ItemsRepeater ItemsSource="{x:Bind Items}">
+    <ItemsRepeater.Layout>
+        <labs:CanvasLayout />
+    </ItemsRepeater.Layout>
+    <ItemsRepeater.ItemTemplate>
+        <DataTemplate x:DataType="local:CanvasItem">
+            <Border
+                Width="{x:Bind Width}"
+                Height="{x:Bind Height}"
+                Background="{ThemeResource AccentFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CircleElevationBorderBrush}"
+                BorderThickness="2"
+                CornerRadius="9999">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Style="{StaticResource BodyStrongTextBlockStyle}"
+                    Text="{x:Bind Text}" />
+            </Border>
+        </DataTemplate>
+    </ItemsRepeater.ItemTemplate>
+</ItemsRepeater>
+"""
+
+csharp = """
+public ObservableCollection<CanvasItem> Items { get; } = new()
+{
+    new() { Left = 100, Top = 50, Width = 100, Height = 100, Text = "Item 1" },
+    new() { Left = 400, Top = 250, Width = 200, Height = 200, Text = "Item 2" },
+    new() { Left = 200, Top = 500, Width = 100, Height = 100, Text = "Item 3" },
+    new() { Left = 1200, Top = 2500, Width = 100, Height = 100, Text = "Item 4" },
+    new() { Left = 2200, Top = 1500, Width = 100, Height = 100, Text = "Item 5" },
+    new() { Left = 1200, Top = 3500, Width = 100, Height = 100, Text = "Item 6" },
+};
+
+public partial class CanvasItem : ICanvasLayoutItem
+{
+    public int Left { get; set; }
+    public int Top { get; set; }
+    public int Width { get; set; }
+    public int Height { get; set; }
+    public bool IsInView { get; set; }
+    public string Text { get; set; } = string.Empty;
+}
+"""
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    interface ICanvasLayoutItem
+    {
+        Int32 Left;
+
+        Int32 Top;
+
+        Int32 Width;
+
+        Int32 Height;
+
+        Boolean IsInView;
+    }
+
+    [webhosthidden]
+    [default_interface]
+    runtimeclass CanvasLayout : Microsoft.UI.Xaml.Controls.VirtualizingLayout
+    {
+        CanvasLayout();
+    }
+}
+"""

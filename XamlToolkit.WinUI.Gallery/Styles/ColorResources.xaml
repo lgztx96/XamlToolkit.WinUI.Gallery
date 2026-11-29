@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="PaleGrey">#FFE9E9E9</Color>
+    <Color x:Key="DarkGrey">#FF333332</Color>
+    <Color x:Key="Highlight">#FF888887</Color>
+    <Color x:Key="RoyalBlue">#FF1352A2</Color>
+    <Color x:Key="PaleYellow">#FFF3C345</Color>
+    <Color x:Key="Pink">#FFE95F5B</Color>
+
+    <SolidColorBrush x:Key="PaleGreyBrush" Color="{StaticResource PaleGrey}" />
+    <SolidColorBrush x:Key="DarkGreyBrush" Color="{StaticResource DarkGrey}" />
+    <SolidColorBrush x:Key="HighlightBrush" Color="{StaticResource Highlight}" />
+    <SolidColorBrush x:Key="RoyalBlueBrush" Color="{StaticResource RoyalBlue}" />
+    <SolidColorBrush x:Key="PaleYellowBrush" Color="{StaticResource PaleYellow}" />
+    <SolidColorBrush x:Key="PinkBrush" Color="{StaticResource Pink}" />
+
+</ResourceDictionary>

@@ -1,0 +1,27 @@
+title = "Removing tokens"
+
+description = """
+Removes tokens by combining the `TokenItem.IsRemoveable` property with the `TokenView.CanRemoveTokens` toggle. Toggle `CanRemoveTokens` to reveal the per-token remove buttons.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/TokenView"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:TokenView CanRemoveTokens="{x:Bind CanRemoveTokens, Mode=OneWay}" SelectionMode="Single">
+    <labs:TokenItem Content="All" />
+    <labs:TokenItem Content="Work" />
+    <labs:TokenItem Content="Apps" />
+    <labs:TokenItem Content="Documents" />
+    <labs:TokenItem Content="Web" IsRemoveable="True" />
+    <labs:TokenItem Content="Settings" />
+    <labs:TokenItem Content="People" />
+    <labs:TokenItem Content="Folders" />
+    <labs:TokenItem Content="Photos" />
+</labs:TokenView>
+'''

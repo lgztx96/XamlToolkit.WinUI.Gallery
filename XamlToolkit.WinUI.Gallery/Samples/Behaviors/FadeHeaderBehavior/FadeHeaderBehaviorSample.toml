@@ -1,0 +1,53 @@
+title = "FadeHeaderBehavior"
+
+description = """
+The `FadeHeaderBehavior` fades a `ListView` or `GridView` header in and out as the list scrolls.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<ListView Height="300" VerticalAlignment="Top">
+    <ListView.Header>
+        <Grid MinHeight="100" Background="{ThemeResource AccentFillColorDefaultBrush}">
+            <interactivity:Interaction.Behaviors>
+                <behaviors:FadeHeaderBehavior />
+            </interactivity:Interaction.Behaviors>
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                Text="Header" />
+        </Grid>
+    </ListView.Header>
+    <ListView.ItemTemplate>
+        <DataTemplate x:DataType="x:String">
+            <Grid MinHeight="25">
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind}" />
+            </Grid>
+        </DataTemplate>
+    </ListView.ItemTemplate>
+    <ListView.Items>
+        <x:String>One</x:String>
+        <x:String>Two</x:String>
+        <x:String>Three</x:String>
+    </ListView.Items>
+</ListView>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Behaviors
+{
+    [webhosthidden]
+    runtimeclass FadeHeaderBehavior : Microsoft.UI.Xaml.DependencyObject, [default] XamlToolkit.WinUI.Interactivity.IBehavior
+    {
+        FadeHeaderBehavior();
+    }
+}
+"""

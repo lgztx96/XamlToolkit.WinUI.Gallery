@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Extensions.AttachedDropShadowBasicExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:XamlToolkit.WinUI"
+    mc:Ignorable="d">
+    <Grid>
+        <Border x:Name="BasicShadowTarget" />
+        <Border
+            Width="100"
+            Height="100"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="32">
+            <Border.Background>
+                <ImageBrush ImageSource="ms-appx:///Assets/Owl.jpg" />
+            </Border.Background>
+            <ui:Effects.Shadow>
+                <ui:AttachedDropShadow
+                    CastTo="{x:Bind BasicShadowTarget}"
+                    CornerRadius="32"
+                    Offset="4,4" />
+            </ui:Effects.Shadow>
+        </Border>
+    </Grid>
+</UserControl>

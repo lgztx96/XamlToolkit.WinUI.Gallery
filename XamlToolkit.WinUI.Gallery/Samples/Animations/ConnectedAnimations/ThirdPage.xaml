@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Animations.ConnectedAnimations.ThirdPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:animations="using:XamlToolkit.WinUI.Animations"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Grid Padding="32">
+        <StackPanel>
+            <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                <StackPanel
+                    x:Name="HeroDetailsElement"
+                    MaxWidth="500"
+                    Margin="24,0"
+                    VerticalAlignment="Bottom"
+                    animations:Connected.AnchorElement="{x:Bind ItemHeroElement}">
+                    <TextBlock Style="{StaticResource TitleTextBlockStyle}" Text="{x:Bind item.Title}" />
+                    <TextBlock Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eleifend ex sit amet blandit lobortis." TextWrapping="WrapWholeWords" />
+                </StackPanel>
+                <Border CornerRadius="{StaticResource ControlCornerRadius}">
+                    <Image
+                        x:Name="ItemHeroElement"
+                        Width="120"
+                        Height="120"
+                        animations:Connected.Key="listItem"
+                        Source="{x:Bind item.Thumbnail}" />
+                </Border>
+            </StackPanel>
+
+            <TextBlock
+                Margin="0,32"
+                Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce eleifend ex sit amet blandit lobortis. Curabitur ut diam fringilla, interdum massa sit amet, facilisis erat."
+                TextWrapping="WrapWholeWords" />
+        </StackPanel>
+    </Grid>
+</Page>

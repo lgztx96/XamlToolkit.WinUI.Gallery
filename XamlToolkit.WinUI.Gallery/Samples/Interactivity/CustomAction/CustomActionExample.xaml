@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Interactivity.CustomActionExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Interactivity="using:XamlToolkit.WinUI.Interactivity"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XamlToolkit.WinUI.Gallery.Samples.Interactivity"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <StackPanel MinHeight="240" Spacing="12">
+        <TextBlock Text="Click the button to show a ContentDialog via a custom action." />
+        <Button
+            x:Name="ShowDialogButton"
+            HorizontalAlignment="Stretch"
+            Content="Show dialog">
+            <Interactivity:Interaction.Behaviors>
+                <Interactivity:EventTriggerBehavior EventName="Click">
+                    <local:ContentDialogPopUpAction />
+                </Interactivity:EventTriggerBehavior>
+            </Interactivity:Interaction.Behaviors>
+        </Button>
+    </StackPanel>
+</UserControl>

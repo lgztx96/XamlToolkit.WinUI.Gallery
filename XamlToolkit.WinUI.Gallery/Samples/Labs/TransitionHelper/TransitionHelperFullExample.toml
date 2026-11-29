@@ -1,0 +1,209 @@
+description = """
+`TransitionHelper` animates shared elements between two states. Elements are tagged with the attached
+`TransitionHelper.Id`, and a `TransitionConfig` describes how each id transitions (`ScaleMode`, custom
+scaling calculator, clip animation). `StartTransitionAction` and `ReverseTransitionAction` drive the
+animation from an `EventTriggerBehavior`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/TransitionHelper"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<labs:TransitionHelper x:Key="MyTransitionHelper">
+    <labs:TransitionConfig Id="background" ScaleMode="Scale" />
+    <labs:TransitionConfig Id="image" ScaleMode="Scale" />
+    <labs:TransitionConfig Id="name" ScaleMode="Custom">
+        <labs:TransitionConfig.CustomScalingCalculator>
+            <local:CustomTextScalingCalculator />
+        </labs:TransitionConfig.CustomScalingCalculator>
+    </labs:TransitionConfig>
+    <labs:TransitionConfig EnableClipAnimation="true" Id="desc" />
+</labs:TransitionHelper>
+
+<Grid Width="50" Height="50">
+    <Border
+        labs:TransitionHelper.Id="background"
+        Background="{ThemeResource SystemControlBackgroundChromeMediumBrush}"
+        CornerRadius="4" />
+    <Border
+        Width="36"
+        Height="36"
+        labs:TransitionHelper.Id="image"
+        Background="{StaticResource ImageBackgroundBrush}"
+        CornerRadius="18" />
+</Grid>
+
+<Button
+    x:Name="MinToMidButton"
+    Content="&#xEA62;"
+    Style="{StaticResource NavigationBackButtonNormalStyle}">
+    <interactivity:Interaction.Behaviors>
+        <interactivity:EventTriggerBehavior EventName="Click">
+            <labs:StartTransitionAction
+                Source="{x:Bind FirstControl}"
+                Target="{x:Bind SecondControl}"
+                Transition="{StaticResource MyTransitionHelper}" />
+        </interactivity:EventTriggerBehavior>
+    </interactivity:Interaction.Behaviors>
+</Button>
+
+<Button Content="&#xE845;" Style="{StaticResource NavigationBackButtonNormalStyle}">
+    <interactivity:Interaction.Behaviors>
+        <interactivity:EventTriggerBehavior EventName="Click">
+            <labs:ReverseTransitionAction Transition="{StaticResource MyTransitionHelper}" />
+        </interactivity:EventTriggerBehavior>
+    </interactivity:Interaction.Behaviors>
+</Button>
+"""
+
+csharp = """
+public sealed partial class CustomTextScalingCalculator : IScalingCalculator
+{
+    /// <inheritdoc/>
+    public Vector2 GetScaling(UIElement source, UIElement target)
+    {
+        var sourceText = FindDescendantOrSelf<TextBlock>(source);
+        var targetText = FindDescendantOrSelf<TextBlock>(target);
+
+        if (sourceText is not null && targetText is not null && sourceText.FontSize > 0)
+        {
+            var scale = targetText.FontSize / sourceText.FontSize;
+            return new Vector2((float)scale);
+        }
+
+        return Vector2.One;
+    }
+
+    private static T? FindDescendantOrSelf<T>(DependencyObject? element)
+        where T : DependencyObject
+    {
+        if (element is null)
+        {
+            return null;
+        }
+
+        if (element is T match)
+        {
+            return match;
+        }
+
+        int count = VisualTreeHelper.GetChildrenCount(element);
+        for (int i = 0; i < count; i++)
+        {
+            if (FindDescendantOrSelf<T>(VisualTreeHelper.GetChild(element, i)) is T result)
+            {
+                return result;
+            }
+        }
+
+        return null;
+    }
+}
+"""
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    [contentproperty("Configs")]
+    runtimeclass TransitionHelper : Microsoft.UI.Xaml.DependencyObject
+    {
+        TransitionHelper();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IdProperty{ get; };
+        static String GetId(Microsoft.UI.Xaml.DependencyObject obj);
+        static void SetId(Microsoft.UI.Xaml.DependencyObject obj, String value);
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsIndependentProperty{ get; };
+        static Boolean GetIsIndependent(Microsoft.UI.Xaml.DependencyObject obj);
+        static void SetIsIndependent(Microsoft.UI.Xaml.DependencyObject obj, Boolean value);
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IndependentTranslationProperty{ get; };
+        static Windows.Foundation.IReference<Windows.Foundation.Point> GetIndependentTranslation(Microsoft.UI.Xaml.DependencyObject obj);
+        static void SetIndependentTranslation(Microsoft.UI.Xaml.DependencyObject obj, Windows.Foundation.IReference<Windows.Foundation.Point> value);
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CoordinatedTargetProperty{ get; };
+        static String GetCoordinatedTarget(Microsoft.UI.Xaml.DependencyObject obj);
+        static void SetCoordinatedTarget(Microsoft.UI.Xaml.DependencyObject obj, String value);
+
+        Microsoft.UI.Xaml.FrameworkElement Source;
+        Microsoft.UI.Xaml.FrameworkElement Target;
+
+        [noexcept]
+        IVector<TransitionConfig> Configs;
+
+        [noexcept]
+        Boolean IsTargetState{ get; };
+
+        [noexcept]
+        Boolean IsAnimating{ get; };
+
+        [noexcept]
+        Boolean IsHitTestVisibleWhenAnimating;
+
+        [noexcept]
+        VisualStateToggleMethod SourceToggleMethod;
+
+        [noexcept]
+        VisualStateToggleMethod TargetToggleMethod;
+
+        [noexcept]
+        Windows.Foundation.TimeSpan Duration;
+
+        [noexcept]
+        Windows.Foundation.TimeSpan ReverseDuration;
+
+        [noexcept]
+        Boolean InverseEasingFunctionWhenReversing;
+
+        [noexcept]
+        Windows.Foundation.TimeSpan IndependentElementShowDuration;
+
+        [noexcept]
+        Windows.Foundation.TimeSpan IndependentElementShowDelay;
+
+        [noexcept]
+        Windows.Foundation.TimeSpan IndependentElementShowInterval;
+
+        [noexcept]
+        Windows.Foundation.TimeSpan IndependentElementHideDuration;
+
+        [noexcept]
+        XamlToolkit.WinUI.Animations.EasingType DefaultEasingType;
+
+        [noexcept]
+        Microsoft.UI.Xaml.Media.Animation.EasingMode DefaultEasingMode;
+
+        [noexcept]
+        Windows.Foundation.Point DefaultIndependentTranslation;
+
+        [noexcept]
+        Windows.Foundation.Point DefaultOpacityTransitionProgressKey;
+
+        [noexcept]
+        XamlToolkit.WinUI.Animations.EasingType IndependentElementEasingType;
+
+        [noexcept]
+        Microsoft.UI.Xaml.Media.Animation.EasingMode IndependentElementEasingMode;
+
+        Windows.Foundation.IAsyncAction StartAsync();
+        Windows.Foundation.IAsyncAction StartAsync(Boolean forceUpdateAnimatedElements);
+
+        Windows.Foundation.IAsyncAction ReverseAsync();
+        Windows.Foundation.IAsyncAction ReverseAsync(Boolean forceUpdateAnimatedElements);
+
+        void Stop();
+
+        void Reset(Boolean toInitialState);
+    }
+}
+"""

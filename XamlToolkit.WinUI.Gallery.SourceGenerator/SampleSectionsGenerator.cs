@@ -1,0 +1,248 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace XamlToolkit.WinUI.Gallery.SourceGenerator;
+
+/// <summary>
+/// Scans sample <c>Page</c> classes for <c>[SampleExample]</c> / <c>[SampleDoc]</c> /
+/// <c>[SampleSource]</c> / <c>[SamplePackage]</c> attributes and emits each page's constructor plus
+/// two builders: <c>BuildHeader()</c> (the page-level <see cref="SamplePageHeader"/> with the source
+/// URL and NuGet packages) and <c>BuildSections()</c> (the live <c>ExampleSection</c>s then the
+/// markdown <c>DocSection</c>). The constructor hands both to <see cref="SampleSectionPage"/>, so the
+/// page needs no <c>.xaml</c> and no <c>Sections</c> property of its own.
+/// </summary>
+[Generator(LanguageNames.CSharp)]
+public sealed class SampleSectionsGenerator : IIncrementalGenerator
+{
+    private const string ExampleAttribute = "global::XamlToolkit.WinUI.Gallery.SampleExampleAttribute";
+    private const string DocAttribute = "global::XamlToolkit.WinUI.Gallery.SampleDocAttribute";
+    private const string SourceAttribute = "global::XamlToolkit.WinUI.Gallery.SampleSourceAttribute";
+    private const string PackageAttribute = "global::XamlToolkit.WinUI.Gallery.SamplePackageAttribute";
+    private const string PageAttribute = "global::XamlToolkit.WinUI.Gallery.SamplePageAttribute";
+
+    private static readonly string[] OptionAttributes =
+    [
+        "global::XamlToolkit.WinUI.Gallery.SampleBoolOptionAttribute",
+        "global::XamlToolkit.WinUI.Gallery.SampleNumericOptionAttribute",
+        "global::XamlToolkit.WinUI.Gallery.SampleChoiceOptionAttribute",
+        "global::XamlToolkit.WinUI.Gallery.SampleTextOptionAttribute",
+    ];
+
+    public void Initialize(IncrementalGeneratorInitializationContext context)
+    {
+        var pages = context.SyntaxProvider
+            .CreateSyntaxProvider(
+                static (node, _) => node is ClassDeclarationSyntax { AttributeLists.Count: > 0 },
+                static (ctx, _) => ReadPage(ctx))
+            .Where(static p => p is not null)
+            .Select(static (p, _) => p!);
+
+        context.RegisterSourceOutput(pages, static (spc, page) =>
+        {
+            spc.AddSource($"{page.Type.Name}.Sections.g.cs", Emit(page));
+        });
+    }
+
+    private static PageModel? ReadPage(GeneratorSyntaxContext ctx)
+    {
+        if (ctx.SemanticModel.GetDeclaredSymbol(ctx.Node) is not INamedTypeSymbol page)
+        {
+            return null;
+        }
+
+        string? doc = null;
+        string? source = null;
+        string title = string.Empty;
+        string? description = null;
+        var examples = new List<ExampleModel>();
+        var packages = new List<PackageModel>();
+
+        foreach (var attr in page.GetAttributes())
+        {
+            var name = attr.AttributeClass?.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            if (name == DocAttribute)
+            {
+                doc = attr.ConstructorArguments.Length > 0 ? attr.ConstructorArguments[0].Value as string : null;
+            }
+            else if (name == SourceAttribute)
+            {
+                source = attr.ConstructorArguments.Length > 0 ? attr.ConstructorArguments[0].Value as string : null;
+            }
+            else if (name == PageAttribute)
+            {
+                if (attr.ConstructorArguments.Length >= 3)
+                {
+                    title = attr.ConstructorArguments[0].Value as string ?? string.Empty;
+                    description = attr.ConstructorArguments[2].Value as string;
+                }
+            }
+            else if (name == PackageAttribute)
+            {
+                if (attr.ConstructorArguments.Length >= 3)
+                {
+                    packages.Add(new PackageModel(
+                        attr.ConstructorArguments[0].Value as string,
+                        attr.ConstructorArguments[1].Value as string,
+                        attr.ConstructorArguments[2].Value as string));
+                }
+            }
+            else if (name == ExampleAttribute)
+            {
+                if (attr.ConstructorArguments.Length < 2)
+                {
+                    continue;
+                }
+
+                string toml = attr.ConstructorArguments[0].Value as string ?? string.Empty;
+                if (attr.ConstructorArguments[1].Value is ITypeSymbol exampleType)
+                {
+                    examples.Add(new ExampleModel(toml, exampleType));
+                }
+            }
+        }
+
+        // A page is driven by this generator when it declares a doc block or at least one example.
+        return doc is null && examples.Count == 0 ? null : new PageModel(page, title, description, doc, source, examples.ToArray(), packages.ToArray());
+    }
+
+    private static string Emit(PageModel page)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("// <auto-generated />");
+        sb.AppendLine("#nullable enable");
+        sb.AppendLine("using System.Collections.Generic;");
+        sb.AppendLine();
+        sb.AppendLine($"namespace {page.Type.ContainingNamespace.ToDisplayString()}");
+        sb.AppendLine("{");
+        sb.AppendLine($"    public partial class {page.Type.Name}");
+        sb.AppendLine("    {");
+        sb.AppendLine($"        public {page.Type.Name}() : base(BuildHeader(), BuildSections())");
+        sb.AppendLine("        {");
+        sb.AppendLine("        }");
+        sb.AppendLine();
+        sb.AppendLine("        private static SamplePageHeader BuildHeader()");
+        sb.AppendLine("        {");
+        sb.AppendLine($"            return new SamplePageHeader({Literal(page.Title)}, {Literal(page.Description)}, {Literal(page.Source)}, (SamplePackageInfo[])");
+        sb.AppendLine("            [");
+        foreach (var package in page.Packages)
+        {
+            sb.AppendLine($"                new SamplePackageInfo {{ Namespace = {Literal(package.Namespace)}, Name = {Literal(package.Name)}, Version = {Literal(package.Version)} }},");
+        }
+        sb.AppendLine("            ]);");
+        sb.AppendLine("        }");
+        sb.AppendLine();
+        sb.AppendLine("        private static IReadOnlyList<SampleSection> BuildSections()");
+        sb.AppendLine("        {");
+        for (int i = 0; i < page.Examples.Length; i++)
+        {
+            sb.AppendLine($"            var e{i} = new {FullyQualifiedName(page.Examples[i].Type)}();");
+        }
+        sb.AppendLine("            return (SampleSection[])");
+        sb.AppendLine("            [");
+        for (int i = 0; i < page.Examples.Length; i++)
+        {
+            var example = page.Examples[i];
+            var line = $"                new ExampleSection({Literal(example.Toml)}, e{i})";
+            if (HasOptions(example.Type))
+            {
+                line += $" {{ Options = e{i}.SampleOptions }}";
+            }
+
+            line += ",";
+            sb.AppendLine(line);
+        }
+        if (page.Doc is not null)
+        {
+            sb.AppendLine($"                new DocSection(FileLoader.ReadText({Literal(page.Doc)}))");
+        }
+        sb.AppendLine("            ];");
+        sb.AppendLine("        }");
+        sb.AppendLine("    }");
+        sb.AppendLine("}");
+        return sb.ToString();
+    }
+
+    private static bool HasOptions(ITypeSymbol type)
+    {
+        foreach (var attr in type.GetAttributes())
+        {
+            var name = attr.AttributeClass?.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            if (name is not null && OptionAttributes.Contains(name))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static string FullyQualifiedName(ITypeSymbol type)
+    {
+        var name = type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+        return name.StartsWith("global::", StringComparison.Ordinal) ? name.Substring("global::".Length) : name;
+    }
+
+    private static string Literal(string? value)
+        => value is null ? "null" : "\"" + value.Replace("\\", "\\\\").Replace("\"", "\\\"") + "\"";
+
+    private sealed class PageModel
+    {
+        public PageModel(INamedTypeSymbol type, string? title, string? description, string? doc, string? source, ExampleModel[] examples, PackageModel[] packages)
+        {
+            Type = type;
+            Title = title;
+            Description = description;
+            Doc = doc;
+            Source = source;
+            Examples = examples;
+            Packages = packages;
+        }
+
+        public INamedTypeSymbol Type { get; }
+
+        public string? Title { get; }
+
+        public string? Description { get; }
+
+        public string? Doc { get; }
+
+        public string? Source { get; }
+
+        public ExampleModel[] Examples { get; }
+
+        public PackageModel[] Packages { get; }
+    }
+
+    private sealed class ExampleModel
+    {
+        public ExampleModel(string toml, ITypeSymbol type)
+        {
+            Toml = toml;
+            Type = type;
+        }
+
+        public string Toml { get; }
+
+        public ITypeSymbol Type { get; }
+    }
+
+    private sealed class PackageModel
+    {
+        public PackageModel(string? @namespace, string? name, string? version)
+        {
+            Namespace = @namespace;
+            Name = name;
+            Version = version;
+        }
+
+        public string? Namespace { get; }
+
+        public string? Name { get; }
+
+        public string? Version { get; }
+    }
+}

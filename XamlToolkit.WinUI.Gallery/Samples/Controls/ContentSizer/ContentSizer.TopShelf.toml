@@ -1,0 +1,61 @@
+title = "Top Shelf"
+
+description = """
+Creates an expandable shelf at the top of the app. The **ContentSizer** resizes the inner content of an `Expander` so it remembers its open/close sizes.
+
+A `GridSplitter` would not work here, as the row would maintain its size when the `Expander` collapses.
+
+**Heads-up:** `ContentSizer` holds its `TargetControl` in a DependencyProperty, so the reference is strong. Keep the sizer a **sibling** of the element it resizes, as shown here. If it is placed *inside* that element, the two reference each other and neither is ever released, which leaks the page. With no `TargetControl` set it falls back to its nearest `FrameworkElement` ancestor, so nesting it inside its target creates the same cycle even without an explicit target.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/Sizers"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid MinHeight="300">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+
+    <!--  Top 'Shelf'. Here you cannot use GridSplitter as the row would maintain its size when the Expander collapses.  -->
+    <Expander
+        x:Name="TopExpander"
+        VerticalAlignment="Top"
+        HorizontalContentAlignment="Stretch"
+        ExpandDirection="Up"
+        Header="This is some Shelf"
+        IsExpanded="True">
+        <Grid
+            x:Name="ExpandContent"
+            Height="128"
+            MinHeight="32"
+            MaxHeight="256">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Text="This is the expanded content"
+                TextWrapping="Wrap" />
+        </Grid>
+    </Expander>
+    <!--  Keep this sizer a sibling of the element it resizes, as it is here. TargetControl is a strong
+          reference: nesting the sizer inside its target makes the two hold each other and neither is
+          ever released, which leaks the page. With TargetControl unset the sizer falls back to its
+          nearest FrameworkElement ancestor, so nesting it inside its target creates that cycle even
+          without an explicit target.  -->
+    <!--  We expand the inner content size here so that Expander maintains its size properly.  -->
+    <ctk:ContentSizer
+        Grid.Row="1"
+        Height="16"
+        VerticalAlignment="Top"
+        Orientation="Horizontal"
+        TargetControl="{x:Bind ExpandContent}"
+        Visibility="{x:Bind TopExpander.IsExpanded, Mode=OneWay}" />
+</Grid>
+"""

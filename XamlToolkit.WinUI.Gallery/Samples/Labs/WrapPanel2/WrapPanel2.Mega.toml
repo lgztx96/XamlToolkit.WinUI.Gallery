@@ -1,0 +1,40 @@
+title = "Adjusted sizings"
+
+description = """
+Demonstrates a mix of `Auto`, pixel, and Star (`*`) lengths within a wrapping layout. Set `labs:WrapPanel2.LayoutLength` on each child in code-behind to control how it is sized on its line.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/WrapPanel2"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:WrapPanel2
+    HorizontalAlignment="Left"
+    VerticalAlignment="Top"
+    ItemSpacing="8"
+    ItemsJustification="Automatic"
+    ItemsStretch="None"
+    LineSpacing="2"
+    Orientation="Horizontal">
+    <Border x:Name="Item2StarA">
+        <TextBlock HorizontalAlignment="Center" Text="2*" />
+    </Border>
+    <Border x:Name="ItemAutoA">
+        <TextBlock HorizontalAlignment="Center" Text="Auto" />
+    </Border>
+    <Border x:Name="Item400pxA">
+        <TextBlock HorizontalAlignment="Center" Text="400px" />
+    </Border>
+</labs:WrapPanel2>
+'''
+
+csharp = '''
+WrapPanel2.SetLayoutLength(Item2StarA, new GridLength(2, GridUnitType.Star));
+WrapPanel2.SetLayoutLength(ItemAutoA, GridLength.Auto);
+WrapPanel2.SetLayoutLength(Item400pxA, new GridLength(400, GridUnitType.Pixel));
+'''

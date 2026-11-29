@@ -1,0 +1,81 @@
+description = """
+NavigateToPageAction navigates the hosting Frame to a target page when executed. Clicking the button navigates to a new page and passes along a parameter.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid MinHeight="240">
+    <Button
+        x:Name="NavigateButton"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Center"
+        Content="Navigate to a new page">
+        <Interactivity:Interaction.Behaviors>
+            <Interactivity:EventTriggerBehavior EventName="Click">
+                <Interactivity:NavigateToPageAction Parameter="Hello from NavigateToPageAction!" TargetPage="XamlToolkit.WinUI.Gallery.Samples.Interactivity.NavigatePageSample" />
+            </Interactivity:EventTriggerBehavior>
+        </Interactivity:Interaction.Behaviors>
+    </Button>
+</Grid>
+"""
+
+csharp = """
+protected override void OnNavigatedTo(NavigationEventArgs e)
+{
+    base.OnNavigatedTo(e);
+    ParameterText.Text = e.Parameter as string ?? "(no parameter)";
+}
+
+private void OnGoBackClick(object sender, RoutedEventArgs e)
+{
+    if (Frame?.CanGoBack == true)
+    {
+        Frame.GoBack();
+    }
+}
+"""
+
+cpp = """
+#include <winrt/XamlToolkit.WinUI.Interactivity.h>
+
+using namespace winrt;
+using namespace winrt::XamlToolkit::WinUI::Interactivity;
+
+// TargetPage is the page's full type name; Parameter reaches the page's OnNavigatedTo.
+NavigateToPageAction navigate;
+navigate.TargetPage(L"MyApp.Pages.DetailsPage");
+navigate.Parameter(box_value(L"Hello from NavigateToPageAction!"));
+
+EventTriggerBehavior trigger;
+trigger.EventName(L"Click");
+trigger.Actions().Append(navigate);
+
+Interaction::GetBehaviors(navigateButton).Append(trigger);
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    [webhosthidden]
+    runtimeclass NavigateToPageAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
+    {
+        NavigateToPageAction();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetPageProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ParameterProperty{ get; };
+
+        String TargetPage;
+        Object Parameter;
+    }
+}
+"""

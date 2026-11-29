@@ -1,0 +1,80 @@
+description = """
+The **ColorPicker** extends the built-in `Microsoft.UI.Xaml.Controls.ColorPicker` with additional features: a customizable color palette (`CustomPaletteColors`), accent color rows (`ShowAccentColors`), and control over the color palette visibility.
+
+It inherits the standard spectrum, sliders and hex input from the base control.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/ColorPicker"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<ctk:ColorPicker
+    ColorSpectrumShape="Box"
+    IsAlphaEnabled="False"
+    IsColorPaletteVisible="True"
+    IsColorSliderVisible="True"
+    IsColorSpectrumVisible="True"
+    ShowAccentColors="True" />
+"""
+
+csharp = """
+public static ColorSpectrumShape ConvertStringToColorSpectrumShape(string shape) => shape switch
+{
+    "Ring" => ColorSpectrumShape.Ring,
+    "Box" => ColorSpectrumShape.Box,
+    _ => throw new System.NotImplementedException(),
+};
+"""
+
+cpp = """
+ColorPicker picker;
+picker.ShowAccentColors(true);
+picker.IsColorPaletteVisible(true);
+picker.CustomPaletteColumnCount(8);
+picker.CustomPaletteColors().Append(winrt::Windows::UI::Colors::Red());
+picker.ColorSpectrumShape(ColorSpectrumShape::Box);
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass ColorPicker : Microsoft.UI.Xaml.Controls.ColorPicker
+    {
+        ColorPicker();
+
+        [noexcept]
+        Windows.UI.Color CheckerBackgroundColor;
+
+        Windows.Foundation.Collections.IObservableVector<Windows.UI.Color> CustomPaletteColors{ get; };
+
+        Int32 CustomPaletteColumnCount;
+
+        IColorPalette CustomPalette;
+
+        Boolean IsColorPaletteVisible;
+
+        Boolean ShowAccentColors;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CustomPaletteColorsProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CustomPaletteColumnCountProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CustomPaletteProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsColorPaletteVisibleProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ShowAccentColorsProperty{ get; };
+    }
+}
+"""

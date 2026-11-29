@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.RichSuggestBoxExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <DataTemplate x:Key="SuggestionTemplate" x:DataType="x:String">
+            <TextBlock Text="{x:Bind}" />
+        </DataTemplate>
+        <DataTemplate x:Key="TokenTemplate" x:DataType="ctk:RichSuggestToken">
+            <TextBlock FontWeight="SemiBold" Text="{x:Bind DisplayText}" />
+        </DataTemplate>
+    </UserControl.Resources>
+    <StackPanel Spacing="16">
+        <ctk:RichSuggestBox
+            x:Name="SuggestingBox"
+            Header="Type @ to mention someone"
+            ItemTemplate="{StaticResource SuggestionTemplate}"
+            PlaceholderText="Type @ to see suggestions"
+            Prefixes="@"
+            SuggestionChosen="SuggestingBox_SuggestionChosen"
+            SuggestionRequested="SuggestingBox_SuggestionRequested" />
+        <TextBlock FontWeight="SemiBold" Text="Selected tokens:" />
+        <ListView x:Name="TokenListView" ItemTemplate="{StaticResource TokenTemplate}" />
+    </StackPanel>
+</UserControl>

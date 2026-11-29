@@ -1,0 +1,26 @@
+title = "Multiple palette selectors"
+
+description = """
+Combines three `PaletteSelector` items in a single `ColorPaletteSampler` to extract the dominant,
+accent and base colors from one image at the same time. Each selector is configured with
+`MinColorCount="1"`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/ColorAnalyzer"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:ColorPaletteSampler x:Name="Sampler">
+    <labs:ColorPaletteSampler.Source>
+        <labs:UIColorSource Source="{x:Bind SampledImage}" />
+    </labs:ColorPaletteSampler.Source>
+    <labs:AccentColorPaletteSelector x:Name="AccentPalette" MinColorCount="1" />
+    <labs:BaseColorPaletteSelector x:Name="BasePalette" MinColorCount="1" />
+    <labs:ColorWeightPaletteSelector x:Name="WeightPalette" MinColorCount="1" />
+</labs:ColorPaletteSampler>
+'''

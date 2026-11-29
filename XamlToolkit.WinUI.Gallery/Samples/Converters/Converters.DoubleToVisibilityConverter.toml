@@ -1,0 +1,44 @@
+title = "DoubleToVisibilityConverter"
+
+description = """
+Converts a double value into a `Visibility` enumeration. `ConverterParameter=True` inverts the logic.
+
+Drag the slider above 5 to show the image.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Converters"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Converters"
+name = "XamlToolkit.WinUI.Converters.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<converters:DoubleToVisibilityConverter x:Key="DoubleToVisibilityConverter" GreaterThan="5" />
+
+<Grid
+    Width="64"
+    Height="64"
+    HorizontalAlignment="Left"
+    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+    BorderThickness="1">
+    <Image
+        HorizontalAlignment="Left"
+        Source="ms-appx:///Assets/ToolkitIcon.png"
+        Visibility="{x:Bind NumericValue, Mode=OneWay, Converter={StaticResource DoubleToVisibilityConverter}, ConverterParameter=True}" />
+</Grid>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Converters
+{
+    [webhosthidden]
+    [default_interface]
+    runtimeclass DoubleToVisibilityConverter : XamlToolkit.WinUI.Converters.DoubleToObjectConverter
+    {
+        DoubleToVisibilityConverter();
+    }
+}
+"""

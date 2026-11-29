@@ -1,0 +1,101 @@
+description = """
+The **GridSplitter** lets the user resize the columns or rows of a `Grid` by dragging a thumb. It is placed in its own column or row, usually with `Auto` sizing.
+
+`ResizeDirection` controls whether columns or rows are resized, and `ResizeBehavior` controls which neighboring columns/rows are affected.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/Sizers"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid
+    x:Name="RootGrid"
+    Height="300"
+    VerticalAlignment="Top"
+    BorderBrush="{ThemeResource SystemControlHighlightChromeHighBrush}"
+    BorderThickness="0,0,1,1">
+    <Grid.RowDefinitions>
+        <RowDefinition MinHeight="100" MaxHeight="300" />
+        <RowDefinition Height="200" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition MinWidth="100" MaxWidth="300" />
+        <ColumnDefinition />
+        <ColumnDefinition Width="200" MinWidth="100" />
+        <ColumnDefinition Width="200" MinWidth="100" />
+    </Grid.ColumnDefinitions>
+
+    <Border Grid.Row="0" Grid.Column="0">
+        <TextBlock Text="This is a Column with a Min 100 / Max 300 width - This text to simulate the resizing feature of the Grid Splitter Control, try to move the splitter to see the effect RowDefinition MinHeight='100'" />
+    </Border>
+
+    <!--  Column Grid Splitter  -->
+    <ctk:GridSplitter
+        Grid.Column="1"
+        Width="16"
+        HorizontalAlignment="Left"
+        ResizeBehavior="BasedOnAlignment"
+        ResizeDirection="Auto">
+        <ctk:GridSplitter.RenderTransform>
+            <TranslateTransform X="-7" />
+        </ctk:GridSplitter.RenderTransform>
+    </ctk:GridSplitter>
+
+    <!--  Row Grid Splitter  -->
+    <ctk:GridSplitter
+        Grid.Row="1"
+        Grid.ColumnSpan="4"
+        Height="16"
+        VerticalAlignment="Top">
+        <ctk:GridSplitter.RenderTransform>
+            <TranslateTransform Y="-7" />
+        </ctk:GridSplitter.RenderTransform>
+    </ctk:GridSplitter>
+
+    <!--  Last 2 columns splitter  -->
+    <ctk:GridSplitter
+        Grid.Row="0"
+        Grid.RowSpan="2"
+        Grid.Column="3"
+        Width="16"
+        HorizontalAlignment="Left"
+        ResizeBehavior="BasedOnAlignment"
+        ResizeDirection="Auto">
+        <ctk:GridSplitter.RenderTransform>
+            <TranslateTransform X="-7" />
+        </ctk:GridSplitter.RenderTransform>
+    </ctk:GridSplitter>
+
+</Grid>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass GridSplitter : SizerBase
+    {
+        GridSplitter();
+
+        GridResizeDirection ResizeDirection;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ResizeDirectionProperty{ get; };
+
+        GridResizeBehavior ResizeBehavior;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ResizeBehaviorProperty{ get; };
+
+        Int32 ParentLevel;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ParentLevelProperty{ get; };
+    }
+}
+"""

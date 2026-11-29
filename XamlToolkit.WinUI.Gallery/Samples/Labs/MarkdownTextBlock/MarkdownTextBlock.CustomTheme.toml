@@ -1,0 +1,52 @@
+title = "Custom theme"
+
+description = """
+Restyles every Markdown element by setting dependency properties directly on the control. Each property write re-renders the control on its own, so the options preview live without rebuilding a theme object.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/MarkdownTextBlock"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Markdown"
+name = "XamlToolkit.WinUI.Markdown"
+version = "0.1.2-alpha"
+
+[code]
+xaml = '''
+<md:MarkdownTextBlock
+    x:Name="Markdown"
+    Margin="12"
+    Text="{x:Bind MarkdownText, Mode=OneTime}" />
+'''
+
+csharp = '''
+// Every option goes straight onto a dependency property of the control. Writing the properties
+// re-renders the control on its own, so there is no theme object to rebuild and no need to force
+// a repaint by clearing and restoring Text.
+private void ApplyTheme()
+{
+    Markdown.H1FontSize = H1FontSize;
+    Markdown.H2FontSize = H1FontSize - 4;
+    Markdown.H3FontSize = H1FontSize - 8;
+    Markdown.H1Foreground = MakeBrush(HeadingColor);
+    Markdown.H2Foreground = MakeBrush(HeadingColor);
+    Markdown.H3Foreground = MakeBrush(HeadingColor);
+    Markdown.LinkForeground = MakeBrush(LinkColor);
+    Markdown.QuoteBorderBrush = MakeBrush(QuoteColor);
+    Markdown.QuoteBackground = MakeBrush(QuoteColor, 20);
+    Markdown.InlineCodeForeground = MakeBrush(LinkColor);
+    Markdown.InlineCodeBackground = MakeBrush(LinkColor, 20);
+    Markdown.CodeBlockBackground = MakeBrush("Gray", 20);
+}
+
+private static SolidColorBrush MakeBrush(string color, byte alpha = 255) => color switch
+{
+    "DodgerBlue" => new SolidColorBrush(Color.FromArgb(alpha, 0x1E, 0x90, 0xFF)),
+    "DeepSkyBlue" => new SolidColorBrush(Color.FromArgb(alpha, 0x00, 0xBF, 0xFF)),
+    "Coral" => new SolidColorBrush(Color.FromArgb(alpha, 0xFF, 0x7F, 0x50)),
+    "MediumSeaGreen" => new SolidColorBrush(Color.FromArgb(alpha, 0x3C, 0xB3, 0x71)),
+    "Gold" => new SolidColorBrush(Color.FromArgb(alpha, 0xFF, 0xD7, 0x00)),
+    "Gray" => new SolidColorBrush(Color.FromArgb(alpha, 0x80, 0x80, 0x80)),
+    _ => new SolidColorBrush(Colors.DodgerBlue),
+};
+'''

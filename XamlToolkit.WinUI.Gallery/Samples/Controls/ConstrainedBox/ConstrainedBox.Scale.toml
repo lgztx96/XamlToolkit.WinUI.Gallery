@@ -1,0 +1,20 @@
+title = "Scaling"
+
+description = '''
+`ScaleX`/`ScaleY` restrict the child to a percentage (0.0–1.0) of the available size from the parent
+container, which is useful for keeping a proportional 'safe' margin around content.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/ConstrainedBox"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:ConstrainedBox MaxHeight="512" ScaleX="0.8" ScaleY="0.5">
+    <Grid Background="{ThemeResource AccentFillColorDefaultBrush}" />
+</ctk:ConstrainedBox>
+'''

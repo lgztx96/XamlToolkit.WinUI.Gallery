@@ -1,0 +1,51 @@
+description = """
+The icon markup extensions simplify the creation of icon types — `BitmapIcon`, `FontIcon`, `SymbolIcon`,
+`FontIconSource` and `SymbolIconSource` — directly from XAML. They don't enable new capabilities, but make the
+syntax to declare these icons far more compact.
+
+```xaml
+<CommandBar xmlns:ui="using:XamlToolkit.WinUI">
+
+    <!-- Before -->
+    <AppBarButton>
+        <AppBarButton.Icon>
+            <FontIcon Glyph="&#xE102;" FontFamily="{ThemeResource SymbolThemeFontFamily}"/>
+        </AppBarButton.Icon>
+    </AppBarButton>
+
+    <!-- After -->
+    <AppBarButton Icon="{ui:FontIcon Glyph=&#xE102;}"/>
+</CommandBar>
+```
+
+The `SymbolIcon` and `SymbolIconSource` extensions take a [`Symbol`](https://learn.microsoft.com/uwp/api/windows.ui.xaml.controls.symbol)
+value and use the "Segoe MDL2 Assets" font family, while `FontIcon`/`FontIconSource` take an explicit glyph (and
+optional font family, size, weight and style). `BitmapIcon`/`BitmapIconSource` take an image `Source` URI.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/Markup"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<AppBarButton Icon="{ui:SymbolIcon Symbol=Play}" Label="SymbolIcon" />
+<AppBarButton Icon="{ui:FontIcon Glyph=&#xE102;}" Label="FontIcon" />
+"""
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    [webhosthidden]
+    runtimeclass SymbolIconExtension : TextIconExtension
+    {
+        SymbolIconExtension();
+
+        [noexcept]
+        Microsoft.UI.Xaml.Controls.Symbol Symbol;
+    }
+}
+"""

@@ -1,0 +1,96 @@
+title = "CrossFadeEffectAnimation"
+
+description = """
+Animates the factor of a cross fade effect through the composition layer.
+
+Press Play to cross fade between the image and the backdrop.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media.Animations"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<media:UIElementExtensions.VisualFactory>
+    <media:PipelineVisualFactory>
+        <media:BlurEffect Amount="8" IsAnimatable="True" />
+
+        <media:CrossFadeEffect
+            x:Name="ImageCrossFadeEffect"
+            Factor="1"
+            IsAnimatable="True"
+            Source="{media:BackdropSource}" />
+    </media:PipelineVisualFactory>
+</media:UIElementExtensions.VisualFactory>
+
+<animations:Explicit.Animations>
+    <animations:AnimationSet x:Name="CrossFadeAnimation" IsSequential="True">
+        <mediaAnimations:CrossFadeEffectAnimation
+            EasingMode="EaseOut"
+            EasingType="Linear"
+            Target="{x:Bind ImageCrossFadeEffect}"
+            From="0"
+            To="1"
+            Duration="0:0:3" />
+        <mediaAnimations:CrossFadeEffectAnimation
+            EasingMode="EaseIn"
+            EasingType="Linear"
+            Target="{x:Bind ImageCrossFadeEffect}"
+            From="1"
+            To="0"
+            Duration="0:0:3" />
+    </animations:AnimationSet>
+</animations:Explicit.Animations>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Media.Animations
+{
+    [webhosthidden]
+    [contentproperty("KeyFrames")]
+    runtimeclass CrossFadeEffectAnimation : XamlToolkit.WinUI.Animations.Animation
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CrossFadeEffectAnimation"/> class.
+        /// </summary>
+        CrossFadeEffectAnimation();
+
+        /// <summary>
+        /// Gets or sets the linked <see cref="CrossFadeEffect"/> instance to animate.
+        /// </summary>
+        XamlToolkit.WinUI.Media.CrossFadeEffect Target;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the final value for the animation.
+        /// </summary>
+        Windows.Foundation.IReference<Double> To;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the optional starting value for the animation.
+        /// </summary>
+        Windows.Foundation.IReference<Double> From;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the optional keyframe collection for the current animation.
+        /// Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+        /// </summary>
+        Windows.Foundation.Collections.IVector<XamlToolkit.WinUI.Animations.ScalarKeyFrame> KeyFrames;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty KeyFramesProperty{ get; };
+    }
+}
+"""

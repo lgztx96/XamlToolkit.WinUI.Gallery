@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.SettingsPageExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <!--  These styles can be referenced to create a consistent SettingsPage layout.  -->
+
+        <!--  Spacing between cards.  -->
+        <x:Double x:Key="SettingsCardSpacing">4</x:Double>
+
+        <!--  Style (incl. the correct spacing) of a section header.  -->
+        <Style
+            x:Key="SettingsSectionHeaderTextBlockStyle"
+            BasedOn="{StaticResource BodyStrongTextBlockStyle}"
+            TargetType="TextBlock">
+            <Setter Property="Margin" Value="1,30,0,6" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <StackPanel
+            MaxWidth="1000"
+            HorizontalAlignment="Stretch"
+            Spacing="{StaticResource SettingsCardSpacing}">
+            <StackPanel.ChildrenTransitions>
+                <EntranceThemeTransition FromVerticalOffset="50" />
+                <RepositionThemeTransition IsStaggeringEnabled="False" />
+            </StackPanel.ChildrenTransitions>
+
+            <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="Section 1" />
+
+            <ctk:SettingsCard Description="This is a default card, with the Header, HeaderIcon, Description and Content set" Header="This is the Header">
+                <ctk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE716;" />
+                </ctk:SettingsCard.HeaderIcon>
+                <ToggleSwitch IsOn="True" />
+            </ctk:SettingsCard>
+
+            <!--<ctk:SettingsExpander Description="The SettingsExpander has the same properties as a SettingsCard" Header="SettingsExpander">
+                <ctk:SettingsExpander.HeaderIcon>
+                    <FontIcon Glyph="&#xE91B;" />
+                </ctk:SettingsExpander.HeaderIcon>
+                <Button Content="Content" Style="{StaticResource AccentButtonStyle}" />
+                <ctk:SettingsExpander.Items>
+                    <ctk:SettingsCard Header="A basic SettingsCard within an SettingsExpander">
+                        <Button Content="Button" />
+                    </ctk:SettingsCard>
+                    <ctk:SettingsCard
+                        Description="SettingsCard within an Expander can be made clickable too!"
+                        Header="This item can be clicked"
+                        IsClickEnabled="True" />
+                    <ctk:SettingsCard ContentAlignment="Left">
+                        <CheckBox Content="Here the ContentAlignment is set to Left. This is great for e.g. CheckBoxes or RadioButtons" />
+                    </ctk:SettingsCard>
+                </ctk:SettingsExpander.Items>
+            </ctk:SettingsExpander>-->
+
+            <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="Section 2" />
+
+            <ctk:SettingsCard Description="Another card to show grouping of cards" Header="Another SettingsCard">
+                <ctk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE799;" />
+                </ctk:SettingsCard.HeaderIcon>
+                <ComboBox SelectedIndex="0">
+                    <ComboBoxItem Content="Option 1" />
+                    <ComboBoxItem Content="Option 2" />
+                    <ComboBoxItem Content="Option 3" />
+                </ComboBox>
+            </ctk:SettingsCard>
+
+            <ctk:SettingsCard Description="Another card to show grouping of cards" Header="Yet another SettingsCard">
+                <ctk:SettingsCard.HeaderIcon>
+                    <FontIcon Glyph="&#xE768;" />
+                </ctk:SettingsCard.HeaderIcon>
+                <Button Content="Content" />
+            </ctk:SettingsCard>
+
+            <!--  Example 'About' section.  -->
+            <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="About" />
+
+            <!--<ctk:SettingsExpander Description="© 2023. All rights reserved." Header="Community Toolkit Gallery">
+                <ctk:SettingsExpander.HeaderIcon>
+                    <SymbolIcon Symbol="Home" />
+                </ctk:SettingsExpander.HeaderIcon>
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    IsTextSelectionEnabled="True"
+                    Text="Version 0.9.0" />
+                <ctk:SettingsExpander.Items>
+                    <ctk:SettingsCard HorizontalContentAlignment="Left" ContentAlignment="Left">
+                        <StackPanel Margin="-12,0,0,0" Orientation="Vertical">
+                            <HyperlinkButton Content="Link 1" />
+                            <HyperlinkButton Content="Link 2" />
+                            <HyperlinkButton Content="Link 3" />
+                        </StackPanel>
+                    </ctk:SettingsCard>
+                </ctk:SettingsExpander.Items>
+            </ctk:SettingsExpander>-->
+
+            <HyperlinkButton Margin="0,8,0,0" Content="Send feedback" />
+        </StackPanel>
+    </Grid>
+</UserControl>

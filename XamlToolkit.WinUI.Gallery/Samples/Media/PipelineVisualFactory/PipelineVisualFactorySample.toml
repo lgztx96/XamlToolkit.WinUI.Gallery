@@ -1,0 +1,53 @@
+description = """
+A helper type that can be used to create sprite visuals with custom Win2D/Composition effects chains and attach them to UI elements.
+
+It can create the same visual brushes as the `PipelineBrush` type, but attaches them directly on the underlying `Visual` instance backing a UI element. This sample chains `BlurEffect`, `LuminanceToAlphaEffect`, `SaturationEffect` and `BlendEffect` over a backdrop source.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<media:UIElementExtensions.VisualFactory>
+    <media:PipelineVisualFactory Source="{media:BackdropSource}">
+        <media:BlurEffect Amount="15" />
+        <media:LuminanceToAlphaEffect />
+        <media:SaturationEffect Value="1.4" />
+        <media:BlendEffect Mode="Multiply" Source="{media:BackdropSource}" />
+    </media:PipelineVisualFactory>
+</media:UIElementExtensions.VisualFactory>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Media
+{
+    [webhosthidden]
+    [contentproperty("Effects")]
+    runtimeclass PipelineVisualFactory : PipelineVisualFactoryBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PipelineVisualFactory"/> class.
+        /// </summary>
+        PipelineVisualFactory();
+
+        /// <summary>
+        /// Gets or sets the source for the current pipeline (defaults to a <see cref="BackdropSourceExtension"/> with <see cref="AcrylicBackgroundSource.Backdrop"/> source).
+        /// </summary>
+        [noexcept]
+        XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder Source;
+
+        /// <summary>
+        /// Gets or sets the collection of effects to use in the current pipeline.
+        /// </summary>
+        Windows.Foundation.Collections.IVector<IPipelineEffect> Effects;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty EffectsProperty{ get; };
+    };
+}
+"""

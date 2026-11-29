@@ -1,0 +1,48 @@
+title = "IsEqualStateTrigger"
+
+description = """
+The `IsEqualStateTrigger` activates when its `Value` equals the configured `To` value. The comparison is type-converting, so a string `"0"` still matches a numeric `0`.
+
+Check the checkbox to an indeterminate state, or move the slider to `0`, to see each trigger fire.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Triggers"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<VisualState x:Name="checkstate">
+    <VisualState.StateTriggers>
+        <!--  Checkbox is null when indeterminate  -->
+        <triggers:IsEqualStateTrigger Value="{x:Bind checkbox.IsChecked, Mode=OneWay}" To="{x:Null}" />
+    </VisualState.StateTriggers>
+    <VisualState.Setters>
+        <Setter Target="checkStatus.Text" Value="indeterminate" />
+    </VisualState.Setters>
+</VisualState>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    [webhosthidden]
+    runtimeclass IsEqualStateTrigger : Microsoft.UI.Xaml.StateTriggerBase
+    {
+        IsEqualStateTrigger();
+
+        Object Value;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
+
+        Object To;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
+    }
+}
+"""

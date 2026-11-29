@@ -1,0 +1,75 @@
+title = "AlternateColor"
+
+description = '''
+Assign a background color to every other item. The demo applies `AlternateColor="Silver"` to a `ListView`.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/ListViewBase"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ListView MaxHeight="200" ui:ListViewExtensions.AlternateColor="Silver">
+    <ListView.Items>
+        <x:String>One</x:String>
+        <x:String>Two</x:String>
+        <x:String>Three</x:String>
+        <x:String>Four</x:String>
+        <x:String>Five</x:String>
+        <x:String>Six</x:String>
+        <x:String>Seven</x:String>
+        <x:String>Eight</x:String>
+        <x:String>Nine</x:String>
+        <x:String>Ten</x:String>
+    </ListView.Items>
+</ListView>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    [webhosthidden]
+    static runtimeclass ListViewExtensions
+    {
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AlternateColorProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AlternateItemTemplateProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CommandProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemContainerStretchDirectionProperty{ get; };
+
+        static Microsoft.UI.Xaml.Media.Brush GetAlternateColor(Microsoft.UI.Xaml.Controls.ListViewBase obj);
+
+        static void SetAlternateColor(Microsoft.UI.Xaml.Controls.ListViewBase obj, Microsoft.UI.Xaml.Media.Brush value);
+
+        static Microsoft.UI.Xaml.DataTemplate GetAlternateItemTemplate(Microsoft.UI.Xaml.Controls.ListViewBase obj);
+
+        static void SetAlternateItemTemplate(Microsoft.UI.Xaml.Controls.ListViewBase obj, Microsoft.UI.Xaml.DataTemplate value);
+
+        static Microsoft.UI.Xaml.Input.ICommand GetCommand(Microsoft.UI.Xaml.Controls.ListViewBase obj);
+
+        static void SetCommand(Microsoft.UI.Xaml.Controls.ListViewBase obj, Microsoft.UI.Xaml.Input.ICommand value);
+
+        static Windows.Foundation.IReference<ItemContainerStretchDirection> GetItemContainerStretchDirection(Microsoft.UI.Xaml.Controls.ListViewBase obj);
+
+        static void SetItemContainerStretchDirection(Microsoft.UI.Xaml.Controls.ListViewBase obj, Windows.Foundation.IReference<ItemContainerStretchDirection> value);
+
+        static void DeselectAll(Microsoft.UI.Xaml.Controls.ListViewBase list);
+
+        static void SelectAllSafe(Microsoft.UI.Xaml.Controls.ListViewBase list);
+
+        static Windows.Foundation.IAsyncAction SmoothScrollIntoViewWithIndexAsync(Microsoft.UI.Xaml.Controls.ListViewBase listViewBase, Int32 index, ScrollItemPlacement itemPlacement, Boolean disableAnimation, Boolean scrollIfVisible, Int32 additionalHorizontalOffset, Int32 additionalVerticalOffset);
+
+        static Windows.Foundation.IAsyncAction SmoothScrollIntoViewWithItemAsync(Microsoft.UI.Xaml.Controls.ListViewBase listViewBase, Object item, ScrollItemPlacement itemPlacement, Boolean disableAnimation, Boolean scrollIfVisible, Int32 additionalHorizontalOffset, Int32 additionalVerticalOffset);
+    }
+}
+"""

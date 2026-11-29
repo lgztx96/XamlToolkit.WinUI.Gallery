@@ -1,0 +1,59 @@
+title = "Microsoft Store NavigationView style"
+
+description = """
+`StoreNavigationViewStyle` is a XAML style, not a separate control. It restyles the built-in
+`NavigationView` into the Microsoft Store-style rail: a compact 72 px pane with the icon above each
+label, a solid backplate for the selected item and an accent selection indicator. It also selects the
+matching `NavigationViewItemStoreStyle`, hides the header, back button and built-in settings item, and
+collapses the label of the selected item so only its icon remains.
+
+Merge `StoreNavigationViewStyle.xaml` into the page or application resources and set the style on a
+regular `NavigationView`. All behavior still comes from the standard control; no custom item template
+is required — each item just needs an `Icon` and `Content`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/blob/master/XamlToolkit.Labs.WinUI/Styles/StoreNavigationViewStyle.xaml"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<UserControl.Resources>
+    <ResourceDictionary Source="ms-appx:///XamlToolkit.Labs.WinUI/Styles/StoreNavigationViewStyle.xaml" />
+</UserControl.Resources>
+
+<NavigationView
+    SelectedIndex="0"
+    Style="{StaticResource StoreNavigationViewStyle}">
+    <NavigationView.MenuItems>
+        <NavigationViewItem Content="Home">
+            <NavigationViewItem.Icon>
+                <FontIcon Glyph="&#xE80F;" />
+            </NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem Content="Gallery">
+            <NavigationViewItem.Icon>
+                <FontIcon Glyph="&#xE8B9;" />
+            </NavigationViewItem.Icon>
+        </NavigationViewItem>
+        <NavigationViewItem Content="Library">
+            <NavigationViewItem.Icon>
+                <FontIcon Glyph="&#xE8F1;" />
+            </NavigationViewItem.Icon>
+        </NavigationViewItem>
+    </NavigationView.MenuItems>
+    <NavigationView.FooterMenuItems>
+        <NavigationViewItem Content="Settings">
+            <NavigationViewItem.Icon>
+                <FontIcon Glyph="&#xE713;" />
+            </NavigationViewItem.Icon>
+        </NavigationViewItem>
+    </NavigationView.FooterMenuItems>
+    <Grid>
+        <!-- page content -->
+    </Grid>
+</NavigationView>
+'''

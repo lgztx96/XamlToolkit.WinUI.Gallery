@@ -1,0 +1,84 @@
+description = """
+The `InvokeActionsActivity` runs an arbitrary set of `IAction` instances as part of an `AnimationSet` sequence.
+
+In this sample the button's `MoveAnimation` fades the text out, changes its foreground, then fades it back in.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Button
+    Width="140"
+    Height="140"
+    HorizontalAlignment="Center"
+    VerticalAlignment="Center">
+    <animations:Explicit.Animations>
+        <animations:AnimationSet x:Name="MoveAnimation" IsSequential="True">
+            <animations:StartAnimationActivity Animation="{x:Bind FadeOutAnimation}" />
+            <behaviors:InvokeActionsActivity>
+                <interactivity:ChangeDependencyPropertyAction TargetObject="{x:Bind MyText}" Property="{x:Bind muxc:TextBlock.ForegroundProperty}">
+                    <interactivity:ChangeDependencyPropertyAction.Value>
+                        <SolidColorBrush>Purple</SolidColorBrush>
+                    </interactivity:ChangeDependencyPropertyAction.Value>
+                </interactivity:ChangeDependencyPropertyAction>
+            </behaviors:InvokeActionsActivity>
+            <animations:StartAnimationActivity Animation="{x:Bind FadeInAnimation}" Delay="0:0:2" />
+        </animations:AnimationSet>
+    </animations:Explicit.Animations>
+
+    <TextBlock x:Name="MyText" Text="🦙 Text">
+        <animations:Explicit.Animations>
+            <animations:AnimationSet x:Name="FadeOutAnimation">
+                <animations:OpacityAnimation
+                    Delay="0"
+                    EasingMode="EaseOut"
+                    EasingType="Linear"
+                    From="1"
+                    To="0"
+                    Duration="0:0:1" />
+            </animations:AnimationSet>
+            <animations:AnimationSet x:Name="FadeInAnimation">
+                <animations:OpacityAnimation
+                    Delay="0"
+                    EasingMode="EaseOut"
+                    EasingType="Linear"
+                    From="0"
+                    To="1"
+                    Duration="0:0:1" />
+            </animations:AnimationSet>
+        </animations:Explicit.Animations>
+    </TextBlock>
+
+    <interactivity:Interaction.Behaviors>
+        <interactivity:EventTriggerBehavior EventName="Click">
+            <interactivity:ChangeDependencyPropertyAction TargetObject="{x:Bind MyText}" Property="{x:Bind muxc:TextBlock.ForegroundProperty}">
+                <interactivity:ChangeDependencyPropertyAction.Value>
+                    <SolidColorBrush>White</SolidColorBrush>
+                </interactivity:ChangeDependencyPropertyAction.Value>
+            </interactivity:ChangeDependencyPropertyAction>
+            <behaviors:StartAnimationAction Animation="{x:Bind MoveAnimation}" />
+        </interactivity:EventTriggerBehavior>
+    </interactivity:Interaction.Behaviors>
+</Button>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Behaviors
+{
+    runtimeclass InvokeActionsActivity : XamlToolkit.WinUI.Animations.Activity, XamlToolkit.WinUI.Animations.IActivity
+    {
+        InvokeActionsActivity();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ActionsProperty{ get; };
+
+        XamlToolkit.WinUI.Interactivity.ActionCollection Actions{ get; };
+    }
+}
+"""

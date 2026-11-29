@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="XamlToolkit.WinUI.Gallery.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <Style
+            x:Key="SettingsSectionHeaderTextBlockStyle"
+            BasedOn="{StaticResource BodyStrongTextBlockStyle}"
+            TargetType="TextBlock">
+            <Setter Property="Margin" Value="1,30,0,6" />
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock
+            Margin="36,24,36,0"
+            Style="{StaticResource TitleTextBlockStyle}"
+            Text="Settings" />
+
+        <ScrollViewer
+            Grid.Row="1"
+            Padding="36,0,36,36"
+            VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="4">
+                <StackPanel.ChildrenTransitions>
+                    <RepositionThemeTransition />
+                </StackPanel.ChildrenTransitions>
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="Appearance" />
+                <ctk:SettingsCard Description="Select which app theme to display" Header="App theme">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE790;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <ComboBox x:Name="ThemeMode" SelectionChanged="ThemeMode_SelectionChanged">
+                        <ComboBoxItem Content="Light" Tag="Light" />
+                        <ComboBoxItem Content="Dark" Tag="Dark" />
+                        <ComboBoxItem Content="Use system setting" Tag="Default" />
+                    </ComboBox>
+                </ctk:SettingsCard>
+                <ctk:SettingsCard Description="Select the window backdrop material" Header="Window backdrop">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE7F4;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <ComboBox x:Name="BackdropMode" SelectionChanged="BackdropMode_SelectionChanged">
+                        <ComboBoxItem Content="Mica" Tag="Mica" />
+                        <ComboBoxItem Content="Mica Alt" Tag="MicaAlt" />
+                        <ComboBoxItem Content="Acrylic" Tag="Acrylic" />
+                        <ComboBoxItem Content="None" Tag="None" />
+                    </ComboBox>
+                </ctk:SettingsCard>
+                <ctk:SettingsCard Header="Navigation style">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE8B0;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <ComboBox x:Name="NavigationLocation" SelectionChanged="NavigationLocation_SelectionChanged">
+                        <ComboBoxItem Content="Left" />
+                        <ComboBoxItem Content="Top" />
+                    </ComboBox>
+                </ctk:SettingsCard>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

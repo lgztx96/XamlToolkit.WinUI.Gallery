@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Labs.StoreNavigationViewExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <!--  The store rail styles live in a separate dictionary that is not auto-imported.  -->
+    <UserControl.Resources>
+        <ResourceDictionary Source="ms-appx:///XamlToolkit.Labs.WinUI/Styles/StoreNavigationViewStyle.xaml" />
+    </UserControl.Resources>
+
+    <Border
+        Height="380"
+        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="8">
+        <NavigationView
+            x:Name="StoreNavigation"
+            SelectionChanged="OnSelectionChanged"
+            Style="{StaticResource StoreNavigationViewStyle}">
+            <NavigationView.MenuItems>
+                <NavigationViewItem Content="Home">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE80F;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Gallery">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8B9;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                <NavigationViewItem Content="Library">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8F1;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem Content="Settings">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
+
+            <Grid Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <Grid
+                    Padding="24"
+                    RowSpacing="16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Spacing="2">
+                        <TextBlock
+                            x:Name="ContentTitle"
+                            Style="{StaticResource TitleTextBlockStyle}"
+                            Text="Home" />
+                        <TextBlock
+                            x:Name="ContentSubtitle"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="The selected page is shown here." />
+                    </StackPanel>
+
+                    <Border
+                        Grid.Row="1"
+                        Background="{ThemeResource AccentFillColorDefaultBrush}"
+                        CornerRadius="8">
+                        <StackPanel
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="8">
+                            <FontIcon
+                                FontSize="40"
+                                Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                Glyph="&#xE719;" />
+                            <TextBlock
+                                Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                Style="{StaticResource SubtitleTextBlockStyle}"
+                                Text="Microsoft Store" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Grid>
+        </NavigationView>
+    </Border>
+</UserControl>

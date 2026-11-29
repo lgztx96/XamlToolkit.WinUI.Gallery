@@ -1,0 +1,78 @@
+title = "Feature showcase"
+
+description = """
+Renders a comprehensive Markdown document through the Direct2D `MarkdownView`: headings, emphasis, lists, task lists, code blocks, block quotes, tables, links, horizontal rules, LaTeX math, Mermaid diagrams and an animated GIF. The options pane toggles `IsTextSelectionEnabled` and `AutoScrollToEnd`, and sets `BaseUrl`; press **Stream document** to replay the document through `Reset()` and `Append()`. Mermaid requires the `Full` native variant; this gallery selects it with `XamlToolkitMarkdownVariant`.
+"""
+
+source = "https://github.com/lgztx96/XamlToolkit.WinUI.Markdown/tree/master/winui-markdown"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Markdown"
+name = "XamlToolkit.WinUI.Markdown"
+version = "0.1.2-alpha"
+
+[code]
+xaml = '''
+<md:MarkdownView
+    xmlns:md="using:XamlToolkit.WinUI.Markdown"
+    x:Name="MarkdownView"
+    Height="520"
+    Margin="12"
+    IsTextSelectionEnabled="{x:Bind IsTextSelectionEnabled, Mode=OneWay}"
+    AutoScrollToEnd="{x:Bind AutoScrollToEnd, Mode=OneWay}"
+    BaseUrl="{x:Bind BaseUrl, Mode=OneWay}"
+    Text="{x:Bind MarkdownText, Mode=OneTime}" />
+'''
+
+csharp = '''
+// MarkdownView has its own ScrollViewer, so it can be placed directly in a page.
+public string MarkdownText { get; } = """
+    # MarkdownView
+
+    Direct2D rendering with **DirectWrite** text layout.
+    """;
+
+// Replay the document as a stream: Reset clears the view and starts an implicit
+// stream, then Append completes unfinished syntax before each parse.
+private void Stream()
+{
+    MarkdownView.Reset();
+
+    foreach (var chunk in Chunk(MarkdownText, 32))
+    {
+        MarkdownView.Append(chunk);
+    }
+}
+'''
+
+idl = '''
+namespace XamlToolkit.WinUI.Markdown
+{
+    [Microsoft.UI.Xaml.Markup.ContentProperty(Name = "Text")]
+    [TemplatePart(Name = "PART_ScrollViewer", Type = Microsoft.UI.Xaml.Controls.ScrollViewer)]
+    [TemplatePart(Name = "PART_ContentSizer", Type = Microsoft.UI.Xaml.Controls.Grid)]
+    [TemplatePart(Name = "PART_SurfaceHost", Type = Microsoft.UI.Xaml.Controls.Grid)]
+    runtimeclass MarkdownView : Microsoft.UI.Xaml.Controls.Control
+    {
+        MarkdownView();
+        String Text{ get; set; };
+        void Append(String text);
+        void Reset();
+        Boolean AutoScrollToEnd{ get; set; };
+        String BaseUrl{ get; set; };
+        IImageProvider ImageProvider{ get; set; };
+        Boolean IsTextSelectionEnabled{ get; set; };
+        Boolean CanCopy{ get; };
+        void SelectAll();
+        void ClearSelection();
+        void Copy();
+        void ScrollToEnd();
+        event Windows.Foundation.EventHandler<LinkClickedEventArgs> LinkClicked;
+        [noexcept] static Microsoft.UI.Xaml.DependencyProperty TextProperty{ get; };
+        [noexcept] static Microsoft.UI.Xaml.DependencyProperty AutoScrollToEndProperty{ get; };
+        [noexcept] static Microsoft.UI.Xaml.DependencyProperty BaseUrlProperty{ get; };
+        [noexcept] static Microsoft.UI.Xaml.DependencyProperty ImageProviderProperty{ get; };
+        [noexcept] static Microsoft.UI.Xaml.DependencyProperty IsTextSelectionEnabledProperty{ get; };
+    }
+}
+'''

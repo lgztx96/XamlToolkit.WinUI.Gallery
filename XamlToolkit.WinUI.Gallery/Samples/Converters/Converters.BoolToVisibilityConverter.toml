@@ -1,0 +1,41 @@
+title = "BoolToVisibilityConverter"
+
+description = """
+Converts a boolean value into a `Visibility` enumeration. `ConverterParameter=True` inverts the logic.
+
+Toggle the switch to show or hide the two images (the second uses the inverted converter).
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Converters"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Converters"
+name = "XamlToolkit.WinUI.Converters.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+
+<Image
+    HorizontalAlignment="Left"
+    Source="ms-appx:///Assets/ToolkitIcon.png"
+    Visibility="{x:Bind MyBooleanValue, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+<Image
+    HorizontalAlignment="Left"
+    Source="ms-appx:///Assets/ToolkitIcon.png"
+    Visibility="{x:Bind MyBooleanValue, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=True}" />
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Converters
+{
+    [webhosthidden]
+    [default_interface]
+    runtimeclass BoolToVisibilityConverter : BoolToObjectConverter
+    {
+        BoolToVisibilityConverter();
+    }
+}
+"""

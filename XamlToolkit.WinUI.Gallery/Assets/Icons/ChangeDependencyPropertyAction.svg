@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68C0A9"/><stop offset=".16" stop-color="#43A384"/><stop offset=".62" stop-color="#43A384"/><stop offset="1" stop-color="#337368"/></linearGradient><radialGradient id="sh" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#16273A" stop-opacity=".18"/><stop offset="1" stop-color="#16273A" stop-opacity="0"/></radialGradient></defs>
+  <rect x="8" y="16" width="25" height="40" rx="6" fill="#43A384"/>
+  <rect x="39" y="16" width="25" height="40" rx="6" fill="#087F73"/>
+  <path d="M28 27h16M28 45h16" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="25" cy="27" r="5" fill="#FFF"/>
+  <circle cx="47" cy="45" r="5" fill="#FFF"/>
+  <path d="M25 32v8c0 3 2 5 5 5h11" fill="none" stroke="#5C5FC0" stroke-width="4" stroke-linecap="round"/>
+  <path d="M36 39l6 6-6 6" fill="none" stroke="#5C5FC0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="43" y="29" font-family="Segoe UI, sans-serif" font-size="8" font-weight="700" fill="#FFF">DP</text>
+  <ellipse cx="36" cy="61" rx="18" ry="3" fill="url(#sh)"/>
+</svg>

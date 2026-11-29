@@ -1,0 +1,86 @@
+title = "SettingsCard basics"
+
+description = """
+The **SettingsCard** displays a single setting with a `Header`, `Description`, `HeaderIcon` and `Content`. The `Description` can host plain text or custom objects such as a `HyperlinkButton`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/SettingsControls"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:SettingsCard
+    Header="This is the Header"
+    Description="This is a default card, with the Header, HeaderIcon, Description and Content set.">
+    <ctk:SettingsCard.HeaderIcon>
+        <FontIcon Glyph="&#xE799;" />
+    </ctk:SettingsCard.HeaderIcon>
+    <ComboBox SelectedIndex="0">
+        <ComboBoxItem Content="Option 1" />
+        <ComboBoxItem Content="Option 2" />
+        <ComboBoxItem Content="Option 3" />
+    </ComboBox>
+</ctk:SettingsCard>
+
+<ctk:SettingsCard Header="A card with custom objects as its Description">
+    <ctk:SettingsCard.Description>
+        <HyperlinkButton Content="Learn more about Phone Link" />
+    </ctk:SettingsCard.Description>
+    <Button Content="Open Phone Link" Style="{StaticResource AccentButtonStyle}" />
+</ctk:SettingsCard>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass SettingsCard : Microsoft.UI.Xaml.Controls.Primitives.ButtonBase
+    {
+        SettingsCard();
+
+        Object Header;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+
+        Object Description;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
+
+        Microsoft.UI.Xaml.Controls.IconElement HeaderIcon;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty HeaderIconProperty{ get; };
+
+        Microsoft.UI.Xaml.Controls.IconElement ActionIcon;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ActionIconProperty{ get; };
+
+        String ActionIconToolTip;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ActionIconToolTipProperty{ get; };
+
+        Boolean IsClickEnabled;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsClickEnabledProperty{ get; };
+
+        Boolean IsActionIconVisible;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsActionIconVisibleProperty{ get; };
+
+        ContentAlignment ContentAlignment;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ContentAlignmentProperty{ get; };
+    }
+}
+"""

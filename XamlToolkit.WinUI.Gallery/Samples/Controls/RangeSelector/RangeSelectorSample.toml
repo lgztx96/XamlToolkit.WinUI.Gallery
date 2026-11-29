@@ -1,0 +1,99 @@
+description = """
+A **RangeSelector** is a *double slider* that lets the user select a sub-range of values from a larger range. It is similar to a regular `Slider` and shares the `Minimum`, `Maximum` and `StepFrequency` properties.
+
+Drag either thumb to change the selection — the values below update live through two-way `x:Bind`.
+
+> **Note** — when `Orientation` is `Vertical`, set `VerticalAlignment` to `Stretch` so the control has room to fill.
+
+> **Note** — inside a `ScrollViewer`, handle `ThumbDragStarted` and `ThumbDragCompleted` to disable scrolling while a thumb is dragged.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/RangeSelector"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<ctk:RangeSelector
+    IsEnabled="True"
+    Maximum="100"
+    Minimum="0"
+    Orientation="Horizontal"
+    RangeEnd="80"
+    RangeStart="20"
+    StepFrequency="1" />
+"""
+
+cpp = """
+#include <winrt/XamlToolkit.WinUI.Controls.h>
+
+using namespace winrt::XamlToolkit::WinUI::Controls;
+
+RangeSelector selector;
+selector.Minimum(0);
+selector.Maximum(100);
+selector.RangeStart(20);
+selector.RangeEnd(80);
+selector.StepFrequency(1);
+
+double rangeStart = 20;
+double rangeEnd = 80;
+
+// ValueChanged fires for either thumb. The enum names refer to the bounds of the selected range,
+// so MinimumValue means the start thumb moved and MaximumValue the end thumb.
+selector.ValueChanged([&](RangeSelector const& sender, RangeChangedEventArgs const& e)
+{
+    if (e.ChangedRangeProperty() == RangeSelectorProperty::MinimumValue)
+    {
+        rangeStart = sender.RangeStart();
+    }
+    else
+    {
+        rangeEnd = sender.RangeEnd();
+    }
+});
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass RangeSelector : Microsoft.UI.Xaml.Controls.Control
+    {
+        RangeSelector();
+
+        event Microsoft.UI.Xaml.Controls.Primitives.DragStartedEventHandler ThumbDragStarted;
+
+        event Microsoft.UI.Xaml.Controls.Primitives.DragCompletedEventHandler ThumbDragCompleted;
+
+        event Windows.Foundation.EventHandler<RangeChangedEventArgs> ValueChanged;
+
+        Microsoft.UI.Xaml.DependencyProperty MinimumProperty{ get; };
+
+        Microsoft.UI.Xaml.DependencyProperty MaximumProperty{ get; };
+
+        Microsoft.UI.Xaml.DependencyProperty RangeStartProperty{ get; };
+
+        Microsoft.UI.Xaml.DependencyProperty RangeEndProperty{ get; };
+
+        Microsoft.UI.Xaml.DependencyProperty StepFrequencyProperty{ get; };
+
+        Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+
+        Double Minimum;
+
+        Double Maximum;
+
+        Double RangeStart;
+
+        Double RangeEnd;
+
+        Double StepFrequency;
+
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+    }
+}
+"""

@@ -1,0 +1,62 @@
+title = "Basic attached drop shadow"
+
+description = '''
+Attach an `AttachedDropShadow` to an element and point `CastTo` at a sibling element that sits behind it.
+That sibling casts the shadow, so the parent element cannot be used as the target.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/Shadows"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<Grid>
+    <Border x:Name="BasicShadowTarget" />
+    <Border
+        Width="100"
+        Height="100"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="32">
+        <Border.Background>
+            <ImageBrush ImageSource="ms-appx:///Assets/Owl.jpg" />
+        </Border.Background>
+        <ui:Effects.Shadow>
+            <ui:AttachedDropShadow
+                CastTo="{x:Bind BasicShadowTarget}"
+                CornerRadius="32"
+                Offset="4,4" />
+        </ui:Effects.Shadow>
+    </Border>
+</Grid>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    [webhosthidden]
+    runtimeclass AttachedDropShadow : AttachedShadowBase
+    {
+        AttachedDropShadow();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsMaskedProperty{ get; };
+
+        Boolean IsMasked;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CornerRadiusProperty{ get; };
+
+        Double CornerRadius;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CastToProperty{ get; };
+
+        Microsoft.UI.Xaml.FrameworkElement CastTo;
+    }
+}
+"""

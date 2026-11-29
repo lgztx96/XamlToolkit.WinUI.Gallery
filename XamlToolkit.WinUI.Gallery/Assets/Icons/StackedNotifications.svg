@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67BA47"/><stop offset=".16" stop-color="#52B236"/><stop offset=".62" stop-color="#3B9036"/><stop offset="1" stop-color="#2E6A2D"/></linearGradient><radialGradient id="sh" cx="0.5" cy="0.5" r="0.5"><stop stop-color="#16273A" stop-opacity=".18"/><stop offset="1" stop-color="#16273A" stop-opacity="0"/></radialGradient></defs>
+  <rect x="20" y="14" width="36" height="22" rx="5" fill="#D3F6C1"/>
+  <rect x="16" y="22" width="36" height="22" rx="5" fill="#A9B7C6"/>
+    <rect x="8" y="27" width="36" height="22" rx="5" fill="#08783C" opacity=".45"/>
+  <rect x="7" y="25" width="36" height="22" rx="5" fill="#52B236"/>
+<rect x="12" y="30" width="36" height="22" rx="5" fill="url(#g)"/>
+  <rect x="18" y="38" width="8" height="6" rx="2" fill="#FFFFFF" opacity=".9"/>
+  <rect x="30" y="39" width="12" height="4" rx="2" fill="#FFFFFF" opacity=".7"/>
+  <ellipse cx="36" cy="61" rx="18" ry="3" fill="url(#sh)"/>
+</svg>

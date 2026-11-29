@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Extensions.NullableBoolExtensionExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XamlToolkit.WinUI.Gallery.Samples.Extensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:XamlToolkit.WinUI"
+    mc:Ignorable="d">
+    <UserControl.Resources>
+        <local:NullableBoolHost x:Key="ValueTrue" NullableBool="{ui:NullableBool Value=True}" />
+        <local:NullableBoolHost x:Key="ValueFalse" NullableBool="{ui:NullableBool Value=False}" />
+        <local:NullableBoolHost x:Key="ValueNull" NullableBool="{ui:NullableBool IsNull=True}" />
+    </UserControl.Resources>
+    <StackPanel Padding="12" Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="Value=True" />
+            <TextBlock x:Name="ValueTrueResult" FontWeight="SemiBold" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="Value=False" />
+            <TextBlock x:Name="ValueFalseResult" FontWeight="SemiBold" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="IsNull=True" />
+            <TextBlock x:Name="ValueNullResult" FontWeight="SemiBold" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

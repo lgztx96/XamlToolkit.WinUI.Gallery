@@ -1,0 +1,58 @@
+title = "DataRow hybrid setup"
+
+description = """
+The first step toward `DataTable`: replace the `Grid` in the item template with a `DataRow` panel and
+remove the `Grid.Column` attributes. `DataRow` lays each subsequent child into the next column
+automatically, while the header stays as a plain `Grid`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/DataTable"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:HeaderedItemsControl ItemsSource="{x:Bind InventoryItems}">
+    <ctk:HeaderedItemsControl.Header>
+        <Grid Padding="0,8" ColumnSpacing="16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80" />
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="100" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Id" />
+            <TextBlock
+                Grid.Column="1"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Name" />
+            <TextBlock
+                Grid.Column="2"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Description" />
+            <TextBlock
+                Grid.Column="3"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="Quantity" />
+        </Grid>
+    </ctk:HeaderedItemsControl.Header>
+    <ctk:HeaderedItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="local:InventoryItem">
+            <labs:DataRow>
+                <TextBlock Text="{x:Bind Id}" />
+                <TextBlock Text="{x:Bind Name}" />
+                <TextBlock Text="{x:Bind Description}" />
+                <TextBlock Text="{x:Bind Quantity}" />
+            </labs:DataRow>
+        </DataTemplate>
+    </ctk:HeaderedItemsControl.ItemTemplate>
+    <ctk:HeaderedItemsControl.ItemContainerStyle>
+        <Style TargetType="ContentPresenter">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+    </ctk:HeaderedItemsControl.ItemContainerStyle>
+</ctk:HeaderedItemsControl>
+'''

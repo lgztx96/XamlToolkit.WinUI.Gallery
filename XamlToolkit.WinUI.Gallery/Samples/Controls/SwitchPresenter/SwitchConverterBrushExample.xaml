@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.SwitchConverterBrushExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <!--  SwitchConverter lets you easily convert general values to resources  -->
+        <ctk:SwitchConverter x:Key="StatusToColorSwitchConverter">
+            <ctk:Case Content="{ThemeResource SystemFillColorSuccessBrush}" Value="Success" />
+            <ctk:Case Content="{ThemeResource SystemFillColorCautionBrush}" Value="Warning" />
+            <ctk:Case Content="{ThemeResource SystemFillColorCriticalBrush}" Value="Error" />
+        </ctk:SwitchConverter>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="8">
+        <ComboBox
+            x:Name="StatusPicker"
+            Header="Pick a status"
+            SelectedIndex="0">
+            <x:String>Success</x:String>
+            <x:String>Warning</x:String>
+            <x:String>Error</x:String>
+        </ComboBox>
+        <TextBlock Text="This is it, this is the demo:" />
+        <TextBlock
+            FontWeight="SemiBold"
+            Foreground="{x:Bind StatusPicker.SelectedItem, Converter={StaticResource StatusToColorSwitchConverter}, Mode=OneWay}"
+            Text="{x:Bind StatusPicker.SelectedItem, Mode=OneWay}" />
+    </StackPanel>
+</UserControl>

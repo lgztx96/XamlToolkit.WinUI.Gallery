@@ -1,0 +1,87 @@
+title = "SettingsExpander with ItemsSource"
+
+description = """
+`SettingsExpander` is an `ItemsControl`, so its items can be driven by a collection via `ItemsSource`. Use `ItemTemplate` to define how a data object maps to a `SettingsCard`, and `ItemsHeader` / `ItemsFooter` to host custom content around the list.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/SettingsControls"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:SettingsExpander
+    Description="The SettingsExpander can use ItemsSource to define its Items."
+    Header="Settings Expander with ItemsSource"
+    ItemsSource="{x:Bind MyDataSet}">
+    <ctk:SettingsExpander.HeaderIcon>
+        <FontIcon Glyph="&#xEA37;" />
+    </ctk:SettingsExpander.HeaderIcon>
+    <ctk:SettingsExpander.ItemTemplate>
+        <DataTemplate x:DataType="sc:MyDataModel">
+            <ctk:SettingsCard Description="{x:Bind Info}" Header="{x:Bind Name}">
+                <HyperlinkButton Content="{x:Bind LinkDescription}" NavigateUri="{x:Bind Url}" />
+            </ctk:SettingsCard>
+        </DataTemplate>
+    </ctk:SettingsExpander.ItemTemplate>
+    <ctk:SettingsExpander.ItemsHeader>
+        <InfoBar
+            Title="This is the ItemsHeader"
+            BorderThickness="0"
+            CornerRadius="0"
+            IsIconVisible="False"
+            IsOpen="True"
+            Severity="Success">
+            <InfoBar.ActionButton>
+                <HyperlinkButton Content="It can host custom content" />
+            </InfoBar.ActionButton>
+        </InfoBar>
+    </ctk:SettingsExpander.ItemsHeader>
+    <ctk:SettingsExpander.ItemsFooter>
+        <ctk:SettingsCard Header="This is the ItemsFooter" Style="{StaticResource DefaultSettingsExpanderItemStyle}">
+            <Button Content="Add a device" />
+        </ctk:SettingsCard>
+    </ctk:SettingsExpander.ItemsFooter>
+</ctk:SettingsExpander>
+'''
+
+csharp = '''
+public class MyDataModel
+{
+    public string Name { get; set; } = string.Empty;
+
+    public string Info { get; set; } = string.Empty;
+
+    public string LinkDescription { get; set; } = string.Empty;
+
+    public Uri Url { get; set; } = new("https://microsoft.com/");
+}
+
+public ObservableCollection<MyDataModel> MyDataSet { get; } = new()
+{
+    new()
+    {
+        Name = "First Item",
+        Info = "More about first item.",
+        LinkDescription = "Click here for more on first item.",
+        Url = new Uri("https://microsoft.com/"),
+    },
+    new()
+    {
+        Name = "Second Item",
+        Info = "More about second item.",
+        LinkDescription = "Click here for more on second item.",
+        Url = new Uri("https://xbox.com/"),
+    },
+    new()
+    {
+        Name = "Third Item",
+        Info = "More about third item.",
+        LinkDescription = "Click here for more on third item.",
+        Url = new Uri("https://toolkitlabs.dev/"),
+    },
+};
+'''

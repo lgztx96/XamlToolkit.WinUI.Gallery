@@ -1,0 +1,46 @@
+title = "Animated badge on a TabView item"
+
+description = """
+An `InfoBadge` adorner on a `TabViewItem` with implicit show/hide animations. Changing the badge
+value or toggling visibility triggers the rotation, translation and opacity animations.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/Adorners"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<muxc:TabView TabCloseRequested="TabView_TabCloseRequested">
+    <muxc:TabViewItem Header="Home">
+        <labs:AdornerLayer.Xaml>
+            <muxc:InfoBadge
+                Margin="-4,-8"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                IsHitTestVisible="False"
+                Opacity="0.9"
+                Visibility="{x:Bind IsAdornerVisible, Mode=OneWay}"
+                Value="{x:Bind (x:Int32)BadgeValue, Mode=OneWay}">
+                <animations:Implicit.ShowAnimations>
+                    <animations:RotationInDegreesAnimation From="45" To="0" Duration="0:0:1" />
+                    <animations:TranslationAnimation From="0, 1, 0" To="0" Duration="0:0:1" />
+                    <animations:OpacityAnimation From="0" To="1.0" Duration="0:0:1" />
+                </animations:Implicit.ShowAnimations>
+                <animations:Implicit.HideAnimations>
+                    <animations:OpacityAnimation To="0.0" Duration="0:0:1" />
+                    <animations:ScalarAnimation Target="Translation.Y" To="5" Duration="0:0:1">
+                        <animations:ScalarKeyFrame Key="0.1" Value="-10" />
+                        <animations:ScalarKeyFrame Key="0.5" Value="0.0" />
+                    </animations:ScalarAnimation>
+                </animations:Implicit.HideAnimations>
+            </muxc:InfoBadge>
+        </labs:AdornerLayer.Xaml>
+    </muxc:TabViewItem>
+    <muxc:TabViewItem Header="Document 1" />
+    <muxc:TabViewItem Header="Document 2" />
+</muxc:TabView>
+'''

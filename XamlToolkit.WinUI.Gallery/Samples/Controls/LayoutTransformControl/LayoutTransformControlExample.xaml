@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.LayoutTransformControlExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Grid ColumnSpacing="24" RowSpacing="24">
+        <Grid.Resources>
+            <Style x:Key="BorderCardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="12" />
+                <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadius}" />
+            </Style>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <!--  Layout Transform Fixed Size  -->
+        <ctk:LayoutTransformControl>
+            <ctk:LayoutTransformControl.Transform>
+                <TransformGroup>
+                    <RotateTransform Angle="{x:Bind Angle, Mode=OneWay}" />
+                    <ScaleTransform ScaleX="{x:Bind CustomScaleX, Mode=OneWay}" ScaleY="{x:Bind CustomScaleY, Mode=OneWay}" />
+                    <SkewTransform AngleX="{x:Bind SkewX, Mode=OneWay}" AngleY="{x:Bind SkewY, Mode=OneWay}" />
+                </TransformGroup>
+            </ctk:LayoutTransformControl.Transform>
+            <Border
+                Width="200"
+                Height="50"
+                Style="{StaticResource BorderCardStyle}">
+                <TextBlock Text="Layout Fixed Size." />
+            </Border>
+        </ctk:LayoutTransformControl>
+
+        <!--  Layout Transform Full Size  -->
+        <ctk:LayoutTransformControl Grid.Column="1">
+            <ctk:LayoutTransformControl.Transform>
+                <TransformGroup>
+                    <RotateTransform Angle="{x:Bind Angle, Mode=OneWay}" />
+                    <ScaleTransform ScaleX="{x:Bind CustomScaleX, Mode=OneWay}" ScaleY="{x:Bind CustomScaleY, Mode=OneWay}" />
+                    <SkewTransform AngleX="{x:Bind SkewX, Mode=OneWay}" AngleY="{x:Bind SkewY, Mode=OneWay}" />
+                </TransformGroup>
+            </ctk:LayoutTransformControl.Transform>
+            <Border Style="{StaticResource BorderCardStyle}">
+                <TextBlock Text="Layout Full Frame." />
+            </Border>
+        </ctk:LayoutTransformControl>
+
+        <!--  Render Transform Fixed Size  -->
+        <Border
+            Grid.Row="1"
+            Width="200"
+            Height="50"
+            RenderTransformOrigin="0.5,0.5"
+            Style="{StaticResource BorderCardStyle}">
+            <Border.RenderTransform>
+                <TransformGroup>
+                    <RotateTransform Angle="{x:Bind Angle, Mode=OneWay}" />
+                    <ScaleTransform ScaleX="{x:Bind CustomScaleX, Mode=OneWay}" ScaleY="{x:Bind CustomScaleY, Mode=OneWay}" />
+                    <SkewTransform AngleX="{x:Bind SkewX, Mode=OneWay}" AngleY="{x:Bind SkewY, Mode=OneWay}" />
+                </TransformGroup>
+            </Border.RenderTransform>
+
+            <TextBlock Text="Render Fixed Size." />
+        </Border>
+
+        <!--  Render Transform Full Size  -->
+        <Border
+            Grid.Row="1"
+            Grid.Column="1"
+            RenderTransformOrigin="0.5,0.5"
+            Style="{StaticResource BorderCardStyle}">
+            <Border.RenderTransform>
+                <TransformGroup>
+                    <RotateTransform Angle="{x:Bind Angle, Mode=OneWay}" />
+                    <ScaleTransform ScaleX="{x:Bind CustomScaleX, Mode=OneWay}" ScaleY="{x:Bind CustomScaleY, Mode=OneWay}" />
+                    <SkewTransform AngleX="{x:Bind SkewX, Mode=OneWay}" AngleY="{x:Bind SkewY, Mode=OneWay}" />
+                </TransformGroup>
+            </Border.RenderTransform>
+
+            <TextBlock Text="Render Full Frame." />
+        </Border>
+    </Grid>
+</UserControl>

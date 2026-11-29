@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.SegmentedSwitchPresenterExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:animations="using:XamlToolkit.WinUI.Animations"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:XamlToolkit.WinUI"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <Style x:Key="PanelStyle" TargetType="StackPanel">
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16" />
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="Orientation" Value="Horizontal" />
+            <Setter Property="Spacing" Value="8" />
+            <Setter Property="animations:Implicit.HideAnimations" Value="{StaticResource ShowTransitions}" />
+        </Style>
+
+        <animations:ImplicitAnimationSet x:Name="ShowTransitions">
+            <animations:OffsetAnimation
+                EasingMode="EaseOut"
+                From="0,24,0"
+                To="0"
+                Duration="0:0:0.4" />
+            <animations:OpacityAnimation
+                EasingMode="EaseOut"
+                From="0"
+                To="1"
+                Duration="0:0:0.2" />
+        </animations:ImplicitAnimationSet>
+        <animations:ImplicitAnimationSet x:Name="HideTransitions">
+            <animations:OffsetAnimation
+                EasingMode="EaseOut"
+                From="0"
+                To="0,24,0"
+                Duration="0:0:0.2" />
+            <animations:OpacityAnimation
+                EasingMode="EaseOut"
+                From="1"
+                To="0"
+                Duration="0:0:0.1" />
+        </animations:ImplicitAnimationSet>
+    </UserControl.Resources>
+    <StackPanel
+        Width="360"
+        VerticalAlignment="Top"
+        Orientation="Vertical"
+        Spacing="8">
+        <ctk:Segmented
+            x:Name="segmentedControl"
+            HorizontalAlignment="Stretch"
+            SelectedIndex="0">
+            <ctk:SegmentedItem
+                Content="Square"
+                Icon="{ui:FontIcon Glyph=&#xE739;}"
+                Tag="square" />
+            <ctk:SegmentedItem
+                Content="Circle"
+                Icon="{ui:FontIcon Glyph=&#xEA3A;}"
+                Tag="circle" />
+            <ctk:SegmentedItem
+                Content="Rectangle"
+                Icon="{ui:FontIcon Glyph=&#xE7FB;}"
+                Tag="rect" />
+        </ctk:Segmented>
+        <ctk:SwitchPresenter Value="{x:Bind ((FrameworkElement)segmentedControl.SelectedItem).Tag, Mode=OneWay}">
+            <ctk:Case Value="square">
+                <StackPanel
+                    animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                    animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}"
+                    Style="{StaticResource PanelStyle}">
+
+                    <Border
+                        Width="24"
+                        Height="24"
+                        Background="{ThemeResource AccentFillColorDefaultBrush}" />
+                    <TextBlock VerticalAlignment="Center" Text="This is the Square panel" />
+                </StackPanel>
+            </ctk:Case>
+            <ctk:Case Value="circle">
+                <StackPanel
+                    animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                    animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}"
+                    Style="{StaticResource PanelStyle}">
+
+                    <Ellipse
+                        Width="24"
+                        Height="24"
+                        Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+                    <TextBlock VerticalAlignment="Center" Text="This is the Circle panel" />
+                </StackPanel>
+            </ctk:Case>
+            <ctk:Case Value="rect">
+                <StackPanel
+                    animations:Implicit.HideAnimations="{StaticResource HideTransitions}"
+                    animations:Implicit.ShowAnimations="{StaticResource ShowTransitions}"
+                    Style="{StaticResource PanelStyle}">
+                    <Rectangle
+                        Width="48"
+                        Height="24"
+                        Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+                    <TextBlock VerticalAlignment="Center" Text="This is the Rectangle panel" />
+                </StackPanel>
+            </ctk:Case>
+        </ctk:SwitchPresenter>
+    </StackPanel>
+
+</UserControl>

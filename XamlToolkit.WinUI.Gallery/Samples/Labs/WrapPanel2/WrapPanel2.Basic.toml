@@ -1,0 +1,97 @@
+title = "WrapPanel2 basics"
+
+description = """
+The **WrapPanel2** is a wrapping layout panel. This demo adds items at runtime so you can explore `Orientation`, `ItemsJustification`, `ItemsStretch`, `ItemSpacing` and `LineSpacing` with auto-sized content.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/WrapPanel2"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:WrapPanel2
+    x:Name="WrapPanel"
+    HorizontalAlignment="Left"
+    VerticalAlignment="Top"
+    ItemSpacing="8"
+    ItemsJustification="Automatic"
+    ItemsStretch="None"
+    LineSpacing="2"
+    Orientation="Horizontal" />
+'''
+
+csharp = '''
+private void AddItemClick(object sender, RoutedEventArgs e)
+{
+    AddItem();
+}
+
+private void ClearItemsClick(object sender, RoutedEventArgs e)
+{
+    WrapPanel.Children.Clear();
+    _index = 0;
+}
+
+private void AddItem()
+{
+    _index = _index % LoremIpsumWords.Length;
+
+    var currentWord = LoremIpsumWords[_index++];
+    var border = new Border
+    {
+        Child = new TextBlock
+        {
+            Text = currentWord,
+        },
+    };
+
+    WrapPanel.Children.Add(border);
+}
+'''
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    runtimeclass WrapPanel2 : Microsoft.UI.Xaml.Controls.Panel
+    {
+        WrapPanel2();
+
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+
+        Double ItemSpacing;
+
+        Double LineSpacing;
+
+        WrapPanelItemsJustification ItemsJustification;
+
+        WrapPanelItemsStretch ItemsStretch;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemSpacingProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty LineSpacingProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemsJustificationProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemsStretchProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty LayoutLengthProperty{ get; };
+
+        static Microsoft.UI.Xaml.GridLength GetLayoutLength(Microsoft.UI.Xaml.FrameworkElement obj);
+
+        static void SetLayoutLength(Microsoft.UI.Xaml.FrameworkElement obj, Microsoft.UI.Xaml.GridLength value);
+    }
+}
+"""

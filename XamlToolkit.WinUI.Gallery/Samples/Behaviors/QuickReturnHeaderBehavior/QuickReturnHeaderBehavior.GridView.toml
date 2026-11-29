@@ -1,0 +1,62 @@
+title = "GridView header"
+
+description = '''
+The `QuickReturnHeaderBehavior` animates the `GridView` header out of view when scrolling down, and
+back into view as soon as the user scrolls up.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<GridView Height="300" VerticalAlignment="Top">
+    <GridView.Header>
+        <Grid MinHeight="100" Background="{ThemeResource AccentFillColorDefaultBrush}">
+            <interactivity:Interaction.Behaviors>
+                <behaviors:QuickReturnHeaderBehavior />
+            </interactivity:Interaction.Behaviors>
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                Text="GridView header" />
+        </Grid>
+    </GridView.Header>
+    <GridView.ItemTemplate>
+        <DataTemplate x:DataType="x:String">
+            <Border Width="160" Height="160">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Text="{x:Bind}" />
+            </Border>
+        </DataTemplate>
+    </GridView.ItemTemplate>
+    <GridView.Items>
+        <x:String>One</x:String>
+        <x:String>Two</x:String>
+        <x:String>Three</x:String>
+    </GridView.Items>
+</GridView>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Behaviors
+{
+    [webhosthidden]
+    runtimeclass QuickReturnHeaderBehavior : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IBehavior
+    {
+        QuickReturnHeaderBehavior();
+
+        /// <summary>
+        /// Show the header
+        /// </summary>
+        void Show();
+    }
+}
+"""

@@ -1,0 +1,53 @@
+title = "Segmented styles"
+
+description = """
+The `Segmented` control contains additional styles to match the look and feel of your application.
+
+- `PivotSegmentedStyle` matches a modern `Pivot` style.
+- `ButtonSegmentedStyle` represents buttons.
+
+To load these styles, merge the `Segmented.xaml` resource dictionary into your page or control resources.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/Segmented"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<UserControl.Resources>
+    <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="ms-appx:///XamlToolkit.WinUI.Controls/Segmented/Segmented.xaml" />
+        </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+</UserControl.Resources>
+
+<ctk:Segmented SelectedIndex="1" Style="{StaticResource PivotSegmentedStyle}">
+    <ctk:SegmentedItem>Item 1</ctk:SegmentedItem>
+    <ctk:SegmentedItem>Item 2</ctk:SegmentedItem>
+    <ctk:SegmentedItem>Item with long label</ctk:SegmentedItem>
+    <ctk:SegmentedItem>Item 4</ctk:SegmentedItem>
+</ctk:Segmented>
+
+<ctk:Segmented SelectedIndex="0" Style="{StaticResource ButtonSegmentedStyle}">
+    <ctk:SegmentedItem Content="Day" ToolTipService.ToolTip="Day view">
+        <ctk:SegmentedItem.Icon>
+            <FontIcon Glyph="&#xE8BF;" />
+        </ctk:SegmentedItem.Icon>
+    </ctk:SegmentedItem>
+    <ctk:SegmentedItem Content="Week" ToolTipService.ToolTip="Week view">
+        <ctk:SegmentedItem.Icon>
+            <FontIcon Glyph="&#xE8C0;" />
+        </ctk:SegmentedItem.Icon>
+    </ctk:SegmentedItem>
+    <ctk:SegmentedItem Content="Month" ToolTipService.ToolTip="Month view">
+        <ctk:SegmentedItem.Icon>
+            <FontIcon Glyph="&#xE787;" />
+        </ctk:SegmentedItem.Icon>
+    </ctk:SegmentedItem>
+</ctk:Segmented>
+'''

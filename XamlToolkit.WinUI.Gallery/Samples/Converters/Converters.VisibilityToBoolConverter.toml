@@ -1,0 +1,38 @@
+title = "VisibilityToBoolConverter"
+
+description = """
+Converts a `Visibility` enumeration to a boolean value.
+
+Toggle the switch to show or hide the image, and read the resulting boolean state below.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Converters"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Converters"
+name = "XamlToolkit.WinUI.Converters.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<converters:VisibilityToBoolConverter x:Key="VisibilityToBoolConverter" />
+
+<Image
+    x:Name="image"
+    HorizontalAlignment="Left"
+    Source="ms-appx:///Assets/ToolkitIcon.png"
+    Visibility="{x:Bind MyBooleanValue, Mode=OneWay}" />
+
+<CheckBox Content="Image visibility" IsChecked="{x:Bind image.Visibility, Mode=OneWay, Converter={StaticResource VisibilityToBoolConverter}}" />
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Converters
+{
+    [webhosthidden]
+    runtimeclass VisibilityToBoolConverter : [default] Microsoft.UI.Xaml.Data.IValueConverter
+    {
+        VisibilityToBoolConverter();
+    }
+}
+"""

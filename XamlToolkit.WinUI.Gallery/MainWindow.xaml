@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Window
+    x:Class="XamlToolkit.WinUI.Gallery.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:XamlToolkit.WinUI.Gallery"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="XamlToolkit.WinUI Gallery"
+    mc:Ignorable="d">
+
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="RootGrid">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TitleBar
+            x:Name="AppTitleBar"
+            Title="XamlToolkit WinUI Gallery"
+            BackRequested="OnTitleBarBackRequested"
+            IsBackButtonVisible="{x:Bind ContentFrame.CanGoBack, Mode=OneWay}"
+            PaneToggleRequested="OnTitleBarPaneToggleRequested"
+            Subtitle="dev">
+            <TitleBar.IconSource>
+                <ImageIconSource ImageSource="/Assets/Logo.png" />
+            </TitleBar.IconSource>
+            <TitleBar.Resources>
+                <HorizontalAlignment x:Key="TitleBarContentHorizontalAlignment">Stretch</HorizontalAlignment>
+                <x:Double x:Key="TitleBarMinDragRegionWidth">0</x:Double>
+            </TitleBar.Resources>
+            <TitleBar.Content>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="auto" />
+                    </Grid.ColumnDefinitions>
+                    <AutoSuggestBox
+                        x:Name="SearchBox"
+                        MaxWidth="480"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Center"
+                        x:SuppressXamlTrimWarnings="True"
+                        PlaceholderText="Search controls and samples..."
+                        QueryIcon="Find"
+                        QuerySubmitted="OnSearchBoxQuerySubmitted"
+                        TextChanged="OnSearchBoxTextChanged"
+                        TextMemberPath="Display" />
+                    <Button
+                        x:Name="TraceButton"
+                        Grid.Column="1"
+                        Margin="0,0,5,0"
+                        VerticalAlignment="Center"
+                        AutomationProperties.Name="Trace"
+                        Click="OnTraceButtonClick"
+                        Content="&#xE9D9;"
+                        Style="{StaticResource NavigationBackButtonNormalStyle}"
+                        ToolTipService.ToolTip="Open the toolkit trace window (ETW object lifetimes from the toolkit's own provider; listening needs Administrator)" />
+                </Grid>
+            </TitleBar.Content>
+        </TitleBar>
+
+        <NavigationView
+            x:Name="NavView"
+            Grid.Row="1"
+            BackRequested="OnNavViewBackRequested"
+            DisplayModeChanged="OnPaneDisplayModeChanged"
+            IsBackButtonVisible="Collapsed"
+            IsPaneToggleButtonVisible="False"
+            IsSettingsVisible="True"
+            OpenPaneLength="264"
+            PaneDisplayMode="Auto"
+            SelectionChanged="OnNavViewSelectionChanged">
+            <Frame x:Name="ContentFrame" Navigated="OnContentFrameNavigated" />
+        </NavigationView>
+    </Grid>
+</Window>

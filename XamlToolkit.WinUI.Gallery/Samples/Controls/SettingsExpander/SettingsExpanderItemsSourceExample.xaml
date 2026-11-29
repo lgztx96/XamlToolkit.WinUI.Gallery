@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.SettingsExpanderItemsSourceExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sc="using:XamlToolkit.WinUI.Gallery.Samples.Controls"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="ms-appx:///XamlToolkit.WinUI.Controls/SettingsControls/SettingsExpander/SettingsExpander.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Spacing="4">
+        <ctk:SettingsExpander
+            Description="The SettingsExpander can use ItemsSource to define its Items."
+            Header="Settings Expander with ItemsSource"
+            ItemsSource="{x:Bind MyDataSet}">
+            <ctk:SettingsExpander.HeaderIcon>
+                <FontIcon Glyph="&#xEA37;" />
+            </ctk:SettingsExpander.HeaderIcon>
+
+            <ctk:SettingsExpander.ItemTemplate>
+                <DataTemplate x:DataType="sc:MyDataModel">
+                    <ctk:SettingsCard Description="{x:Bind Info}" Header="{x:Bind Name}">
+                        <HyperlinkButton Content="{x:Bind LinkDescription}" NavigateUri="{x:Bind Url}" />
+                    </ctk:SettingsCard>
+                </DataTemplate>
+            </ctk:SettingsExpander.ItemTemplate>
+
+            <ctk:SettingsExpander.ItemsHeader>
+                <InfoBar
+                    Title="This is the ItemsHeader"
+                    BorderThickness="0"
+                    CornerRadius="0"
+                    IsIconVisible="False"
+                    IsOpen="True"
+                    Severity="Success">
+                    <InfoBar.ActionButton>
+                        <HyperlinkButton Content="It can host custom content" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+            </ctk:SettingsExpander.ItemsHeader>
+
+            <ctk:SettingsExpander.ItemsFooter>
+                <ctk:SettingsCard Header="This is the ItemsFooter" Style="{StaticResource DefaultSettingsExpanderItemStyle}">
+                    <Button Content="Add a device" />
+                </ctk:SettingsCard>
+            </ctk:SettingsExpander.ItemsFooter>
+        </ctk:SettingsExpander>
+    </StackPanel>
+</UserControl>

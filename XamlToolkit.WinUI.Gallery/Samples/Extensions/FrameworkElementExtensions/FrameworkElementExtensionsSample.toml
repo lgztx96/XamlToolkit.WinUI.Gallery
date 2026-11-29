@@ -1,0 +1,67 @@
+description = """
+`FrameworkElementExtensions` provides attached dependency properties to work with
+[`FrameworkElement`](https://learn.microsoft.com/uwp/api/windows.ui.xaml.frameworkelement) objects.
+
+## AncestorType / Ancestor
+
+The `AncestorType` attached property walks the visual tree from the attached element for another element of the
+specified type, and stores the result in the attached element's `Ancestor` property. It is similar to WPF's
+`FindAncestor` mode of `RelativeSource` data binding. You can then read the ancestor (or bind to its properties) to
+reach a parent element without naming it:
+
+```csharp
+var ancestor = FrameworkElementExtensions.GetAncestor(element);
+```
+
+The demo above sets `AncestorType="StackPanel"` on the inner `TextBlock` and, once loaded, reads the resolved
+`Ancestor` to display the parent `StackPanel`'s `Spacing`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/Element"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<TextBlock
+    x:Name="AncestorProbe"
+    ui:FrameworkElementExtensions.AncestorType="StackPanel" />
+"""
+
+csharp = '''
+[DynamicWindowsRuntimeCast(typeof(StackPanel))]
+private void FrameworkElementExtensionsExample_Loaded(object sender, RoutedEventArgs e)
+{
+    var ancestor = FrameworkElementExtensions.GetAncestor(AncestorProbe);
+
+    ResultText.Text = ancestor is StackPanel panel
+        ? $"Resolved ancestor is a StackPanel with Spacing = {panel.Spacing}."
+        : $"Resolved ancestor: {ancestor?.GetType().Name ?? "<null>"}";
+}
+'''
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    [webhosthidden]
+    static runtimeclass FrameworkElementExtensions
+    {
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AncestorProperty{ get; };
+
+        static Object GetAncestor(Microsoft.UI.Xaml.DependencyObject obj);
+
+        static void SetAncestor(Microsoft.UI.Xaml.DependencyObject obj, Object value);
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AncestorTypeProperty{ get; };
+
+        static Windows.UI.Xaml.Interop.TypeName GetAncestorType(Microsoft.UI.Xaml.FrameworkElement obj);
+
+        static void SetAncestorType(Microsoft.UI.Xaml.FrameworkElement obj, Windows.UI.Xaml.Interop.TypeName value);
+    }
+}
+"""

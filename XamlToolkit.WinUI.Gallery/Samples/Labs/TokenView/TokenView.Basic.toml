@@ -1,0 +1,74 @@
+title = "Basic tokens"
+
+description = """
+Declares `TokenItem` elements directly inside a `TokenView`. Toggle `IsWrapped` to stack the tokens vertically, or change `SelectionMode` between `Single` and `Multiple`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/TokenView"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:TokenView
+    IsWrapped="{x:Bind IsWrapped, Mode=OneWay}"
+    SelectedIndex="2"
+    SelectionMode="{x:Bind sc:TokenViewBasicExample.ConvertStringToListViewSelectionMode(SelectionMode), Mode=OneWay}">
+    <labs:TokenItem Content="All" />
+
+    <labs:TokenItem Content="Apps">
+        <labs:TokenItem.Icon>
+            <FontIcon Glyph="&#xECAA;" />
+        </labs:TokenItem.Icon>
+    </labs:TokenItem>
+    <labs:TokenItem Content="Work">
+        <labs:TokenItem.Icon>
+            <FontIcon Glyph="&#xE821;" />
+        </labs:TokenItem.Icon>
+    </labs:TokenItem>
+    <labs:TokenItem Content="Documents">
+        <labs:TokenItem.Icon>
+            <FontIcon Glyph="&#xE8A5;" />
+        </labs:TokenItem.Icon>
+    </labs:TokenItem>
+</labs:TokenView>
+'''
+
+csharp = '''
+public static ListViewSelectionMode ConvertStringToListViewSelectionMode(string mode) => mode switch
+{
+    "Single" => ListViewSelectionMode.Single,
+    "Multiple" => ListViewSelectionMode.Multiple,
+    _ => throw new System.NotImplementedException(),
+};
+'''
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    unsealed runtimeclass TokenView : Microsoft.UI.Xaml.Controls.ListViewBase
+    {
+        TokenView();
+
+        Boolean IsWrapped;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsWrappedProperty{ get; };
+
+        Boolean CanRemoveTokens;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CanRemoveTokensProperty{ get; };
+
+        event Windows.Foundation.EventHandler<TokenItemRemovingEventArgs> TokenItemRemoving;
+
+        overridable void OnIsWrappedPropertyChanged(Boolean oldValue, Boolean newValue);
+
+        overridable void OnCanRemoveTokensPropertyChanged(Boolean oldValue, Boolean newValue);
+    }
+}
+"""

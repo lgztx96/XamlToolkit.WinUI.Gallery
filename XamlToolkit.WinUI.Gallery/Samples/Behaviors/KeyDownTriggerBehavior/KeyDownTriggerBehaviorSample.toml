@@ -1,0 +1,78 @@
+title = "KeyDownTriggerBehavior"
+
+description = """
+The `KeyDownTriggerBehavior` executes its actions when the specified `Key` is pressed inside the associated control.
+
+Focus the `TextBox` below and press **Enter** to increment the counter.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<StackPanel MaxWidth="480" Spacing="8">
+    <TextBox PlaceholderText="Set the focus to this TextBox and press enter">
+        <interactivity:Interaction.Behaviors>
+            <behaviors:KeyDownTriggerBehavior Key="Enter">
+                <interactivity:InvokeCommandAction Command="{x:Bind IncrementCommand}" />
+            </behaviors:KeyDownTriggerBehavior>
+        </interactivity:Interaction.Behaviors>
+    </TextBox>
+
+    <TextBlock>
+        <Run Text="Enter pressed" />
+        <Run FontWeight="SemiBold" Text="{x:Bind Count, Mode=OneWay}" />
+        <Run Text="times." />
+    </TextBlock>
+</StackPanel>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Behaviors
+{
+    [webhosthidden]
+    runtimeclass KeyDownTriggerBehavior : XamlToolkit.WinUI.Interactivity.Trigger
+    {
+        KeyDownTriggerBehavior();
+
+        /// <summary>
+        /// Gets or sets the key that triggers the behavior.
+        /// </summary>
+        Windows.System.VirtualKey Key;
+
+        /// <summary>
+        /// Gets or sets the modifier keys that must be pressed together with Key.
+        /// </summary>
+        Windows.System.VirtualKeyModifiers Modifiers;
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the behavior should evaluate
+        /// the current modifier key state when matching the Key.
+        /// </summary>
+        Boolean ModifiersEnabled;
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the behavior should receive
+        /// PreviewKeyDown events even if they were already handled.
+        /// </summary>
+        Boolean HandledEventsToo;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty KeyProperty { get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ModifiersProperty { get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ModifiersEnabledProperty { get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty HandledEventsTooProperty { get; };
+    }
+}
+"""

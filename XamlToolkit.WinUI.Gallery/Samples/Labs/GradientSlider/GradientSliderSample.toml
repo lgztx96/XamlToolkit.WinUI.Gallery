@@ -1,0 +1,49 @@
+description = """
+`GradientSlider` shows a track filled with a gradient defined by `GradientStops`. Thumbs sit on top of each
+stop so the user can drag them to reposition the gradient. When `IsAddStopsEnabled` is true, clicking the
+track adds a new stop. The `ValueChanged` event lets you react to changes.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/GradientSlider"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<labs:GradientSlider x:Name="GradientSliderControl" IsAddStopsEnabled="True">
+    <labs:GradientSlider.GradientStops>
+        <GradientStop Offset="0" Color="Red" />
+        <GradientStop Offset="0.33" Color="Yellow" />
+        <GradientStop Offset="0.66" Color="Green" />
+        <GradientStop Offset="1" Color="Blue" />
+    </labs:GradientSlider.GradientStops>
+</labs:GradientSlider>
+"""
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    runtimeclass GradientSlider : Microsoft.UI.Xaml.Controls.Control
+    {
+        GradientSlider();
+
+        Microsoft.UI.Xaml.Media.GradientStopCollection GradientStops;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty GradientStopsProperty{ get; };
+
+        Boolean IsAddStopsEnabled;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsAddStopsEnabledProperty{ get; };
+
+        event Microsoft.UI.Xaml.Controls.Primitives.DragStartedEventHandler ThumbDragStarted;
+        event Microsoft.UI.Xaml.Controls.Primitives.DragCompletedEventHandler ThumbDragCompleted;
+        event Windows.Foundation.EventHandler<Object> ValueChanged;
+    }
+}
+"""

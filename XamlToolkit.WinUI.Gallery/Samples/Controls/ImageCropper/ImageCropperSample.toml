@@ -1,0 +1,135 @@
+description = """
+The **ImageCropper** loads an image and lets the user drag a selection to crop it. `CropShape` switches between a rectangular and a circular selection, `ThumbPlacement` controls where resize thumbs appear, and `AspectRatio` locks the selection to a fixed ratio such as 16:9 or 1:1.
+
+Point `Source` at the image's `Uri` (`ms-appx`, `file`, or a web address), save the cropped region with `SaveAsync`, or call `Reset` to restore the full image.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/ImageCropper"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<ctk:ImageCropper
+    x:Name="imageCropper"
+    Width="480"
+    Height="480"
+    CropShape="Rectangular"
+    ThumbPlacement="All" />
+"""
+
+csharp = """
+private void LoadAsync()
+{
+    try
+    {
+        imageCropper.Source = AssetHelper.ConvertAssetUri("ms-appx:///Assets/Owl3.jpg");
+    }
+    catch (Exception ex)
+    {
+        System.Diagnostics.Debug.WriteLine($"Failed to load image: {ex.Message}");
+    }
+}
+
+public static ThumbPlacement ConvertStringToThumbPlacement(string placement) => placement switch
+{
+    "All" => ThumbPlacement.All,
+    "Corners" => ThumbPlacement.Corners,
+    _ => throw new System.NotImplementedException(),
+};
+
+public static CropShape ConvertStringToCropShape(string cropshape) => cropshape switch
+{
+    "Circular" => CropShape.Circular,
+    "Rectangular" => CropShape.Rectangular,
+    _ => throw new System.NotImplementedException(),
+};
+
+public static double? ConvertStringToAspectRatio(string ratio) => ratio switch
+{
+    "Custom" => null,
+    "Square" => 1,
+    "Landscape(16:9)" => 16d / 9d,
+    "Portrait(9:16)" => 9d / 16d,
+    "4:3" => 4d / 3d,
+    "3:2" => 3d / 2d,
+    _ => throw new System.NotImplementedException(),
+};
+
+private void ResetButton_Click(object sender, RoutedEventArgs e)
+{
+    imageCropper.Reset();
+}
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass ImageCropper : Microsoft.UI.Xaml.Controls.Control
+    {
+        ImageCropper();
+
+        Windows.Foundation.IAsyncAction SaveAsync(
+            Windows.Storage.Streams.IRandomAccessStream stream,
+            BitmapFileFormat bitmapFileFormat,
+            Boolean keepRectangularOutput);
+
+        void Reset();
+
+        Boolean TrySetCroppedRegion(Windows.Foundation.Rect rect);
+
+        [noexcept]
+        Double MinCroppedPixelLength;
+
+        [noexcept]
+        Double MinSelectedLength;
+
+        [noexcept]
+        Windows.Foundation.Rect CroppedRegion{ get; };
+
+        Windows.Foundation.Uri Source;
+
+        Windows.Foundation.IReference<Double> AspectRatio;
+
+        CropShape CropShape;
+
+        Microsoft.UI.Xaml.Media.Brush Mask;
+
+        Microsoft.UI.Xaml.Media.Brush Overlay;
+
+        Microsoft.UI.Xaml.Style PrimaryThumbStyle;
+
+        Microsoft.UI.Xaml.Style SecondaryThumbStyle;
+
+        ThumbPlacement ThumbPlacement;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AspectRatioProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CropShapeProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty MaskProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty OverlayProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PrimaryThumbStyleProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty SecondaryThumbStyleProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ThumbPlacementProperty{ get; };
+    }
+}
+"""

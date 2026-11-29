@@ -1,0 +1,68 @@
+title = "ClipToBounds"
+
+description = '''
+Clip the content of an element (including content coming from child elements) to its bounds. Toggle the
+"Clip to bounds" option to see the overflowing rectangles get clipped to the container.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/Element"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<Grid
+    Width="148"
+    Height="148"
+    ui:UIElementExtensions.ClipToBounds="{x:Bind IsClipped, Mode=OneWay}"
+    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+    BorderThickness="1">
+    <Rectangle
+        Width="100"
+        Height="100"
+        Fill="{ThemeResource SystemFillColorAttentionBrush}">
+        <Rectangle.RenderTransform>
+            <TranslateTransform X="-50" Y="-50" />
+        </Rectangle.RenderTransform>
+    </Rectangle>
+    <Rectangle
+        Width="100"
+        Height="100"
+        Fill="{ThemeResource SystemFillColorSuccessBrush}">
+        <Rectangle.RenderTransform>
+            <TranslateTransform X="50" Y="50" />
+        </Rectangle.RenderTransform>
+    </Rectangle>
+</Grid>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    [webhosthidden]
+    static runtimeclass UIElementExtensions
+    {
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ClipToBoundsProperty{ get; };
+
+        static Boolean GetClipToBounds(Microsoft.UI.Xaml.UIElement element);
+
+        static void SetClipToBounds(Microsoft.UI.Xaml.UIElement element, Boolean value);
+
+        static Windows.Foundation.Point CoordinatesFrom(Microsoft.UI.Xaml.UIElement target, Microsoft.UI.Xaml.UIElement parent);
+
+        static Windows.Foundation.Point CoordinatesTo(Microsoft.UI.Xaml.UIElement parent, Microsoft.UI.Xaml.UIElement target);
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CursorProperty{ get; };
+
+        static Microsoft.UI.Input.InputSystemCursorShape GetCursor(Microsoft.UI.Xaml.FrameworkElement obj);
+
+        static void SetCursor(Microsoft.UI.Xaml.FrameworkElement obj, Microsoft.UI.Input.InputSystemCursorShape value);
+    }
+}
+"""

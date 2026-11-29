@@ -1,0 +1,85 @@
+description = """
+ChangeDependencyPropertyAction writes a value into a DependencyProperty on a target object. Unlike ChangeCustomPropertyAction, the value is not converted, so it is wired up in code-behind with a concrete brush.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid MinHeight="240">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Rectangle
+        x:Name="DemoRect"
+        Margin="0,0,0,12"
+        Fill="{StaticResource RoyalBlueBrush}"
+        Stroke="{StaticResource HighlightBrush}"
+        StrokeThickness="4" />
+
+    <Button
+        x:Name="ChangeFillButton"
+        Grid.Row="1"
+        HorizontalAlignment="Stretch"
+        Click="OnChangeFillClick"
+        Content="Change Fill via code-behind" />
+</Grid>
+"""
+
+csharp = """
+private void OnChangeFillClick(object sender, RoutedEventArgs e)
+{
+    var action = new ChangeDependencyPropertyAction
+    {
+        Property = Rectangle.FillProperty,
+        TargetObject = DemoRect,
+        Value = new SolidColorBrush(Colors.Orange),
+    };
+    action.Execute(DemoRect, null);
+}
+"""
+
+cpp = """
+#include <winrt/XamlToolkit.WinUI.Interactivity.h>
+
+using namespace winrt::XamlToolkit::WinUI::Interactivity;
+
+ChangeDependencyPropertyAction action;
+action.Property(winrt::Microsoft::UI::Xaml::Shapes::Shape::FillProperty());
+action.TargetObject(demoRect);
+action.Value(winrt::Microsoft::UI::Xaml::Media::SolidColorBrush(winrt::Microsoft::UI::Colors::Orange()));
+
+EventTriggerBehavior trigger;
+trigger.EventName(L"Click");
+trigger.Actions().Append(action);
+
+Interaction::GetBehaviors(changeFillButton).Append(trigger);
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    [webhosthidden]
+    runtimeclass ChangeDependencyPropertyAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
+    {
+        ChangeDependencyPropertyAction();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetObjectProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
+
+        Microsoft.UI.Xaml.DependencyProperty Property;
+        Microsoft.UI.Xaml.DependencyObject TargetObject;
+        Object Value;
+    }
+}
+"""

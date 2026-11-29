@@ -1,0 +1,41 @@
+title = "ContentTemplate"
+
+description = '''
+`SwitchPresenter` can also feed different kinds of data into a shared `ContentTemplate`, performing data
+transformations directly in XAML.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/SwitchPresenter"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:SwitchPresenter Value="{x:Bind Lookup.SelectedItem, Mode=OneWay}">
+    <ctk:SwitchPresenter.ContentTemplate>
+        <DataTemplate x:DataType="sc:TemplateInformation">
+            <StackPanel>
+                <TextBox
+                    ui:TextBoxExtensions.Regex="{x:Bind Regex}"
+                    Header="{x:Bind Header}"
+                    PlaceholderText="{x:Bind PlaceholderText}" />
+            </StackPanel>
+        </DataTemplate>
+    </ctk:SwitchPresenter.ContentTemplate>
+    <ctk:Case IsDefault="True" Value="Confirmation Code">
+        <sc:TemplateInformation
+            Header="Confirmation code"
+            PlaceholderText="6 letters"
+            Regex="^[a-zA-Z]{6}$" />
+    </ctk:Case>
+    <ctk:Case Value="E-ticket number">
+        <sc:TemplateInformation
+            Header="E-ticket number"
+            PlaceholderText="10 or 13 numbers"
+            Regex="(^\d{10}$)|(^\d{13}$)" />
+    </ctk:Case>
+</ctk:SwitchPresenter>
+'''

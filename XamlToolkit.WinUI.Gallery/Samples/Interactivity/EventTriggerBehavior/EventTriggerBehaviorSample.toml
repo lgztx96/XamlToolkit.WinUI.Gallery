@@ -1,0 +1,62 @@
+description = """
+EventTriggerBehavior listens for a specific event on its source and executes an action when the event is fired. Here it listens for the Click event on the button and changes the rectangle's fill.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid MinHeight="240">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Rectangle
+        x:Name="DemoRect"
+        Margin="0,0,0,12"
+        Fill="{StaticResource RoyalBlueBrush}"
+        Stroke="{StaticResource HighlightBrush}"
+        StrokeThickness="4" />
+
+    <Button
+        x:Name="DemoButton"
+        Grid.Row="1"
+        HorizontalAlignment="Stretch"
+        Content="Click me">
+        <Interactivity:Interaction.Behaviors>
+            <Interactivity:EventTriggerBehavior EventName="Click">
+                <Interactivity:ChangeDependencyPropertyAction
+                    TargetObject="{x:Bind DemoRect}"
+                    Property="{x:Bind muxs:Rectangle.FillProperty}"
+                    Value="{StaticResource PaleYellowBrush}" />
+            </Interactivity:EventTriggerBehavior>
+        </Interactivity:Interaction.Behaviors>
+    </Button>
+</Grid>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    [webhosthidden]
+    runtimeclass EventTriggerBehavior : Trigger
+    {
+        EventTriggerBehavior();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty EventNameProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty SourceObjectProperty{ get; };
+
+        String EventName;
+        Object SourceObject;
+    }
+}
+"""

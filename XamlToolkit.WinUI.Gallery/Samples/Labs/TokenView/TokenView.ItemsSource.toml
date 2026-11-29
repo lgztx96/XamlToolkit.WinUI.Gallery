@@ -1,0 +1,57 @@
+title = "ItemsSource binding"
+
+description = """
+Populates a `TokenView` from an `ItemsSource` of model objects through an `ItemTemplate`. A `SelectionChanged` handler mirrors the selected token below the control.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/TokenView"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:TokenView
+    x:Name="TokenView"
+    CanRemoveTokens="{x:Bind CanRemoveTokens, Mode=OneWay}"
+    ItemsSource="{x:Bind MyDataSet, Mode=OneWay}"
+    SelectedIndex="1"
+    SelectionChanged="TokenView_SelectionChanged"
+    SelectionMode="Single">
+    <labs:TokenView.ItemTemplate>
+        <DataTemplate x:DataType="local:TokenItemModel">
+            <Grid>
+                <TextBlock
+                    Margin="16,0,16,0"
+                    Style="{StaticResource CaptionTextBlockStyle}"
+                    Text="{x:Bind Name}" />
+            </Grid>
+        </DataTemplate>
+    </labs:TokenView.ItemTemplate>
+</labs:TokenView>
+'''
+
+csharp = '''
+public ObservableCollection<TokenItemModel> MyDataSet { get; } = new()
+{
+    new() { Name = "Item 1" },
+    new() { Name = "Item 2" },
+    new() { Name = "Item 3" },
+};
+
+private void TokenView_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateSelectedText();
+
+private void UpdateSelectedText()
+{
+    SelectedText.Text = TokenView.SelectedItem is TokenItemModel item
+        ? $"Selected: {item.Name}"
+        : "Selected: None";
+}
+
+public class TokenItemModel
+{
+    public string? Name { get; set; }
+}
+'''

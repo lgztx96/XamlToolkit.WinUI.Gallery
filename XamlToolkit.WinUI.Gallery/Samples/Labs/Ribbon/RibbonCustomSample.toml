@@ -1,0 +1,111 @@
+description = """
+`Ribbon` hosts `RibbonGroup` and `RibbonCollapsibleGroup` children. Collapsible groups collapse as the
+available width shrinks, ordered by their `Priority`. Each group can define an `IconSource`, `AccessKey` and
+`CollapsedAccessKey`. The styles come from a separate `RibbonStyle.xaml` dictionary that must be imported
+manually.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/Ribbon"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<!--  The Ribbon styles live in a separate resource dictionary that is not auto-imported.  -->
+<UserControl.Resources>
+    <ResourceDictionary Source="ms-appx:///XamlToolkit.Labs.WinUI/Ribbon/RibbonStyle.xaml" />
+</UserControl.Resources>
+
+<labs:Ribbon HorizontalAlignment="Stretch">
+    <labs:RibbonCollapsibleGroup
+        AccessKey="AB"
+        CollapsedAccessKey="AA"
+        Label="Edit"
+        Style="{StaticResource RibbonLeftCollapsibleGroupStyle}">
+        <labs:RibbonCollapsibleGroup.IconSource>
+            <SymbolIconSource Symbol="Add" />
+        </labs:RibbonCollapsibleGroup.IconSource>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <AppBarButton Icon="Accept" />
+            <AppBarButton Grid.Column="1" Icon="Account" />
+            <AppBarButton Grid.Row="1" Icon="Add" />
+            <AppBarButton
+                Grid.Row="1"
+                Grid.Column="1"
+                Icon="AddFriend" />
+            <AppBarButton
+                Grid.RowSpan="2"
+                Grid.Column="2"
+                Icon="Admin" />
+        </Grid>
+    </labs:RibbonCollapsibleGroup>
+
+    <labs:RibbonGroup Label="Color">
+        <Button Content="Pick color" />
+    </labs:RibbonGroup>
+
+    <labs:RibbonCollapsibleGroup
+        CollapsedAccessKey="G"
+        Label="Advanced"
+        Priority="5">
+        <labs:RibbonCollapsibleGroup.IconSource>
+            <SymbolIconSource Symbol="AllApps" />
+        </labs:RibbonCollapsibleGroup.IconSource>
+        <StackPanel Orientation="Horizontal" Spacing="4">
+            <AppBarButton Icon="Add" />
+            <AppBarButton Icon="Remove" />
+            <AppBarButton Icon="Edit" />
+            <AppBarButton Icon="Save" />
+            <AppBarButton Icon="Delete" />
+        </StackPanel>
+    </labs:RibbonCollapsibleGroup>
+
+</labs:Ribbon>
+"""
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    [contentproperty("Items")]
+    runtimeclass Ribbon : Microsoft.UI.Xaml.Controls.Control
+    {
+        Ribbon();
+
+        Double ScrollStep;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ScrollStepProperty{ get; };
+
+        Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase OptionsFlyout;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty OptionsFlyoutProperty{ get; };
+
+        String OptionsAccessibleName;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty OptionsAccessibleNameProperty{ get; };
+
+        String OptionsAccessKey;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty OptionsAccessKeyProperty{ get; };
+
+        [noexcept]
+        Windows.Foundation.Collections.IVector<Microsoft.UI.Xaml.UIElement> Items{ get; };
+    }
+}
+"""

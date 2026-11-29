@@ -1,0 +1,36 @@
+title = "SmoothScrollIntoView"
+
+description = '''
+Scroll a list so the selected item animates into view. The demo keeps the selected item centered using
+`ScrollItemPlacement.Center`.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/ListViewBase"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ListView
+    x:Name="SmoothList"
+    MaxHeight="160"
+    ItemsSource="{x:Bind Items, Mode=OneWay}"
+    ScrollViewer.HorizontalScrollBarVisibility="Visible"
+    ScrollViewer.HorizontalScrollMode="Enabled"
+    SelectionChanged="SmoothList_SelectionChanged">
+    <ListView.ItemsPanel>
+        <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+        </ItemsPanelTemplate>
+    </ListView.ItemsPanel>
+</ListView>
+'''
+csharp = '''
+if (sender is ListView listView && listView.SelectedIndex >= 0)
+{
+    await ListViewExtensions.SmoothScrollIntoViewWithIndexAsync(listView, listView.SelectedIndex, ScrollItemPlacement.Center, false, true, 0, 0);
+}
+'''

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.ConstrainedBoxMultipleExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:XamlToolkit.WinUI"
+    mc:Ignorable="d">
+
+    <StackPanel Orientation="Horizontal">
+        <ctk:ConstrainedBox
+            x:Name="CheckerPattern"
+            MinWidth="64"
+            MaxWidth="512"
+            MultipleX="64">
+            <Image
+                ui:UIElementExtensions.ClipToBounds="True"
+                Source="ms-appx:///Assets/checker.png"
+                Stretch="None" />
+        </ctk:ConstrainedBox>
+        <ctk:ContentSizer HorizontalAlignment="Right" TargetControl="{x:Bind CheckerPattern}" />
+    </StackPanel>
+</UserControl>

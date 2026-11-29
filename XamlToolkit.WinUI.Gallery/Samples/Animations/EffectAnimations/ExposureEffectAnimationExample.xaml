@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Animations.ExposureEffectAnimationExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:animations="using:XamlToolkit.WinUI.Animations"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:media="using:XamlToolkit.WinUI.Media"
+    xmlns:mediaAnimations="using:XamlToolkit.WinUI.Media.Animations"
+    mc:Ignorable="d">
+
+    <StackPanel Spacing="8">
+        <Border Height="280">
+            <Image VerticalAlignment="Center" Source="ms-appx:///Assets/Bloom.jpg" />
+
+            <media:UIElementExtensions.VisualFactory>
+                <media:PipelineVisualFactory>
+                    <media:ExposureEffect
+                        x:Name="ImageExposureEffect"
+                        Amount="0"
+                        IsAnimatable="True" />
+                </media:PipelineVisualFactory>
+            </media:UIElementExtensions.VisualFactory>
+
+            <animations:Explicit.Animations>
+                <animations:AnimationSet x:Name="ExposureAnimation" IsSequential="True">
+                    <mediaAnimations:ExposureEffectAnimation
+                        EasingMode="EaseOut"
+                        EasingType="Linear"
+                        Target="{x:Bind ImageExposureEffect}"
+                        From="0"
+                        To="1"
+                        Duration="0:0:3" />
+                    <mediaAnimations:ExposureEffectAnimation
+                        EasingMode="EaseOut"
+                        EasingType="Linear"
+                        Target="{x:Bind ImageExposureEffect}"
+                        From="1"
+                        To="0"
+                        Duration="0:0:3" />
+                </animations:AnimationSet>
+            </animations:Explicit.Animations>
+        </Border>
+
+        <StackPanel
+            HorizontalAlignment="Center"
+            Orientation="Horizontal"
+            Spacing="8">
+            <Button Click="OnStartClick">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon FontSize="16" Glyph="&#xE768;" />
+                    <TextBlock Text="Play animation" />
+                </StackPanel>
+            </Button>
+            <Button Click="OnStopClick">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon FontSize="16" Glyph="&#xE71A;" />
+                    <TextBlock Text="Stop animation" />
+                </StackPanel>
+            </Button>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

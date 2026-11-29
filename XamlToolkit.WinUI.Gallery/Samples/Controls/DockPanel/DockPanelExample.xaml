@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.DockPanelExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <ctk:DockPanel
+        MinHeight="240"
+        Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+        HorizontalSpacing="{x:Bind HorizontalSpacing, Mode=OneWay}"
+        LastChildFill="{x:Bind LastChildFill, Mode=OneWay}"
+        VerticalSpacing="{x:Bind VerticalSpacing, Mode=OneWay}">
+        <Border
+            Height="40"
+            ctk:DockPanel.Dock="Top"
+            Background="#7C4DFF" />
+        <Border
+            Width="40"
+            ctk:DockPanel.Dock="Left"
+            Background="#36A9E1" />
+        <Border
+            Width="40"
+            ctk:DockPanel.Dock="Right"
+            Background="#25B5D6" />
+        <Border
+            Height="40"
+            ctk:DockPanel.Dock="Bottom"
+            Background="#F04F67" />
+        <Border Background="#E7E9EE">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Text="Fill" />
+        </Border>
+    </ctk:DockPanel>
+</UserControl>

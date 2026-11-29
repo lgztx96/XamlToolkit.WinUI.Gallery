@@ -1,0 +1,167 @@
+description = """
+The **RichSuggestBox** is a rich edit box that shows a suggestion popup when the user types one of the `Prefixes` characters (for example `@`). Handle `SuggestionRequested` to populate `ItemsSource` with matching suggestions and `SuggestionChosen` to set the inserted text.
+
+The `Tokens` collection exposes the suggestion tokens currently in the document.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/RichSuggestBox"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<UserControl.Resources>
+    <DataTemplate x:Key="SuggestionTemplate" x:DataType="x:String">
+        <TextBlock Text="{x:Bind}" />
+    </DataTemplate>
+    <DataTemplate x:Key="TokenTemplate" x:DataType="ctk:RichSuggestToken">
+        <TextBlock FontWeight="SemiBold" Text="{x:Bind DisplayText}" />
+    </DataTemplate>
+</UserControl.Resources>
+
+<StackPanel Spacing="16">
+    <ctk:RichSuggestBox
+        x:Name="SuggestingBox"
+        Header="Type @ to mention someone"
+        ItemTemplate="{StaticResource SuggestionTemplate}"
+        PlaceholderText="Type @ to see suggestions"
+        Prefixes="@"
+        SuggestionChosen="SuggestingBox_SuggestionChosen"
+        SuggestionRequested="SuggestingBox_SuggestionRequested" />
+    <TextBlock FontWeight="SemiBold" Text="Selected tokens:" />
+    <ListView x:Name="TokenListView" ItemTemplate="{StaticResource TokenTemplate}" />
+</StackPanel>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass RichSuggestBox : Microsoft.UI.Xaml.Controls.ItemsControl
+    {
+        RichSuggestBox();
+
+        String PlaceholderText;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PlaceholderTextProperty { get; };
+
+        Microsoft.UI.Xaml.Style RichEditBoxStyle;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty RichEditBoxStyleProperty{ get; };
+
+        Object Header;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty HeaderProperty{ get; };
+
+        Microsoft.UI.Xaml.DataTemplate HeaderTemplate;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty HeaderTemplateProperty{ get; };
+
+        Object Description;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty DescriptionProperty{ get; };
+
+        SuggestionPopupPlacementMode PopupPlacement;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PopupPlacementProperty{ get; };
+
+        Microsoft.UI.Xaml.CornerRadius PopupCornerRadius;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PopupCornerRadiusProperty{ get; };
+
+        Object PopupHeader;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PopupHeaderProperty{ get; };
+
+        Microsoft.UI.Xaml.DataTemplate PopupHeaderTemplate;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PopupHeaderTemplateProperty{ get; };
+
+        Object PopupFooter;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PopupFooterProperty{ get; };
+
+        Microsoft.UI.Xaml.DataTemplate PopupFooterTemplate;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PopupFooterTemplateProperty{ get; };
+
+        Microsoft.UI.Xaml.Media.SolidColorBrush TokenBackground;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TokenBackgroundProperty{ get; };
+
+        Microsoft.UI.Xaml.Media.SolidColorBrush TokenForeground;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TokenForegroundProperty{ get; };
+
+        String Prefixes;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PrefixesProperty{ get; };
+
+        Microsoft.UI.Xaml.Controls.RichEditClipboardFormat ClipboardPasteFormat;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ClipboardPasteFormatProperty{ get; };
+
+        Microsoft.UI.Xaml.Controls.RichEditClipboardFormat ClipboardCopyFormat;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ClipboardCopyFormatProperty{ get; };
+
+        Microsoft.UI.Xaml.Controls.DisabledFormattingAccelerators DisabledFormattingAccelerators;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty DisabledFormattingAcceleratorsProperty{ get; };
+
+        Microsoft.UI.Text.RichEditTextDocument TextDocument{ get; };
+
+        Double HorizontalOffset{ get; };
+
+        Double VerticalOffset{ get; };
+
+        Windows.Foundation.Collections.IObservableVector<RichSuggestToken> Tokens{ get; };
+
+        event Windows.Foundation.TypedEventHandler<RichSuggestBox, SuggestionRequestedEventArgs> SuggestionRequested;
+
+        event Windows.Foundation.TypedEventHandler<RichSuggestBox, SuggestionChosenEventArgs> SuggestionChosen;
+
+        event Windows.Foundation.TypedEventHandler<RichSuggestBox, RichSuggestTokenSelectedEventArgs> TokenSelected;
+
+        event Windows.Foundation.TypedEventHandler<RichSuggestBox, RichSuggestTokenPointerOverEventArgs> TokenPointerOver;
+
+        event Windows.Foundation.TypedEventHandler<RichSuggestBox, Microsoft.UI.Xaml.RoutedEventArgs> TextChanged;
+
+        event Windows.Foundation.TypedEventHandler<RichSuggestBox, Microsoft.UI.Xaml.RoutedEventArgs> SelectionChanged;
+
+        event Windows.Foundation.TypedEventHandler<RichSuggestBox, Microsoft.UI.Xaml.Controls.TextControlPasteEventArgs> Paste;
+
+        void ClearUndoRedoSuggestionHistory();
+
+        void Clear();
+
+        void AddTokens(Windows.Foundation.Collections.IIterable<RichSuggestToken> tokens);
+
+        void Load(String rtf, Windows.Foundation.Collections.IIterable<RichSuggestToken> tokens);
+
+        Boolean TryGetTokenFromRange(Microsoft.UI.Text.ITextRange range, out RichSuggestToken token);
+
+        Windows.Foundation.Rect GetRectFromRange(Microsoft.UI.Text.ITextRange range);
+    }
+}
+"""

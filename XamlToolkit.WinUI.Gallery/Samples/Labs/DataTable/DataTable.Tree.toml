@@ -1,0 +1,56 @@
+title = "DataTable as a tree"
+
+description = """
+`DataTable` works with other views too, like `TreeView`. A `HeaderedTreeView` combined with a
+`DataTable` header and `DataRow` item template enables a "TreeGrid" experience. Setting the first
+column to `Auto` accounts for tree indentation automatically.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/DataTable"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:HeaderedTreeView ItemsSource="{x:Bind InventoryItems}">
+    <ctk:HeaderedTreeView.Header>
+        <labs:DataTable ColumnSpacing="8">
+            <!--  In a Tree based DataTable, setting the first column to Auto will account for indentation in the Tree automatically  -->
+            <labs:DataColumn x:Name="IdColumn" Content="Id" />
+            <labs:DataColumn MinWidth="120" Content="Name" />
+            <!--  Each column can be text or quickly customized by containing any content or restyled of course  -->
+            <labs:DataColumn x:Name="DescriptionColumn">
+                <TextBlock FontWeight="SemiBold" Text="Description" />
+            </labs:DataColumn>
+            <labs:DataColumn x:Name="QuantityColumn" Content="Quantity" />
+        </labs:DataTable>
+    </ctk:HeaderedTreeView.Header>
+    <ctk:HeaderedTreeView.ItemTemplate>
+        <DataTemplate x:DataType="local:InventoryItem">
+            <muxc:TreeViewItem ItemsSource="{x:Bind SubItems}">
+                <labs:DataRow>
+                    <TextBlock Text="{x:Bind Id}" />
+                    <TextBlock Text="{x:Bind Name}" />
+                    <TextBlock Text="{x:Bind Description}" />
+                    <TextBlock Text="{x:Bind Quantity}" />
+                </labs:DataRow>
+            </muxc:TreeViewItem>
+        </DataTemplate>
+    </ctk:HeaderedTreeView.ItemTemplate>
+</ctk:HeaderedTreeView>
+'''
+
+csharp = '''
+public TreeTableExample()
+{
+    InitializeComponent();
+
+    // DesiredWidth can't be set in XAML (GridLength conversion bug); set it in code-behind.
+    IdColumn.DesiredWidth = GridLength.Auto;
+    QuantityColumn.DesiredWidth = new GridLength(100);
+    DescriptionColumn.DesiredWidth = new GridLength(1, GridUnitType.Star);
+}
+'''

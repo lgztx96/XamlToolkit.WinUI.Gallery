@@ -1,0 +1,57 @@
+title = "Simple table (blank header)"
+
+description = """
+To show a simple table with no headers, leave the `DataColumn` elements empty. The columns still
+coordinate the row layout; only the header text is absent.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/DataTable"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:HeaderedItemsControl ItemsSource="{x:Bind InventoryItems}">
+    <ctk:HeaderedItemsControl.Header>
+        <labs:DataTable ColumnSpacing="16">
+            <labs:DataColumn />
+            <labs:DataColumn />
+            <labs:DataColumn x:Name="DescriptionColumn" />
+            <labs:DataColumn />
+        </labs:DataTable>
+    </ctk:HeaderedItemsControl.Header>
+    <ctk:HeaderedItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="local:InventoryItem">
+            <labs:DataRow>
+                <TextBlock VerticalAlignment="Top" Text="{x:Bind Id}" />
+                <TextBlock VerticalAlignment="Top" Text="{x:Bind Name}" />
+                <TextBlock
+                    VerticalAlignment="Top"
+                    Text="{x:Bind Description}"
+                    TextWrapping="WrapWholeWords" />
+                <TextBlock VerticalAlignment="Top" Text="{x:Bind Quantity}" />
+            </labs:DataRow>
+        </DataTemplate>
+    </ctk:HeaderedItemsControl.ItemTemplate>
+    <ctk:HeaderedItemsControl.ItemContainerStyle>
+        <Style TargetType="ContentPresenter">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <!--  Add some Row Spacing  -->
+            <Setter Property="Margin" Value="0,4,0,4" />
+        </Style>
+    </ctk:HeaderedItemsControl.ItemContainerStyle>
+</ctk:HeaderedItemsControl>
+'''
+
+csharp = '''
+public DataTableBlankHeaderExample()
+{
+    InitializeComponent();
+
+    // DesiredWidth can't be set in XAML (GridLength conversion bug); set it in code-behind.
+    DescriptionColumn.DesiredWidth = new GridLength(80);
+}
+'''

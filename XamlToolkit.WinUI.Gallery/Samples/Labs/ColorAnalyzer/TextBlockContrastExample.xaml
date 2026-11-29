@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Labs.TextBlockContrastExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:labs="using:XamlToolkit.Labs.WinUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="16">
+        <Border
+            Padding="24"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Center"
+            CornerRadius="8">
+            <Border.Background>
+                <SolidColorBrush Color="{x:Bind ConvertStringToColor(BackgroundColor), Mode=OneWay}" />
+            </Border.Background>
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <TextBlock
+                    x:Name="BoundTextBlock"
+                    labs:ContrastHelper.MinRatio="{x:Bind MinRatio, Mode=OneWay}"
+                    labs:ContrastHelper.Opponent="{x:Bind ConvertStringToColor(BackgroundColor), Mode=OneWay}"
+                    FontSize="24"
+                    Text="Contrast Ratio:">
+                    <TextBlock.Foreground>
+                        <SolidColorBrush Color="{x:Bind ConvertStringToColor(ForegroundColor), Mode=OneWay}" />
+                    </TextBlock.Foreground>
+                </TextBlock>
+                <TextBlock
+                    Margin="4,0,0,0"
+                    labs:ContrastHelper.MinRatio="{x:Bind MinRatio, Mode=OneWay}"
+                    labs:ContrastHelper.Opponent="{x:Bind ConvertStringToColor(BackgroundColor), Mode=OneWay}"
+                    FontSize="24"
+                    Text="{x:Bind BoundTextBlock.(labs:ContrastHelper.ContrastRatio), Mode=OneWay}">
+                    <TextBlock.Foreground>
+                        <SolidColorBrush Color="{x:Bind ConvertStringToColor(ForegroundColor), Mode=OneWay}" />
+                    </TextBlock.Foreground>
+                </TextBlock>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

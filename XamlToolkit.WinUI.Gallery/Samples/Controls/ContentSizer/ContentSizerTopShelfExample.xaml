@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.ContentSizerTopShelfExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid MinHeight="300">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  Top 'Shelf'. Here you cannot use GridSplitter as the row would maintain its size when the Expander collapses.  -->
+        <Expander
+            x:Name="TopExpander"
+            VerticalAlignment="Top"
+            HorizontalContentAlignment="Stretch"
+            ExpandDirection="Up"
+            Header="This is some Shelf"
+            IsExpanded="True">
+            <Grid
+                x:Name="ExpandContent"
+                Height="128"
+                MinHeight="32"
+                MaxHeight="256">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Text="This is the expanded content"
+                    TextWrapping="Wrap" />
+            </Grid>
+        </Expander>
+        <!--  Keep this sizer a sibling of the element it resizes, as it is here. TargetControl is a strong
+              reference: nesting the sizer inside its target makes the two hold each other and neither is
+              ever released, which leaks the page. With TargetControl unset the sizer falls back to its
+              nearest FrameworkElement ancestor, so nesting it inside its target creates that cycle even
+              without an explicit target.  -->
+        <!--  We expand the inner content size here so that Expander maintains its size properly.  -->
+        <ctk:ContentSizer
+            Grid.Row="1"
+            Height="16"
+            VerticalAlignment="Top"
+            Orientation="Horizontal"
+            TargetControl="{x:Bind ExpandContent}"
+            Visibility="{x:Bind TopExpander.IsExpanded, Mode=OneWay}" />
+    </Grid>
+</UserControl>

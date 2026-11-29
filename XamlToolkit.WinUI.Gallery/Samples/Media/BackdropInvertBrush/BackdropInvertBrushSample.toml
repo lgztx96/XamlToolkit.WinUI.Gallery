@@ -1,0 +1,34 @@
+description = """
+A brush that inverts the colors of the brush's background in the application.
+
+This sample inverts whatever is behind the border.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Border.Background>
+    <media:BackdropInvertBrush />
+</Border.Background>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Media
+{
+    [webhosthidden]
+    [default_interface]
+    runtimeclass BackdropInvertBrush : XamlCompositionEffectBrushBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BackdropInvertBrush"/> class.
+        /// </summary>
+        BackdropInvertBrush();
+    };
+}
+"""

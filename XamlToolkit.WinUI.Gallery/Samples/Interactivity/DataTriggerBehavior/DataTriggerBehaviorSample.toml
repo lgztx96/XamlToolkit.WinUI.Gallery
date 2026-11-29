@@ -1,0 +1,98 @@
+description = """
+DataTriggerBehavior performs an action when the bound data meets a specified condition. Move the slider: when its value is above 50 the rectangle turns yellow, otherwise it stays blue.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid MinHeight="240">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Rectangle
+        x:Name="DataTriggerRectangle"
+        Margin="0,0,0,12"
+        Fill="{StaticResource RoyalBlueBrush}"
+        Stroke="{StaticResource HighlightBrush}"
+        StrokeThickness="4">
+        <Interactivity:Interaction.Behaviors>
+            <Interactivity:DataTriggerBehavior
+                Binding="{x:Bind ThresholdSlider.Value, Mode=OneWay}"
+                ComparisonCondition="GreaterThan"
+                Value="50">
+                <Interactivity:ChangeDependencyPropertyAction
+                    TargetObject="{x:Bind DataTriggerRectangle}"
+                    Property="{x:Bind muxs:Rectangle.FillProperty}"
+                    Value="{StaticResource PaleYellowBrush}" />
+            </Interactivity:DataTriggerBehavior>
+            <Interactivity:DataTriggerBehavior
+                Binding="{x:Bind ThresholdSlider.Value, Mode=OneWay}"
+                ComparisonCondition="LessThanOrEqual"
+                Value="50">
+                <Interactivity:ChangeDependencyPropertyAction
+                    TargetObject="{x:Bind DataTriggerRectangle}"
+                    Property="{x:Bind muxs:Rectangle.FillProperty}"
+                    Value="{StaticResource RoyalBlueBrush}" />
+            </Interactivity:DataTriggerBehavior>
+        </Interactivity:Interaction.Behaviors>
+    </Rectangle>
+
+    <StackPanel
+        Grid.Row="1"
+        Orientation="Horizontal"
+        Spacing="12">
+        <TextBlock
+            MinWidth="40"
+            VerticalAlignment="Center"
+            Text="{x:Bind ThresholdSlider.Value, Mode=OneWay}" />
+        <Slider
+            x:Name="ThresholdSlider"
+            Width="240"
+            Maximum="100"
+            Minimum="0"
+            Value="50" />
+    </StackPanel>
+</Grid>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    enum ComparisonConditionType
+    {
+        Equal,
+        NotEqual,
+        LessThan,
+        LessThanOrEqual,
+        GreaterThan,
+        GreaterThanOrEqual
+    };
+
+    [webhosthidden]
+    runtimeclass DataTriggerBehavior : Trigger
+    {
+        DataTriggerBehavior();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty BindingProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ComparisonConditionProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
+
+        Object Binding;
+        XamlToolkit.WinUI.Interactivity.ComparisonConditionType ComparisonCondition;
+        Object Value;
+    }
+}
+"""

@@ -1,0 +1,28 @@
+title = "InfoBadge without an Adorner"
+
+description = """
+Placing an `InfoBadge` directly inside a `Button` takes part in layout: it squeezes the content and
+can affect the control's size. This is the baseline the `AdornerLayer` examples compare against.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/Adorners"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<Button HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+    <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <SymbolIcon HorizontalAlignment="Center" Symbol="Mail" />
+        <muxc:InfoBadge
+            Margin="0,-8,-16,0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Visibility="{x:Bind IsNotificationVisible, Mode=OneWay}"
+            Value="5" />
+    </Grid>
+</Button>
+'''

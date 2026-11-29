@@ -1,0 +1,78 @@
+title = "ColorEffectAnimation"
+
+description = """
+Animates the color of a tint effect through the composition layer.
+
+Press Play to tint the image and back.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media.Animations"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<media:UIElementExtensions.VisualFactory>
+    <media:PipelineVisualFactory>
+        <media:TintEffect x:Name="ImageColorEffect" IsAnimatable="True" />
+    </media:PipelineVisualFactory>
+</media:UIElementExtensions.VisualFactory>
+
+<animations:Explicit.Animations>
+    <animations:AnimationSet x:Name="ColorAnimation" IsSequential="True">
+        <mediaAnimations:ColorEffectAnimation EasingMode="EaseOut" EasingType="Linear" Target="{x:Bind ImageColorEffect}" From="Transparent" To="#803300FF" Duration="0:0:2" />
+        <mediaAnimations:ColorEffectAnimation EasingMode="EaseOut" EasingType="Linear" Target="{x:Bind ImageColorEffect}" From="#803300FF" To="Transparent" Duration="0:0:2" />
+    </animations:AnimationSet>
+</animations:Explicit.Animations>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Media.Animations
+{
+    [webhosthidden]
+    [contentproperty("KeyFrames")]
+    runtimeclass ColorEffectAnimation : XamlToolkit.WinUI.Animations.Animation
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ColorEffectAnimation"/> class.
+        /// </summary>
+        ColorEffectAnimation();
+
+        /// <summary>
+        /// Gets or sets the linked <see cref="TintEffect"/> instance to animate.
+        /// </summary>
+        XamlToolkit.WinUI.Media.TintEffect Target;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the final value for the animation.
+        /// </summary>
+        Windows.Foundation.IReference<Windows.UI.Color> To;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the optional starting value for the animation.
+        /// </summary>
+        Windows.Foundation.IReference<Windows.UI.Color> From;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the optional keyframe collection for the current animation.
+        /// Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+        /// </summary>
+        Windows.Foundation.Collections.IVector<XamlToolkit.WinUI.Animations.ColorKeyFrame> KeyFrames;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty KeyFramesProperty{ get; };
+    }
+}
+"""

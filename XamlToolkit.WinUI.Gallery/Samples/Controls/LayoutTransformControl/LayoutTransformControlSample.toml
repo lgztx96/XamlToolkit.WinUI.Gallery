@@ -1,0 +1,89 @@
+description = """
+The **LayoutTransformControl** applies a `Transform` (rotate, scale, skew, translate) to its `Child` without affecting the layout of the surrounding controls.
+
+Unlike a `RenderTransform`, the transform participates in layout so the parent still reserves the correct amount of space.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/LayoutTransformControl"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid ColumnSpacing="24" RowSpacing="24">
+    <Grid.Resources>
+        <Style x:Key="BorderCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="CornerRadius" Value="{StaticResource ControlCornerRadius}" />
+        </Style>
+    </Grid.Resources>
+    <Grid.RowDefinitions>
+        <RowDefinition />
+        <RowDefinition />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition />
+        <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+
+    <!--  Layout Transform Fixed Size  -->
+    <ctk:LayoutTransformControl>
+        <ctk:LayoutTransformControl.Transform>
+            <TransformGroup>
+                <RotateTransform Angle="{x:Bind Angle, Mode=OneWay}" />
+                <ScaleTransform ScaleX="{x:Bind CustomScaleX, Mode=OneWay}" ScaleY="{x:Bind CustomScaleY, Mode=OneWay}" />
+                <SkewTransform AngleX="{x:Bind SkewX, Mode=OneWay}" AngleY="{x:Bind SkewY, Mode=OneWay}" />
+            </TransformGroup>
+        </ctk:LayoutTransformControl.Transform>
+        <Border
+            Width="200"
+            Height="50"
+            Style="{StaticResource BorderCardStyle}">
+            <TextBlock Text="Layout Fixed Size." />
+        </Border>
+    </ctk:LayoutTransformControl>
+
+    <!--  Layout Transform Full Size  -->
+    <ctk:LayoutTransformControl Grid.Column="1">
+        <ctk:LayoutTransformControl.Transform>
+            <TransformGroup>
+                <RotateTransform Angle="{x:Bind Angle, Mode=OneWay}" />
+                <ScaleTransform ScaleX="{x:Bind CustomScaleX, Mode=OneWay}" ScaleY="{x:Bind CustomScaleY, Mode=OneWay}" />
+                <SkewTransform AngleX="{x:Bind SkewX, Mode=OneWay}" AngleY="{x:Bind SkewY, Mode=OneWay}" />
+            </TransformGroup>
+        </ctk:LayoutTransformControl.Transform>
+        <Border Style="{StaticResource BorderCardStyle}">
+            <TextBlock Text="Layout Full Frame." />
+        </Border>
+    </ctk:LayoutTransformControl>
+
+</Grid>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    [contentproperty("Child")]
+    runtimeclass LayoutTransformControl : Microsoft.UI.Xaml.Controls.Control
+    {
+        LayoutTransformControl();
+
+        Microsoft.UI.Xaml.FrameworkElement Child;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ChildProperty{ get; };
+
+        Microsoft.UI.Xaml.Media.Transform Transform;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TransformProperty{ get; };
+    }
+}
+"""

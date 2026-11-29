@@ -1,0 +1,30 @@
+title = "InfoBadge as an Adorner"
+
+description = """
+The same `InfoBadge` placed through `AdornerLayer.Xaml` is overlaid on the button without affecting
+its layout. The badge is hit-test transparent so it never blocks interaction with the button.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/Adorners"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<Button>
+    <SymbolIcon HorizontalAlignment="Center" Symbol="Mail" />
+    <labs:AdornerLayer.Xaml>
+        <muxc:InfoBadge
+            Margin="-4"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            IsHitTestVisible="False"
+            Opacity="0.9"
+            Visibility="{x:Bind IsAdornerVisible, Mode=OneWay}"
+            Value="5" />
+    </labs:AdornerLayer.Xaml>
+</Button>
+'''

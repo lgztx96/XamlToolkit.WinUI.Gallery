@@ -1,0 +1,108 @@
+description = """
+ControlStoryboardAction changes the state of a Storyboard when executed. Clicking the button toggles play/pause on an animation that scales the rectangle.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<UserControl.Resources>
+    <Storyboard
+        x:Key="PulseStoryboard"
+        AutoReverse="True"
+        RepeatBehavior="Forever">
+        <DoubleAnimation
+            Storyboard.TargetName="StoryboardRectangle"
+            Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)"
+            To="0.4"
+            Duration="0:0:1.2" />
+        <DoubleAnimation
+            Storyboard.TargetName="StoryboardRectangle"
+            Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)"
+            To="0.4"
+            Duration="0:0:1.2" />
+    </Storyboard>
+</UserControl.Resources>
+
+<Grid MinHeight="240">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Rectangle
+        x:Name="StoryboardRectangle"
+        Margin="0,0,0,12"
+        Fill="{StaticResource PinkBrush}"
+        RenderTransformOrigin="0.5,0.5"
+        Stroke="{StaticResource HighlightBrush}"
+        StrokeThickness="4">
+        <Rectangle.RenderTransform>
+            <CompositeTransform />
+        </Rectangle.RenderTransform>
+    </Rectangle>
+
+    <Button
+        x:Name="ToggleButton"
+        Grid.Row="1"
+        HorizontalAlignment="Stretch"
+        Content="Toggle play/pause">
+        <Interactivity:Interaction.Behaviors>
+            <Interactivity:EventTriggerBehavior EventName="Click">
+                <Interactivity:ControlStoryboardAction ControlStoryboardOption="TogglePlayPause" Storyboard="{StaticResource PulseStoryboard}" />
+            </Interactivity:EventTriggerBehavior>
+        </Interactivity:Interaction.Behaviors>
+    </Button>
+</Grid>
+"""
+
+cpp = """
+#include <winrt/XamlToolkit.WinUI.Interactivity.h>
+
+using namespace winrt::XamlToolkit::WinUI::Interactivity;
+
+ControlStoryboardAction toggle;
+toggle.ControlStoryboardOption(ControlStoryboardOption::TogglePlayPause);
+toggle.Storyboard(pulseStoryboard);   // the Storyboard resource
+
+EventTriggerBehavior trigger;
+trigger.EventName(L"Click");
+trigger.Actions().Append(toggle);
+
+Interaction::GetBehaviors(toggleButton).Append(trigger);
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    enum ControlStoryboardOption
+    {
+        Play,
+        Stop,
+        TogglePlayPause,
+        Pause,
+        Resume,
+        SkipToFill
+    };
+
+    [webhosthidden]
+    runtimeclass ControlStoryboardAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
+    {
+        ControlStoryboardAction();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ControlStoryboardOptionProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty StoryboardProperty{ get; };
+
+        XamlToolkit.WinUI.Interactivity.ControlStoryboardOption ControlStoryboardOption;
+        Microsoft.UI.Xaml.Media.Animation.Storyboard Storyboard;
+    }
+}
+"""

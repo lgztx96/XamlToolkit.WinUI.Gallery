@@ -1,0 +1,50 @@
+description = """
+A brush that renders a customizable Composition/Win2D effects pipeline. This allows for applying multiple effects into a single effect chain.
+
+This sample chains `SepiaEffect`, `InvertEffect` and `BlurEffect` over a backdrop source.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<media:PipelineBrush Source="{media:BackdropSource}">
+    <media:SepiaEffect Intensity="5" />
+    <media:InvertEffect />
+    <media:BlurEffect Amount="5" />
+</media:PipelineBrush>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Media
+{
+    [webhosthidden]
+    [contentproperty("Effects")]
+    runtimeclass PipelineBrush : XamlCompositionEffectBrushBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PipelineBrush"/> class.
+        /// </summary>
+        PipelineBrush();
+
+        /// <summary>
+        /// Gets or sets the source for the current pipeline.
+        /// </summary>
+        [noexcept]
+        XamlToolkit.WinUI.Media.Pipelines.PipelineBuilder Source;
+
+        /// <summary>
+        /// Gets or sets the collection of effects to use in the current pipeline.
+        /// </summary>
+        Windows.Foundation.Collections.IVector<IPipelineEffect> Effects;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty EffectsProperty{ get; };
+    };
+}
+"""

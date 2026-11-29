@@ -1,0 +1,84 @@
+title = "DataTable setup"
+
+description = """
+The full `DataTable` setup: a `DataTable` in the `Header` defines `DataColumn`s with their sizes and
+resizing behavior, and a `DataRow` in the item template lays each row's cells out in the same columns.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/DataTable"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ListView ItemsSource="{x:Bind InventoryItems}">
+    <ListView.Header>
+        <labs:DataTable Margin="12,0,0,0">
+            <labs:DataColumn x:Name="IdColumn" Content="Id" />
+            <labs:DataColumn
+                MinWidth="120"
+                CanResize="True"
+                Content="Name" />
+            <!--  Each column can be text or quickly customized by containing any content or restyled of course  -->
+            <labs:DataColumn x:Name="DescriptionColumn">
+                <TextBlock FontWeight="SemiBold" Text="Description" />
+            </labs:DataColumn>
+            <labs:DataColumn x:Name="QuantityColumn" Content="Quantity" />
+        </labs:DataTable>
+    </ListView.Header>
+    <ListView.ItemTemplate>
+        <DataTemplate x:DataType="local:InventoryItem">
+            <labs:DataRow>
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind Id}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind Name}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind Description}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind Quantity}" />
+            </labs:DataRow>
+        </DataTemplate>
+    </ListView.ItemTemplate>
+    <ListView.ItemContainerStyle>
+        <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+    </ListView.ItemContainerStyle>
+</ListView>
+'''
+
+csharp = '''
+public ObservableCollection<InventoryItem> InventoryItems { get; } =
+[
+    new() { Id = 1002, Name = "Hydra", Description = "Multiple Launch Rocket System-2 Hydra", Quantity = 1 },
+    new() { Id = 3456, Name = "MA40 AR", Description = "Regular assault rifle - updated version of MA5B or MA37 AR", Quantity = 4 },
+    new() { Id = 5698, Name = "Needler", Description = "Alien weapon well-known for its iconic design with pink crystals", Quantity = 2 },
+    new() { Id = 7043, Name = "Ravager", Description = "An incendiary plasma launcher", Quantity = 1 },
+];
+
+public DataTableExample()
+{
+    InitializeComponent();
+
+    // DesiredWidth can't be set in XAML (GridLength conversion bug); set it in code-behind.
+    IdColumn.DesiredWidth = new GridLength(80);
+    QuantityColumn.DesiredWidth = new GridLength(100);
+    DescriptionColumn.DesiredWidth = new GridLength(1, GridUnitType.Star);
+}
+'''
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    runtimeclass DataTable : Microsoft.UI.Xaml.Controls.Panel
+    {
+        DataTable();
+
+        Double ColumnSpacing;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ColumnSpacingProperty{ get; };
+    }
+}
+"""

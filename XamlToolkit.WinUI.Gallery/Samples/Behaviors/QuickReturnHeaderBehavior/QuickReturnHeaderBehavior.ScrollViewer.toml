@@ -1,0 +1,34 @@
+title = "ScrollViewer"
+
+description = '''
+The same behavior can make content quickly re-appear at the top of any plain `ScrollViewer`.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ScrollViewer Height="300" VerticalAlignment="Top">
+    <StackPanel MaxWidth="480">
+        <Grid
+            Height="100"
+            Padding="12"
+            Background="{ThemeResource AcrylicBackgroundFillColorBaseBrush}">
+            <Image Source="ms-appx:///Assets/ToolkitIcon.png" />
+            <interactivity:Interaction.Behaviors>
+                <behaviors:QuickReturnHeaderBehavior />
+            </interactivity:Interaction.Behaviors>
+        </Grid>
+
+        <TextBlock
+            HorizontalAlignment="Center"
+            Text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            TextWrapping="WrapWholeWords" />
+    </StackPanel>
+</ScrollViewer>
+'''

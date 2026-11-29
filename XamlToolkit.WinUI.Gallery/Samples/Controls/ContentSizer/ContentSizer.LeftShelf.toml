@@ -1,0 +1,68 @@
+title = "Left-side Shelf"
+
+description = """
+Creates an expandable shelf on the left side of the app. The **ContentSizer** resizes the `Border` named by `TargetControl`.
+
+This scenario can also be achieved with a `GridSplitter`.
+
+**Heads-up:** `ContentSizer` holds its `TargetControl` in a DependencyProperty, so the reference is strong. Keep the sizer a **sibling** of the element it resizes, as shown here. If it is placed *inside* that element, the two reference each other and neither is ever released, which leaks the page. With no `TargetControl` set it falls back to its nearest `FrameworkElement` ancestor, so nesting it inside its target creates the same cycle even without an explicit target.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/Sizers"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid MinWidth="400" MinHeight="300">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition />
+    </Grid.ColumnDefinitions>
+
+    <!--  Left-side 'Shelf'. In this case you could also use a GridSplitter.  -->
+    <Border
+        x:Name="SideContent"
+        MinWidth="200"
+        MaxWidth="600"
+        Background="{ThemeResource AccentFillColorDefaultBrush}">
+        <TextBlock
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+            Style="{ThemeResource BodyStrongTextBlockStyle}"
+            Text="Side Content" />
+    </Border>
+    <!--  Keep this sizer a sibling of the element it resizes, as it is here. TargetControl is a strong
+          reference: nesting the sizer inside its target makes the two hold each other and neither is
+          ever released, which leaks the page. With TargetControl unset the sizer falls back to its
+          nearest FrameworkElement ancestor, so nesting it inside its target creates that cycle even
+          without an explicit target.  -->
+    <ctk:ContentSizer Grid.Column="1" TargetControl="{x:Bind SideContent}" />
+</Grid>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass ContentSizer : SizerBase
+    {
+        ContentSizer();
+
+        Boolean IsDragInverted;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsDragInvertedProperty{ get; };
+
+        Microsoft.UI.Xaml.FrameworkElement TargetControl;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetControlProperty{ get; };
+    }
+}
+"""

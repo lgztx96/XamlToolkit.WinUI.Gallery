@@ -1,0 +1,93 @@
+description = """
+The **CameraPreview** control shows a live camera feed and raises `PreviewFailed` when the camera cannot be started. Use `StartAsync()` to begin the preview and `Stop()` to end it.
+
+`IsFrameSourceGroupButtonVisible` controls whether the frame-source-group toggle button is shown.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/CameraPreview"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<StackPanel Spacing="12">
+    <ctk:CameraPreview
+        x:Name="CameraPreviewControl"
+        Height="320"
+        IsFrameSourceGroupButtonVisible="True" />
+    <InfoBar
+        x:Name="ErrorBar"
+        Title="Camera error"
+        IsOpen="False"
+        Severity="Error" />
+</StackPanel>
+"""
+
+csharp = """
+Loaded += CameraPreviewSample_Loaded;
+Unloaded += CameraPreviewSample_Unloaded;
+
+private async void CameraPreviewSample_Loaded(object sender, RoutedEventArgs e)
+{
+    // Subscribed on load and removed on unload on purpose: a control event holds its handler
+    // strongly, so a handler that is never removed keeps this sample alive — and with it the
+    // control's own reference count, which then never reaches zero.
+    CameraPreviewControl.PreviewFailed -= CameraPreviewControl_PreviewFailed;
+    CameraPreviewControl.PreviewFailed += CameraPreviewControl_PreviewFailed;
+
+    try
+    {
+        await CameraPreviewControl.StartAsync();
+    }
+    catch (Exception)
+    {
+        // No usable camera; PreviewFailed already surfaced the error in the InfoBar.
+    }
+}
+
+private void CameraPreviewSample_Unloaded(object sender, RoutedEventArgs e)
+{
+    CameraPreviewControl.PreviewFailed -= CameraPreviewControl_PreviewFailed;
+    CameraPreviewControl.Stop();
+}
+
+private void CameraPreviewControl_PreviewFailed(object? sender, PreviewFailedEventArgs e)
+{
+    ErrorBar.Message = e.Error;
+    ErrorBar.IsOpen = true;
+}
+"""
+
+cpp = """
+cameraPreview.PreviewFailed({ this, &Page::OnPreviewFailed });
+co_await cameraPreview.StartAsync();
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass CameraPreview : Microsoft.UI.Xaml.Controls.Control
+    {
+        CameraPreview();
+
+        Boolean IsFrameSourceGroupButtonVisible;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsFrameSourceGroupButtonVisibleProperty{ get; };
+
+        XamlToolkit.WinUI.Helpers.CameraHelper CameraHelper{ get; };
+
+        event Windows.Foundation.EventHandler<PreviewFailedEventArgs> PreviewFailed;
+
+        Windows.Foundation.IAsyncAction StartAsync();
+
+        Windows.Foundation.IAsyncAction StartAsync(XamlToolkit.WinUI.Helpers.CameraHelper cameraHelper);
+
+        void Stop();
+    }
+}
+"""

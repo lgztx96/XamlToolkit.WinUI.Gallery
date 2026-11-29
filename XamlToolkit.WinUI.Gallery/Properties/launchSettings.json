@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "XamlToolkit.WinUI.Gallery (Package)": {
+      "commandName": "MsixPackage",
+      "nativeDebugging": true
+    },
+    "XamlToolkit.WinUI.Gallery (Unpackaged)": {
+      "commandName": "Project",
+      "debugEngines": "managed,native"
+    }
+  }
+}

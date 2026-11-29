@@ -1,0 +1,59 @@
+description = """
+PlaySoundAction plays a sound to completion when invoked. Clicking a button plays the associated sound file.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<StackPanel MinHeight="240" Spacing="12">
+    <TextBlock Text="Click a button to play a sound." />
+
+    <Button
+        x:Name="PlayDingButton"
+        HorizontalAlignment="Stretch"
+        Content="Play Ding">
+        <Interactivity:Interaction.Behaviors>
+            <Interactivity:EventTriggerBehavior EventName="Click">
+                <Interactivity:PlaySoundAction Source="Assets/Ding.mp3" Volume="1" />
+            </Interactivity:EventTriggerBehavior>
+        </Interactivity:Interaction.Behaviors>
+    </Button>
+
+    <Button
+        x:Name="PlayCheerButton"
+        HorizontalAlignment="Stretch"
+        Content="Play Cheer">
+        <Interactivity:Interaction.Behaviors>
+            <Interactivity:EventTriggerBehavior EventName="Click">
+                <Interactivity:PlaySoundAction Source="Assets/Cheer.mp3" Volume="0.6" />
+            </Interactivity:EventTriggerBehavior>
+        </Interactivity:Interaction.Behaviors>
+    </Button>
+</StackPanel>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    [webhosthidden]
+    runtimeclass PlaySoundAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
+    {
+        PlaySoundAction();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty SourceProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty VolumeProperty{ get; };
+
+        String Source;
+        Double Volume;
+    }
+}
+"""

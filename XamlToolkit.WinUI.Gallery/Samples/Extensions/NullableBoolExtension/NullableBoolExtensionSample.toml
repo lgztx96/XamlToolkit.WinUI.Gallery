@@ -1,0 +1,70 @@
+description = """
+The `NullableBoolExtension` markup extension provides the ability to set nullable `bool` dependency properties in
+XAML. These properties can normally be bound to, but can't be explicitly set to a specific value; this extension
+provides that capability.
+
+```xaml
+<Page.Resources
+    xmlns:ui="using:XamlToolkit.WinUI"
+    xmlns:helpers="using:MyApp.Helpers">
+    <helpers:ObjectWithNullableBoolProperty
+        x:Key="OurObject"
+        NullableBool="{ui:NullableBool Value=True}"/>
+</Page.Resources>
+```
+
+`Value` sets the `bool` result, and `IsNull` (when `true`) overrides it to return `null`. The demo below applies the
+extension to a helper object's nullable-bool dependency property and shows each result.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/Markup"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<local:NullableBoolHost x:Key="ValueTrue" NullableBool="{ui:NullableBool Value=True}" />
+<local:NullableBoolHost x:Key="ValueFalse" NullableBool="{ui:NullableBool Value=False}" />
+<local:NullableBoolHost x:Key="ValueNull" NullableBool="{ui:NullableBool IsNull=True}" />
+"""
+
+csharp = '''
+/// <summary>Helper object exposing a nullable-bool dependency property, used to demonstrate <see cref="NullableBoolExtension"/>.</summary>
+public sealed partial class NullableBoolHost : DependencyObject
+{
+    public static readonly DependencyProperty NullableBoolProperty = DependencyProperty.Register(
+        nameof(NullableBool), typeof(bool?), typeof(NullableBoolHost), new PropertyMetadata(null));
+
+    public bool? NullableBool
+    {
+        get => (bool?)GetValue(NullableBoolProperty);
+        set => SetValue(NullableBoolProperty, value);
+    }
+}
+'''
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    [webhosthidden]
+    runtimeclass NullableBoolExtension : Microsoft.UI.Xaml.Markup.MarkupExtension
+    {
+        NullableBoolExtension();
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the value of the Boolean is true.  Ignored if <see cref="IsNull"/> is true.
+        /// </summary>
+        [noexcept]
+        Boolean Value;
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the value should be null.  Overrides the <see cref="Value"/> property.
+        /// </summary>
+        [noexcept]
+        Boolean IsNull;
+    }
+}
+"""

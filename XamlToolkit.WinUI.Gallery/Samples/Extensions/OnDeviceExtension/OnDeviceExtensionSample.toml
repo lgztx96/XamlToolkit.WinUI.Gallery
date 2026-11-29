@@ -1,0 +1,78 @@
+description = """
+The `OnDeviceExtension` markup extension lets you customize UI appearance on a per-device-family basis. It is
+inspired by the [OnPlatform](https://github.com/xamarin/Xamarin.Forms/issues/2608) markup extension from
+Xamarin.Forms.
+
+Here is how the extension is used in XAML:
+
+```xaml
+<TextBlock
+   xmlns:ui="using:XamlToolkit.WinUI"
+   Text="{ui:OnDevice Default=Hi, Desktop=Hello, Xbox=World}" />
+```
+
+`ProvideValue` returns the property matching the current device family (`Desktop`, `Holographic`, `IoT`, `Team`
+or `Xbox`) and falls back to `Default` when that property is not set. On a desktop machine the first demo above
+resolves to `Hello`, and the second falls back to `Default` because it only sets `Xbox`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/Markup"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<TextBlock Text="{ui:OnDevice Default=Hi, Desktop=Hello, Xbox=World}" />
+
+<TextBlock Text="{ui:OnDevice Default=Fallback, Xbox=XboxOnly}" />
+"""
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    [webhosthidden]
+    runtimeclass OnDeviceExtension : Microsoft.UI.Xaml.Markup.MarkupExtension
+    {
+        OnDeviceExtension();
+
+        /// <summary>
+        /// Gets or sets the default value for this property
+        /// </summary>
+        [noexcept]
+        Object Default;
+
+        /// <summary>
+        /// Gets or sets a value for this property on Desktop
+        /// </summary>
+        [noexcept]
+        Object Desktop;
+
+        /// <summary>
+        /// Gets or sets a value for this property on Holographic
+        /// </summary>
+        [noexcept]
+        Object Holographic;
+
+        /// <summary>
+        /// Gets or sets a value for this property on IoT
+        /// </summary>
+        [noexcept]
+        Object IoT;
+
+        /// <summary>
+        /// Gets or sets a value for this property on Team
+        /// </summary>
+        [noexcept]
+        Object Team;
+
+        /// <summary>
+        /// Gets or sets a value for this property on Xbox
+        /// </summary>
+        [noexcept]
+        Object Xbox;
+    }
+}
+"""

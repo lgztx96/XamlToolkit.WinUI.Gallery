@@ -1,0 +1,41 @@
+title = "Contrast on a SolidColorBrush"
+
+description = """
+Applies `ContrastHelper` directly to a `SolidColorBrush` so it also works on shapes and other
+non-`Control` elements. Here the helper is attached to the brush used as a `Rectangle.Stroke`, and
+the resulting `ContrastRatio` is shown below.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/ColorAnalyzer"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<Rectangle
+    Width="64"
+    Height="48"
+    StrokeThickness="2">
+    <Rectangle.Stroke>
+        <SolidColorBrush
+            x:Name="BoundBrush"
+            labs:ContrastHelper.MinRatio="{x:Bind MinRatio, Mode=OneWay}"
+            labs:ContrastHelper.Opponent="{x:Bind ConvertStringToColor(BackgroundColor), Mode=OneWay}"
+            Color="{x:Bind ConvertStringToColor(ForegroundColor), Mode=OneWay}" />
+    </Rectangle.Stroke>
+</Rectangle>
+
+<TextBlock
+    HorizontalAlignment="Center"
+    labs:ContrastHelper.MinRatio="{x:Bind MinRatio, Mode=OneWay}"
+    labs:ContrastHelper.Opponent="{x:Bind ConvertStringToColor(BackgroundColor), Mode=OneWay}"
+    FontSize="24"
+    Text="{x:Bind BoundBrush.(labs:ContrastHelper.ContrastRatio), Mode=OneWay}">
+    <TextBlock.Foreground>
+        <SolidColorBrush Color="{x:Bind ConvertStringToColor(ForegroundColor), Mode=OneWay}" />
+    </TextBlock.Foreground>
+</TextBlock>
+'''

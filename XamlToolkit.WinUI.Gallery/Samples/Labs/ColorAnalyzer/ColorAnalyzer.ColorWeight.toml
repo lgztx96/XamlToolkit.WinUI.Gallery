@@ -1,0 +1,26 @@
+title = "Color weights"
+
+description = """
+Uses a `ColorWeightPaletteSelector` to determine which colors cover the most area in an image. The
+selector is asked for up to five colors (`MinColorCount="5"`) and the top three are shown as swatches
+with a gradient.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/ColorAnalyzer"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:ColorPaletteSampler x:Name="Sampler">
+    <labs:ColorPaletteSampler.Source>
+        <labs:UIColorSource Source="{x:Bind SampledImage}" />
+    </labs:ColorPaletteSampler.Source>
+    <labs:ColorWeightPaletteSelector x:Name="WeightPalette" MinColorCount="5" />
+</labs:ColorPaletteSampler>
+
+<SolidColorBrush Color="{x:Bind WeightPalette.SelectedColors[0], FallbackValue=Transparent, Mode=OneWay}" />
+'''

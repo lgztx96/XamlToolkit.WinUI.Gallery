@@ -1,0 +1,89 @@
+title = "Effect animations"
+
+description = """
+Effect animations drive the properties of Win2D effects through the composition layer.
+
+Build a `PipelineVisualFactory` of effects marked `IsAnimatable`, then reference them from
+`Explicit.Animations` using the effect animation types in the `XamlToolkit.WinUI.Media.Animations`
+namespace. Use the buttons below to play and stop the animation.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media.Animations"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<media:UIElementExtensions.VisualFactory>
+    <media:PipelineVisualFactory>
+        <media:LuminanceToAlphaEffect />
+
+        <media:OpacityEffect Value="0.4" />
+
+        <media:BlendEffect Mode="Multiply" Source="{media:BackdropSource}" />
+
+        <media:BlurEffect
+            x:Name="ImageBlurEffect"
+            Amount="32"
+            IsAnimatable="True" />
+
+        <media:SaturationEffect
+            x:Name="ImageSaturationEffect"
+            IsAnimatable="True"
+            Value="0" />
+
+        <media:ExposureEffect
+            x:Name="ImageExposureEffect"
+            Amount="1"
+            IsAnimatable="True" />
+    </media:PipelineVisualFactory>
+</media:UIElementExtensions.VisualFactory>
+
+<animations:Explicit.Animations>
+    <animations:AnimationSet x:Name="ClipAnimation">
+        <animations:AnimationScope EasingMode="EaseOut" Duration="0:0:3">
+
+            <animations:ClipAnimation From="0,0,1280,0" To="0" />
+
+            <animations:TranslationAnimation From="32,0,0" To="0" />
+
+            <animations:ScaleAnimation From="1.1" To="1" />
+
+            <mediaAnimations:BlurEffectAnimation
+                Target="{x:Bind ImageBlurEffect}"
+                From="32"
+                To="0" />
+
+            <mediaAnimations:SaturationEffectAnimation
+                Target="{x:Bind ImageSaturationEffect}"
+                From="0"
+                To="1.2" />
+
+            <mediaAnimations:ExposureEffectAnimation
+                Target="{x:Bind ImageExposureEffect}"
+                From="1"
+                To="0" />
+        </animations:AnimationScope>
+    </animations:AnimationSet>
+</animations:Explicit.Animations>
+
+<Button Click="OnStartClick">
+    <Button.Content>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <FontIcon FontSize="16" Glyph="&#xE768;" />
+            <TextBlock Text="Play animation" />
+        </StackPanel>
+    </Button.Content>
+</Button>
+<Button Click="OnStopClick">
+    <Button.Content>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <FontIcon FontSize="16" Glyph="&#xE71A;" />
+            <TextBlock Text="Stop animation" />
+        </StackPanel>
+    </Button.Content>
+</Button>
+"""

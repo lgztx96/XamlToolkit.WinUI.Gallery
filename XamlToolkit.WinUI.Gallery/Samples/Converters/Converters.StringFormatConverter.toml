@@ -1,0 +1,31 @@
+title = "StringFormatConverter"
+
+description = """
+Formats a string property on binding via `string.Format`. It only allows a single input value (the binding string), but can be formatted with the regular `string.Format` methods.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Converters"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Converters"
+name = "XamlToolkit.WinUI.Converters.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<converters:StringFormatConverter x:Key="StringFormatConverter" />
+
+<TextBlock Text="{x:Bind MyBooleanValue, Mode=OneWay, Converter={StaticResource StringFormatConverter}, ConverterParameter='The page is loading: {0}'}" />
+<TextBlock Text="{x:Bind MyDoubleValue, Mode=OneWay, Converter={StaticResource StringFormatConverter}, ConverterParameter='There are {:.2f} pixels'}" />
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Converters
+{
+    [webhosthidden]
+    runtimeclass StringFormatConverter : [default] Microsoft.UI.Xaml.Data.IValueConverter
+    {
+        StringFormatConverter();
+    }
+}
+"""

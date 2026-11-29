@@ -1,0 +1,93 @@
+title = "HueRotationEffectAnimation"
+
+description = """
+Animates the angle of a hue rotation effect through the composition layer.
+
+Press Play to rotate the hue of the image and back.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media.Animations"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<media:UIElementExtensions.VisualFactory>
+    <media:PipelineVisualFactory>
+        <media:HueRotationEffect
+            x:Name="ImageHueRotationEffect"
+            Angle="0"
+            IsAnimatable="True" />
+    </media:PipelineVisualFactory>
+</media:UIElementExtensions.VisualFactory>
+
+<animations:Explicit.Animations>
+    <animations:AnimationSet x:Name="HueRotationAnimation" IsSequential="True">
+        <mediaAnimations:HueRotationEffectAnimation
+            EasingMode="EaseOut"
+            EasingType="Linear"
+            Target="{x:Bind ImageHueRotationEffect}"
+            From="0"
+            To="6"
+            Duration="0:0:3" />
+        <mediaAnimations:HueRotationEffectAnimation
+            EasingMode="EaseOut"
+            EasingType="Linear"
+            Target="{x:Bind ImageHueRotationEffect}"
+            From="6"
+            To="0"
+            Duration="0:0:3" />
+    </animations:AnimationSet>
+</animations:Explicit.Animations>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Media.Animations
+{
+    [webhosthidden]
+    [contentproperty("KeyFrames")]
+    runtimeclass HueRotationEffectAnimation : XamlToolkit.WinUI.Animations.Animation
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HueRotationEffectAnimation"/> class.
+        /// </summary>
+        HueRotationEffectAnimation();
+
+        /// <summary>
+        /// Gets or sets the linked <see cref="HueRotationEffect"/> instance to animate.
+        /// </summary>
+        XamlToolkit.WinUI.Media.HueRotationEffect Target;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the final value for the animation.
+        /// </summary>
+        Windows.Foundation.IReference<Double> To;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the optional starting value for the animation.
+        /// </summary>
+        Windows.Foundation.IReference<Double> From;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the optional keyframe collection for the current animation.
+        /// Setting this will overwrite the <see cref="To"/> and <see cref="From"/> values.
+        /// </summary>
+        Windows.Foundation.Collections.IVector<XamlToolkit.WinUI.Animations.ScalarKeyFrame> KeyFrames;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty KeyFramesProperty{ get; };
+    }
+}
+"""

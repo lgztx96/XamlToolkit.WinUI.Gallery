@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.SwitchPresenterTemplateExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sc="using:XamlToolkit.WinUI.Gallery.Samples.Controls"
+    xmlns:ui="using:XamlToolkit.WinUI"
+    mc:Ignorable="d">
+
+    <StackPanel>
+        <ComboBox
+            x:Name="Lookup"
+            Margin="0,0,0,8"
+            Header="Look up reservation"
+            SelectedIndex="0">
+            <x:String>Confirmation Code</x:String>
+            <x:String>E-ticket number</x:String>
+            <x:String>Mileage Plan number</x:String>
+        </ComboBox>
+
+        <!--  SwitchPresenter binds to a value  -->
+        <ctk:SwitchPresenter Value="{x:Bind Lookup.SelectedItem, Mode=OneWay}">
+            <!--  We define a common UI template for the data we want to display  -->
+            <ctk:SwitchPresenter.ContentTemplate>
+                <DataTemplate x:DataType="sc:TemplateInformation">
+                    <StackPanel>
+                        <TextBox
+                            ui:TextBoxExtensions.Regex="{x:Bind Regex}"
+                            Header="{x:Bind Header}"
+                            PlaceholderText="{x:Bind PlaceholderText}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ctk:SwitchPresenter.ContentTemplate>
+            <!--  And use the value to transform our data into an object we'll use as the context for our UI  -->
+            <ctk:Case IsDefault="True" Value="Confirmation Code">
+                <sc:TemplateInformation
+                    Header="Confirmation code"
+                    PlaceholderText="6 letters"
+                    Regex="^[a-zA-Z]{6}$" />
+            </ctk:Case>
+            <ctk:Case Value="E-ticket number">
+                <sc:TemplateInformation
+                    Header="E-ticket number"
+                    PlaceholderText="10 or 13 numbers"
+                    Regex="(^\d{10}$)|(^\d{13}$)" />
+            </ctk:Case>
+            <ctk:Case Value="Mileage Plan number">
+                <sc:TemplateInformation
+                    Header="Mileage Plan #"
+                    PlaceholderText="Mileage Plan (12 digits)"
+                    Regex="(^\d{12}$)" />
+            </ctk:Case>
+        </ctk:SwitchPresenter>
+    </StackPanel>
+</UserControl>

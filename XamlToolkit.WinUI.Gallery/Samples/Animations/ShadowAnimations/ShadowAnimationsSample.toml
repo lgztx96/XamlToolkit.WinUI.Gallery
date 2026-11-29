@@ -1,0 +1,76 @@
+description = """
+Hover over the image to animate the `Offset` of an `AttachedCardShadow`.
+
+`EventTriggerBehavior` and `StartAnimationAction` trigger `AnimationSet`s that drive an
+`OffsetDropShadowAnimation` between offsets on pointer enter and exit.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Animations"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Animations"
+name = "XamlToolkit.WinUI.Animations.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Image
+    Width="100"
+    Height="100"
+    HorizontalAlignment="Center"
+    VerticalAlignment="Center"
+    PointerEntered="Image_PointerEntered"
+    Source="ms-appx:///Assets/Owl.jpg">
+    <ui:Effects.Shadow>
+        <media:AttachedCardShadow CornerRadius="0" Offset="4" />
+    </ui:Effects.Shadow>
+    <animations:Explicit.Animations>
+        <animations:AnimationSet x:Name="ShadowEnterAnimation">
+            <animations:OffsetDropShadowAnimation To="12" />
+        </animations:AnimationSet>
+        <animations:AnimationSet x:Name="ShadowExitAnimation">
+            <animations:OffsetDropShadowAnimation To="4" />
+        </animations:AnimationSet>
+    </animations:Explicit.Animations>
+    <interactivity:Interaction.Behaviors>
+        <interactivity:EventTriggerBehavior EventName="PointerEntered">
+            <behaviors:StartAnimationAction Animation="{x:Bind ShadowEnterAnimation}" />
+        </interactivity:EventTriggerBehavior>
+        <interactivity:EventTriggerBehavior EventName="PointerExited">
+            <behaviors:StartAnimationAction Animation="{x:Bind ShadowExitAnimation}" />
+        </interactivity:EventTriggerBehavior>
+    </interactivity:Interaction.Behaviors>
+</Image>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Animations
+{
+    [webhosthidden]
+    [contentproperty("KeyFrames")]
+    runtimeclass OffsetDropShadowAnimation : Animation
+    {
+        OffsetDropShadowAnimation();
+
+        XamlToolkit.WinUI.IAttachedShadow Target;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetProperty{ get; };
+
+        String To;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ToProperty{ get; };
+
+        String From;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty FromProperty{ get; };
+
+        Windows.Foundation.Collections.IVector<Vector3KeyFrame> KeyFrames;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty KeyFramesProperty{ get; };
+    }
+}
+"""

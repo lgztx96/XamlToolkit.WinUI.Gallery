@@ -1,0 +1,58 @@
+description = """
+The **TabbedCommandBar** extends `NavigationView` to host a set of `TabbedCommandBarItem`s (each a `CommandBar`) in its menu, presenting a tabbed set of commands.
+
+Each `TabbedCommandBarItem` carries a `Header` and behaves like a regular `CommandBar` with `PrimaryCommands`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/TabbedCommandBar"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<ctk:TabbedCommandBar>
+    <ctk:TabbedCommandBar.AutoSuggestBox>
+        <AutoSuggestBox AutomationProperties.Name="Search" QueryIcon="Find" />
+    </ctk:TabbedCommandBar.AutoSuggestBox>
+    <ctk:TabbedCommandBar.MenuItems>
+        <ctk:TabbedCommandBarItem Header="Home">
+            <AppBarButton Icon="{ui:FontIcon Glyph=&#xE7A7;}" Label="Undo" />
+            <AppBarButton Icon="{ui:FontIcon Glyph=&#xE7A6;}" Label="Redo" />
+            <AppBarSeparator />
+            <AppBarToggleButton Icon="{ui:FontIcon Glyph=&#xE8DD;}" Label="Bold" />
+        </ctk:TabbedCommandBarItem>
+        <ctk:TabbedCommandBarItem Header="Insert">
+            <AppBarButton Icon="Pictures" Label="Pictures">
+                <AppBarButton.Flyout>
+                    <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                        <MenuFlyoutItem Icon="{ui:FontIcon Glyph=&#xEC4E;}" Text="This device" />
+                        <MenuFlyoutItem Icon="{ui:FontIcon Glyph=&#xE721;}" Text="Stock images" />
+                    </MenuFlyout>
+                </AppBarButton.Flyout>
+            </AppBarButton>
+            <ctk:TabbedCommandBarItem.SecondaryCommands>
+                <AppBarButton Icon="{ui:FontIcon Glyph=&#xE710;}" Label="New item" />
+            </ctk:TabbedCommandBarItem.SecondaryCommands>
+        </ctk:TabbedCommandBarItem>
+        <ctk:TabbedCommandBarItem Header="Picture Format" IsContextual="True">
+            <AppBarButton Icon="{ui:FontIcon Glyph=&#xE706;}" Label="Remove background" />
+            <AppBarButton Icon="{ui:FontIcon Glyph=&#xF4A5;}" Label="Picture effects" />
+        </ctk:TabbedCommandBarItem>
+    </ctk:TabbedCommandBar.MenuItems>
+</ctk:TabbedCommandBar>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    [default_interface]
+    runtimeclass TabbedCommandBar : Microsoft.UI.Xaml.Controls.NavigationView
+    {
+        TabbedCommandBar();
+    }
+}
+"""

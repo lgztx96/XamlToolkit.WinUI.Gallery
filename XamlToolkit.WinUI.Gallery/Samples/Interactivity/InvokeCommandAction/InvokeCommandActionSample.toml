@@ -1,0 +1,124 @@
+description = """
+InvokeCommandAction executes a specified ICommand when invoked. Clicking the button runs the IncrementCommand, which updates the counter shown above.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid MinHeight="240">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <Border
+        x:Name="CountBorder"
+        Margin="0,0,0,12"
+        Background="{StaticResource RoyalBlueBrush}"
+        BorderBrush="{StaticResource HighlightBrush}"
+        BorderThickness="4">
+        <TextBlock
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            FontSize="72"
+            FontWeight="Bold"
+            Foreground="{StaticResource PaleGreyBrush}"
+            Text="{x:Bind Count, Mode=OneWay}" />
+    </Border>
+
+    <Button
+        x:Name="IncrementButton"
+        Grid.Row="1"
+        HorizontalAlignment="Stretch"
+        Content="Increment">
+        <Interactivity:Interaction.Behaviors>
+            <Interactivity:EventTriggerBehavior EventName="Click">
+                <Interactivity:InvokeCommandAction Command="{x:Bind IncrementCommand}" />
+            </Interactivity:EventTriggerBehavior>
+        </Interactivity:Interaction.Behaviors>
+    </Button>
+</Grid>
+"""
+
+csharp = """
+public sealed partial class InvokeCommandActionExample : UserControl, INotifyPropertyChanged
+{
+    private int _count;
+
+    public InvokeCommandActionExample()
+    {
+        InitializeComponent();
+        IncrementCommand = new RelayCommand(() => Count++);
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public ICommand IncrementCommand { get; }
+
+    public int Count
+    {
+        get => _count;
+        set
+        {
+            if (_count != value)
+            {
+                _count = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Count)));
+            }
+        }
+    }
+}
+"""
+
+cpp = """
+#include <winrt/XamlToolkit.WinUI.Interactivity.h>
+
+using namespace winrt::XamlToolkit::WinUI::Interactivity;
+
+InvokeCommandAction invoke;
+invoke.Command(incrementCommand);   // a Microsoft::UI::Xaml::Input::ICommand
+
+EventTriggerBehavior trigger;
+trigger.EventName(L"Click");
+trigger.Actions().Append(invoke);
+
+Interaction::GetBehaviors(incrementButton).Append(trigger);
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    [webhosthidden]
+    runtimeclass InvokeCommandAction : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IAction
+    {
+        InvokeCommandAction();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CommandProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CommandParameterProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty InputConverterProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty InputConverterParameterProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty InputConverterLanguageProperty{ get; };
+
+        Microsoft.UI.Xaml.Input.ICommand Command;
+        Object CommandParameter;
+        Microsoft.UI.Xaml.Data.IValueConverter InputConverter;
+        Object InputConverterParameter;
+        String InputConverterLanguage;
+    }
+}
+"""

@@ -1,0 +1,60 @@
+title = "Layout"
+
+description = '''
+`SwitchPresenter` makes it easier to follow complex layout changes that are based on a property. Provide an
+`IsDefault` case to handle values that have no explicit match.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/SwitchPresenter"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:SwitchPresenter Value="{x:Bind Lookup.SelectedItem, Mode=OneWay}">
+    <ctk:Case Value="Confirmation Code">
+        <TextBox ui:TextBoxExtensions.Regex="^[a-zA-Z]{6}$" Header="Confirmation code" />
+    </ctk:Case>
+    <ctk:Case Value="E-ticket number">
+        <TextBox ui:TextBoxExtensions.Regex="(^\d{10}$)|(^\d{13}$)" Header="E-ticket number" />
+    </ctk:Case>
+    <ctk:Case IsDefault="True">
+        <TextBlock Text="Please select a way to lookup your reservation above..." />
+    </ctk:Case>
+</ctk:SwitchPresenter>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    [contentproperty("SwitchCases")]
+    runtimeclass SwitchPresenter : Microsoft.UI.Xaml.Controls.ContentPresenter
+    {
+        SwitchPresenter();
+
+        Case CurrentCase{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CurrentCaseProperty{ get; };
+
+        CaseCollection SwitchCases;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty SwitchCasesProperty{ get; };
+
+        /*Windows.Foundation.IReference<Windows.UI.Xaml.Interop.TypeName> TargetType;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetTypeProperty{ get; };*/
+
+        Object Value;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
+    }
+}
+"""

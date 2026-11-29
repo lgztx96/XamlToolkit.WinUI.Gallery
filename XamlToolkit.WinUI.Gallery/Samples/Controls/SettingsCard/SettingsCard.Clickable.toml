@@ -1,0 +1,81 @@
+title = "Clickable SettingsCard"
+
+description = """
+A `SettingsCard` can be turned into a button by setting `IsClickEnabled`. Customize the action affordance with `ActionIcon` and `ActionIconToolTip`, or hide it entirely with `IsActionIconVisible="False"`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/SettingsControls"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:SettingsCard
+    x:Name="ClickableCard"
+    Description="A SettingsCard can be made clickable and you can leverage the Command property or Click event."
+    Header="A clickable SettingsCard"
+    IsClickEnabled="True">
+    <ctk:SettingsCard.HeaderIcon>
+        <FontIcon Glyph="&#xE799;" />
+    </ctk:SettingsCard.HeaderIcon>
+    <TextBlock Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="This is content" />
+</ctk:SettingsCard>
+
+<ctk:SettingsCard
+    x:Name="ActionIconCard"
+    ActionIconToolTip="Open in new window"
+    Description="You can customize the ActionIcon and ActionIconToolTip."
+    Header="Customizing the ActionIcon"
+    IsClickEnabled="True">
+    <ctk:SettingsCard.HeaderIcon>
+        <FontIcon Glyph="&#xE774;" />
+    </ctk:SettingsCard.HeaderIcon>
+    <ctk:SettingsCard.ActionIcon>
+        <FontIcon Glyph="&#xE8A7;" />
+    </ctk:SettingsCard.ActionIcon>
+</ctk:SettingsCard>
+
+<ctk:SettingsCard
+    x:Name="HiddenActionIconCard"
+    Header="Hiding the ActionIcon"
+    IsActionIconVisible="False"
+    IsClickEnabled="True">
+    <ctk:SettingsCard.HeaderIcon>
+        <FontIcon Glyph="&#xE72E;" />
+    </ctk:SettingsCard.HeaderIcon>
+</ctk:SettingsCard>
+'''
+
+csharp = '''
+Loaded += SettingsCardClickableExample_Loaded;
+Unloaded += SettingsCardClickableExample_Unloaded;
+
+// Subscribed on load and removed on unload on purpose: a control event holds its handler strongly,
+// so a handler that is never removed keeps this sample alive — and with it the cards' own reference
+// counts, which then never reach zero. The pre-removal keeps re-subscribing idempotent, which
+// matters because the sample instance is reused when the page is visited again.
+private void SettingsCardClickableExample_Loaded(object sender, RoutedEventArgs e)
+{
+    ClickableCard.Click -= OnCardClicked;
+    ClickableCard.Click += OnCardClicked;
+    ActionIconCard.Click -= OnCardClicked;
+    ActionIconCard.Click += OnCardClicked;
+    HiddenActionIconCard.Click -= OnCardClicked;
+    HiddenActionIconCard.Click += OnCardClicked;
+}
+
+private void SettingsCardClickableExample_Unloaded(object sender, RoutedEventArgs e)
+{
+    ClickableCard.Click -= OnCardClicked;
+    ActionIconCard.Click -= OnCardClicked;
+    HiddenActionIconCard.Click -= OnCardClicked;
+}
+
+private async void OnCardClicked(object sender, RoutedEventArgs e)
+{
+    await Windows.System.Launcher.LaunchUriAsync(new Uri("https://www.microsoft.com"));
+}
+'''

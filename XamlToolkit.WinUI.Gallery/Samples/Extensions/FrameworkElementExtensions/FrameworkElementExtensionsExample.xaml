@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Extensions.FrameworkElementExtensionsExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="using:XamlToolkit.WinUI"
+    mc:Ignorable="d">
+    <StackPanel Padding="12" Spacing="12">
+        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="AncestorType / Ancestor" />
+        <StackPanel
+            x:Name="HostPanel"
+            Padding="16"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            Spacing="12">
+            <TextBlock Text="This TextBlock sets AncestorType=StackPanel and reads the resolved Ancestor." />
+            <TextBlock x:Name="AncestorProbe" ui:FrameworkElementExtensions.AncestorType="StackPanel" />
+            <TextBlock
+                x:Name="ResultText"
+                FontWeight="SemiBold"
+                Text="Resolving..." />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

@@ -1,0 +1,33 @@
+title = "Shadow applied through a style"
+
+description = '''
+Apply a shadow resource through a `Style` setter so every styled element casts the same shadow.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/Shadows"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ui:AttachedDropShadow
+    x:Key="StyleShadow"
+    CastTo="{x:Bind StyleShadowTarget}"
+    Offset="4" />
+
+<Border x:Name="StyleShadowTarget" />
+
+<Style
+    x:Key="ShadowButtonStyle"
+    BasedOn="{StaticResource AccentButtonStyle}"
+    TargetType="Button">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="ui:Effects.Shadow" Value="{StaticResource StyleShadow}" />
+</Style>
+
+<Button Content="I have a Shadow!" Style="{StaticResource ShadowButtonStyle}" />
+<Button Content="I also have a Shadow!" Style="{StaticResource ShadowButtonStyle}" />
+'''

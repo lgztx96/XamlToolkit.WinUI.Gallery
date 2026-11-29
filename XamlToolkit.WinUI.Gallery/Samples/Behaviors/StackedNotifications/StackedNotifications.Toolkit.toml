@@ -1,0 +1,69 @@
+title = "Simple string API"
+
+description = '''
+For backwards compatibility with `InAppNotification`, a simple string message can be shown with a
+duration and title. This example shows a text notification that appears for 2 seconds.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<StackPanel Spacing="8">
+    <Button Click="SimpleButton_Click" Content="Send simple notification" />
+    <muxc:InfoBar MaxWidth="480" IsIconVisible="False">
+        <interactivity:Interaction.Behaviors>
+            <behaviors:StackedNotificationsBehavior x:Name="SimpleQueue" />
+        </interactivity:Interaction.Behaviors>
+    </muxc:InfoBar>
+</StackPanel>
+'''
+
+csharp = '''
+private void SimpleButton_Click(object sender, RoutedEventArgs e)
+{
+    // Show our notification for 2 seconds
+    SimpleQueue.Show(GetRandomText(), 2000, "");
+}
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Behaviors
+{
+    [webhosthidden]
+    runtimeclass StackedNotificationsBehavior : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IBehavior
+    {
+        StackedNotificationsBehavior();
+
+        /// <summary>
+        /// Show notification using text as the Message of the notification.
+        /// </summary>
+        Notification Show(String message, Int32 duration, String title);
+
+        /// <summary>
+        /// Show notification using object or UIElement as the Content of the notification.
+        /// </summary>
+        Notification Show(Object content, Int32 duration, String title, String message);
+
+        /// <summary>
+        /// Show the specified notification.
+        /// </summary>
+        Notification Show(Notification notification);
+
+        /// <summary>
+        /// Remove the notification.
+        /// </summary>
+        void Remove(Notification notification);
+
+        /// <summary>
+        /// Clears all notifications and closes any open notification.
+        /// </summary>
+        void Clear();
+    }
+}
+"""

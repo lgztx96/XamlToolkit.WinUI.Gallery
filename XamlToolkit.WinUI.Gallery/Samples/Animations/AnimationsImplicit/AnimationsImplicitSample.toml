@@ -1,0 +1,154 @@
+description = """
+Implicit animations run automatically when a property of a `UIElement` changes.
+
+Attach `Implicit.ShowAnimations`, `Implicit.HideAnimations` and `Implicit.Animations` to an
+element, and the toolkit starts the matching animations whenever the element's visibility or
+layout changes — no code required.
+
+* **Show / Hide** animations run when `Visibility` toggles.
+* **Implicit** animations run when the element is moved, scaled, or otherwise transformed.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Animations"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Animations"
+name = "XamlToolkit.WinUI.Animations.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Canvas>
+    <Border
+        x:Name="Element"
+        Canvas.Left="100"
+        Canvas.Top="100"
+        Width="100"
+        Height="100"
+        Background="{ThemeResource AccentFillColorDefaultBrush}"
+        CornerRadius="{StaticResource ControlCornerRadius}">
+        <animations:Implicit.ShowAnimations>
+            <animations:TranslationAnimation
+                From="0, -200, 0"
+                To="0"
+                Duration="0:0:1" />
+            <animations:OpacityAnimation
+                From="0"
+                To="1.0"
+                Duration="0:0:1" />
+        </animations:Implicit.ShowAnimations>
+
+        <animations:Implicit.HideAnimations>
+            <animations:OpacityAnimation To="0.0" Duration="0:0:1" />
+            <animations:ScalarAnimation
+                Target="Translation.Y"
+                To="-200"
+                Duration="0:0:1">
+                <animations:ScalarKeyFrame Key="0.1" Value="30" />
+                <animations:ScalarKeyFrame Key="0.5" Value="0.0" />
+            </animations:ScalarAnimation>
+        </animations:Implicit.HideAnimations>
+
+        <animations:Implicit.Animations>
+            <animations:OffsetAnimation Duration="0:0:1" />
+            <animations:RotationInDegreesAnimation
+                ImplicitTarget="Offset"
+                From="0"
+                To="0"
+                Duration="0:0:1.2">
+                <animations:ScalarKeyFrame Key="0.9" Value="80" />
+            </animations:RotationInDegreesAnimation>
+            <animations:ScaleAnimation Duration="0:0:1" />
+        </animations:Implicit.Animations>
+    </Border>
+</Canvas>
+
+<StackPanel
+    Grid.Row="1"
+    HorizontalAlignment="Center"
+    Orientation="Horizontal"
+    Spacing="8">
+    <Button Click="Visibility_Click" Content="Toggle visibility" />
+    <Button Click="Move_Click" Content="Move" />
+    <Button Click="Scale_Click" Content="Scale" />
+</StackPanel>
+"""
+
+csharp = """
+private void Visibility_Click(object sender, RoutedEventArgs e)
+{
+    Element.Visibility = Element.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
+}
+
+private void Move_Click(object sender, RoutedEventArgs e)
+{
+    Canvas.SetTop(Element, Random.Shared.NextDouble() * ActualHeight);
+    Canvas.SetLeft(Element, Random.Shared.NextDouble() * ActualWidth);
+}
+
+private void Scale_Click(object sender, RoutedEventArgs e)
+{
+    var visual = ElementCompositionPreview.GetElementVisual(Element);
+    visual.Scale = new Vector3(
+        (float)Random.Shared.NextDouble() * 2,
+        (float)Random.Shared.NextDouble() * 2,
+        1);
+}
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Animations
+{
+    [webhosthidden]
+    static runtimeclass Implicit
+    {
+        /// <summary>
+        /// Gets the value of the ShowAnimationsProperty property.
+        /// </summary>
+        static ImplicitAnimationSet GetShowAnimations(Microsoft.UI.Xaml.UIElement element);
+
+        /// <summary>
+        /// Sets the value of the ShowAnimationsProperty property.
+        /// </summary>
+        static void SetShowAnimations(Microsoft.UI.Xaml.UIElement element, ImplicitAnimationSet value);
+
+        /// <summary>
+        /// Gets the value of the HideAnimationsProperty property.
+        /// </summary>
+        static ImplicitAnimationSet GetHideAnimations(Microsoft.UI.Xaml.UIElement element);
+
+        /// <summary>
+        /// Sets the value of the HideAnimationsProperty property.
+        /// </summary>
+        static void SetHideAnimations(Microsoft.UI.Xaml.UIElement element, ImplicitAnimationSet value);
+
+        /// <summary>
+        /// Gets the value of the AnimationsProperty property.
+        /// </summary>
+        static ImplicitAnimationSet GetAnimations(Microsoft.UI.Xaml.UIElement element);
+
+        /// <summary>
+        /// Sets the value of the AnimationsProperty property.
+        /// </summary>
+        static void SetAnimations(Microsoft.UI.Xaml.UIElement element, ImplicitAnimationSet value);
+
+        /// <summary>
+        /// Identifies the ShowAnimationsProperty dependency property.
+        /// </summary>
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ShowAnimationsProperty{ get; };
+
+        /// <summary>
+        /// Identifies the HideAnimationsProperty dependency property.
+        /// </summary>
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty HideAnimationsProperty{ get; };
+
+        /// <summary>
+        /// Identifies the AnimationsProperty dependency property.
+        /// </summary>
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AnimationsProperty{ get; };
+    }
+}
+"""

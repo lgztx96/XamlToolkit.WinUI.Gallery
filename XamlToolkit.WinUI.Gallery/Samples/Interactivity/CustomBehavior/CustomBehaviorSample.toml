@@ -1,0 +1,173 @@
+description = """
+A custom behavior derives from IBehavior and reacts to its associated object. DragPositionBehavior lets the rectangle be dragged around its parent using pointer input.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid
+    x:Name="DragSurface"
+    MinHeight="240"
+    ui:UIElementExtensions.ClipToBounds="True"
+    Background="{StaticResource PaleGreyBrush}">
+    <TextBlock
+        Margin="0,12,0,0"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Top"
+        Foreground="{StaticResource DarkGreyBrush}"
+        Text="Drag the rectangle" />
+
+    <Rectangle
+        x:Name="DragRectangle"
+        Width="80"
+        Height="80"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        Fill="{StaticResource RoyalBlueBrush}">
+        <Interactivity:Interaction.Behaviors>
+            <local:DragPositionBehavior />
+        </Interactivity:Interaction.Behaviors>
+    </Rectangle>
+</Grid>
+"""
+
+csharp = """
+public sealed partial class DragPositionBehavior : DependencyObject, IBehavior
+{
+    private UIElement? _parent;
+    private Point _previousPoint;
+    private uint _pointerId;
+
+    public DependencyObject AssociatedObject { get; private set; } = null!;
+
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    public void Attach(DependencyObject associatedObject)
+    {
+        if (associatedObject == AssociatedObject)
+        {
+            return;
+        }
+
+        AssociatedObject = associatedObject;
+
+        if (AssociatedObject is FrameworkElement element)
+        {
+            element.PointerPressed += OnPointerPressed;
+            element.PointerReleased += OnPointerReleased;
+        }
+    }
+
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    public void Detach()
+    {
+        if (AssociatedObject is FrameworkElement element)
+        {
+            element.PointerPressed -= OnPointerPressed;
+            element.PointerReleased -= OnPointerReleased;
+        }
+
+        if (_parent is not null)
+        {
+            _parent.PointerMoved -= OnPointerMoved;
+        }
+
+        _parent = null;
+        AssociatedObject = null!;
+    }
+
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(TranslateTransform))]
+    [DynamicWindowsRuntimeCast(typeof(UIElement))]
+    private void OnPointerPressed(object sender, PointerRoutedEventArgs e)
+    {
+        if (AssociatedObject is not FrameworkElement element || element.Parent is not UIElement parent)
+        {
+            return;
+        }
+
+        _parent = parent;
+        _pointerId = e.Pointer.PointerId;
+        _previousPoint = e.GetCurrentPoint(_parent).Position;
+
+        if (element.RenderTransform is not TranslateTransform)
+        {
+            element.RenderTransform = new TranslateTransform();
+        }
+
+        _parent.PointerMoved += OnPointerMoved;
+    }
+
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    [DynamicWindowsRuntimeCast(typeof(TranslateTransform))]
+    private void OnPointerMoved(object sender, PointerRoutedEventArgs e)
+    {
+        if (e.Pointer.PointerId != _pointerId ||
+            AssociatedObject is not FrameworkElement element ||
+            element.RenderTransform is not TranslateTransform transform ||
+            _parent is null)
+        {
+            return;
+        }
+
+        Point position = e.GetCurrentPoint(_parent).Position;
+        transform.X += position.X - _previousPoint.X;
+        transform.Y += position.Y - _previousPoint.Y;
+        _previousPoint = position;
+    }
+
+    private void OnPointerReleased(object sender, PointerRoutedEventArgs e)
+    {
+        if (e.Pointer.PointerId != _pointerId || _parent is null)
+        {
+            return;
+        }
+
+        _parent.PointerMoved -= OnPointerMoved;
+        _parent = null;
+    }
+}
+"""
+
+cpp = """
+#include <winrt/XamlToolkit.WinUI.Interactivity.h>
+
+using namespace winrt::XamlToolkit::WinUI::Interactivity;
+
+// DragPositionBehavior is the app's own IBehavior; it goes into the element's
+// Behaviors collection exactly like a built-in behavior.
+Interaction::GetBehaviors(dragRectangle).Append(dragPositionBehavior);
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    /// <summary>
+    /// Interface implemented by all custom behaviors.
+    /// </summary>
+    [webhosthidden]
+    interface IBehavior
+    {
+        /// <summary>
+        /// Gets the DependencyObject to which the IBehavior is attached.
+        /// </summary>
+        Microsoft.UI.Xaml.DependencyObject AssociatedObject { get; };
+
+        /// <summary>
+        /// Attaches to the specified object.
+        /// </summary>
+        /// <param name="associatedObject">The DependencyObject to which the IBehavior will be attached.</param>
+        void Attach(Microsoft.UI.Xaml.DependencyObject associatedObject);
+
+        /// <summary>
+        /// Detaches this instance from its associated object.
+        /// </summary>
+        void Detach();
+    }
+}
+"""

@@ -1,0 +1,26 @@
+title = "Base colors"
+
+description = """
+Uses a `BaseColorPaletteSelector` to extract the basic colors from an image. Basic colors are the
+ones that stand out the least, detected by inverting the same "colorness" formula used for accent
+colors.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/ColorAnalyzer"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:ColorPaletteSampler x:Name="Sampler">
+    <labs:ColorPaletteSampler.Source>
+        <labs:UIColorSource Source="{x:Bind SampledImage}" />
+    </labs:ColorPaletteSampler.Source>
+    <labs:BaseColorPaletteSelector x:Name="BasePalette" MinColorCount="3" />
+</labs:ColorPaletteSampler>
+
+<SolidColorBrush Color="{x:Bind BasePalette.SelectedColors[0], FallbackValue=Transparent, Mode=OneWay}" />
+'''

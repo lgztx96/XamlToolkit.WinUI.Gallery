@@ -1,0 +1,73 @@
+description = """
+The **UniformGrid** presents items in an evenly-spaced set of rows or columns to fill the total available display space. Each cell is the same size by default and the grid reacts to changes in layout and content automatically.
+
+If no `Rows`/`Columns` are provided, a square layout is created from the total number of visible items. It inherits from `Grid`, so `Grid.Row`/`Grid.Column`/`Grid.RowSpan`/`Grid.ColumnSpan` attached properties are also supported.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/UniformGrid"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<ctk:UniformGrid Columns="4" Rows="3" Orientation="Horizontal">
+    <Border Background="#7C4DFF"><TextBlock Text="1" /></Border>
+    <Border Background="#36A9E1"><TextBlock Text="2" /></Border>
+    <Border Background="#25B5D6"><TextBlock Text="3" /></Border>
+    <Border Background="#F04F67"><TextBlock Text="4" /></Border>
+    <Border Background="#FFB900"><TextBlock Text="5" /></Border>
+    <Border Background="#7C4DFF"><TextBlock Text="6" /></Border>
+    <Border Background="#36A9E1"><TextBlock Text="7" /></Border>
+    <Border Background="#25B5D6"><TextBlock Text="8" /></Border>
+    <Border Background="#F04F67"><TextBlock Text="9" /></Border>
+    <Border Background="#FFB900"><TextBlock Text="10" /></Border>
+    <Border Background="#7C4DFF"><TextBlock Text="11" /></Border>
+    <Border Background="#36A9E1"><TextBlock Text="12" /></Border>
+</ctk:UniformGrid>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass UniformGrid : Microsoft.UI.Xaml.Controls.Grid
+    {
+        UniformGrid();
+
+        Int32 Columns;
+        Int32 FirstColumn;
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+        Int32 Rows;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AutoLayoutProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ColumnsProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty FirstColumnProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty RowsProperty{ get; };
+
+        [default_overload]
+        static void SetAutoLayout(Microsoft.UI.Xaml.FrameworkElement element, Windows.Foundation.IReference<Boolean> value);
+
+        [default_overload]
+        static Windows.Foundation.IReference<Boolean> GetAutoLayout(Microsoft.UI.Xaml.FrameworkElement element);
+
+        static void SetAutoLayout(Microsoft.UI.Xaml.Controls.RowDefinition element, Windows.Foundation.IReference<Boolean> value);
+        static Windows.Foundation.IReference<Boolean> GetAutoLayout(Microsoft.UI.Xaml.Controls.RowDefinition element);
+
+        static void SetAutoLayout(Microsoft.UI.Xaml.Controls.ColumnDefinition element, Windows.Foundation.IReference<Boolean> value);
+        static Windows.Foundation.IReference<Boolean> GetAutoLayout(Microsoft.UI.Xaml.Controls.ColumnDefinition element);
+    }
+}
+"""

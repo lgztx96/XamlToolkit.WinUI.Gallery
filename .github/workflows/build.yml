@@ -1,0 +1,189 @@
+# Builds self-contained Native AOT versions of the Gallery for x64, x86 and ARM64.
+#
+# - Push a tag such as v0.9.0-alpha to build all three architectures and publish a
+#   GitHub Release with the zips attached, so users can download and run them.
+# - Run the workflow manually to build the same zips as temporary workflow artifacts.
+#
+# Prerequisite: the XamlToolkit.* 0.9.0-alpha packages referenced by the Gallery must
+# be available from nuget.org (or add your feed to a NuGet.config in this repository).
+
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }}
+    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            arch: x64
+            rid: win-x64
+            platform: x64
+          - name: Windows x86
+            arch: x86
+            rid: win-x86
+            platform: x86
+          - name: Windows ARM64
+            arch: arm64
+            rid: win-arm64
+            platform: ARM64
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+          cache: true
+          cache-dependency-path: |
+            **/*.csproj
+            **/*.props
+            **/*.targets
+
+      - name: Compute package version
+        id: version
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $env:GITHUB_REF_NAME.TrimStart('v')
+          } else {
+            "dev-$env:GITHUB_RUN_NUMBER"
+          }
+          $version = $version -replace '[^0-9A-Za-z._-]', '-'
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Package version: $version"
+
+      - name: Publish Native AOT (${{ matrix.arch }})
+        shell: pwsh
+        run: |
+          dotnet publish XamlToolkit.WinUI.Gallery/XamlToolkit.WinUI.Gallery.csproj `
+            -c Release `
+            -r ${{ matrix.rid }} `
+            -p:Platform=${{ matrix.platform }} `
+            -p:PublishAot=true `
+            -p:PublishTrimmed=true `
+            -p:PublishReadyToRun=false `
+            -p:SelfContained=true `
+            -p:PublishSingleFile=true `
+            -p:WindowsAppSDKSelfContained=true `
+            -o "publish/${{ matrix.rid }}"
+
+      - name: Add run instructions
+        shell: pwsh
+        run: |
+          $version = '${{ steps.version.outputs.version }}'
+          $lines = @(
+            'XamlToolkit WinUI Gallery',
+            "Version: $version",
+            'Architecture: ${{ matrix.arch }}',
+            '',
+            'How to run:',
+            '1. Extract the whole archive to a folder.',
+            '2. Run XamlToolkit.WinUI.Gallery.exe.',
+            '3. Keep all files and folders next to the executable.',
+            '',
+            'Requirements:',
+            '- Windows 10 version 1809 or later, or Windows 11.',
+            '- No .NET runtime or Windows App SDK runtime is required.',
+            '',
+            'Notes:',
+            '- This build is unsigned; Windows SmartScreen may show a warning.',
+            '- x64: most Intel and AMD PCs. x86: 32-bit Windows. ARM64: Windows on ARM.'
+          )
+          $lines | Set-Content -Path "publish/${{ matrix.rid }}/README.txt" -Encoding utf8
+
+      - name: Create archive
+        shell: pwsh
+        run: |
+          $version = '${{ steps.version.outputs.version }}'
+          $zip = "artifacts/XamlToolkit.WinUI.Gallery-$version-${{ matrix.arch }}.zip"
+          New-Item -ItemType Directory -Force -Path artifacts | Out-Null
+          Compress-Archive -Path "publish/${{ matrix.rid }}/*" -DestinationPath $zip -CompressionLevel Optimal
+          Get-Item $zip | Select-Object Name, Length
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gallery-${{ matrix.arch }}
+          path: artifacts/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Generate checksums
+        shell: bash
+        run: |
+          cd artifacts
+          sha256sum *.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Create or update release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > release-notes.md <<'EOF'
+          Native AOT, self-contained builds of the XamlToolkit WinUI Gallery.
+
+          | Architecture | Recommended for |
+          | --- | --- |
+          | x64 | Most Intel and AMD PCs |
+          | x86 | 32-bit Windows |
+          | ARM64 | Windows on ARM |
+
+          Extract the archive and run `XamlToolkit.WinUI.Gallery.exe`. No .NET or Windows App SDK runtime installation is required.
+
+          These builds are unsigned, so Windows SmartScreen may show a warning. Choose **More info** > **Run anyway** if you trust the source.
+          EOF
+
+          PRERELEASE=""
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then
+            PRERELEASE="--prerelease"
+          fi
+
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" artifacts/*.zip artifacts/SHA256SUMS.txt --clobber
+            gh release edit "$GITHUB_REF_NAME" \
+              --title "XamlToolkit WinUI Gallery $GITHUB_REF_NAME" \
+              --notes-file release-notes.md \
+              $PRERELEASE
+          else
+            gh release create "$GITHUB_REF_NAME" \
+              artifacts/*.zip artifacts/SHA256SUMS.txt \
+              --title "XamlToolkit WinUI Gallery $GITHUB_REF_NAME" \
+              --notes-file release-notes.md \
+              $PRERELEASE
+          fi

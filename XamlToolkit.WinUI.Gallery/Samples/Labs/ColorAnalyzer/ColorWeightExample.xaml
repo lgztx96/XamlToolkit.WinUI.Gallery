@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Labs.ColorWeightExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:labs="using:XamlToolkit.Labs.WinUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <labs:ColorPaletteSampler x:Name="Sampler">
+            <labs:ColorPaletteSampler.Source>
+                <labs:UIColorSource Source="{x:Bind SampledImage}" />
+            </labs:ColorPaletteSampler.Source>
+            <labs:ColorWeightPaletteSelector x:Name="WeightPalette" MinColorCount="5" />
+        </labs:ColorPaletteSampler>
+    </UserControl.Resources>
+
+    <Grid Padding="16" ColumnSpacing="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Image
+            x:Name="SampledImage"
+            Width="280"
+            Height="220"
+            ImageOpened="SampledImage_ImageOpened"
+            Source="ms-appx:///Assets/StockImages/Flowers.jpg"
+            Stretch="UniformToFill" />
+
+        <Grid
+            Grid.Column="1"
+            Height="220"
+            MinWidth="300"
+            MaxWidth="420">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!--  Color 1  -->
+            <Border
+                Grid.ColumnSpan="2"
+                Margin="4"
+                Padding="2">
+                <Border.Background>
+                    <SolidColorBrush Color="{x:Bind WeightPalette.SelectedColors[0], FallbackValue=Transparent, Mode=OneWay}" />
+                </Border.Background>
+                <TextBlock labs:ContrastHelper.Opponent="{x:Bind WeightPalette.SelectedColors[0], FallbackValue=Transparent, Mode=OneWay}" Text="Color 1" />
+            </Border>
+
+            <!--  Color 2  -->
+            <Border
+                Grid.Row="1"
+                Margin="4"
+                Padding="2">
+                <Border.Background>
+                    <SolidColorBrush Color="{x:Bind WeightPalette.SelectedColors[1], FallbackValue=Transparent, Mode=OneWay}" />
+                </Border.Background>
+                <TextBlock labs:ContrastHelper.Opponent="{x:Bind WeightPalette.SelectedColors[1], FallbackValue=Transparent, Mode=OneWay}" Text="Color 2" />
+            </Border>
+
+            <!--  Color 3  -->
+            <Border
+                Grid.Row="1"
+                Grid.Column="1"
+                Margin="4"
+                Padding="2">
+                <Border.Background>
+                    <SolidColorBrush Color="{x:Bind WeightPalette.SelectedColors[2], FallbackValue=Transparent, Mode=OneWay}" />
+                </Border.Background>
+                <TextBlock labs:ContrastHelper.Opponent="{x:Bind WeightPalette.SelectedColors[2], FallbackValue=Transparent, Mode=OneWay}" Text="Color 3" />
+            </Border>
+
+            <!--  Color Gradient  -->
+            <Rectangle
+                Grid.Row="2"
+                Grid.ColumnSpan="2"
+                Margin="4">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                        <GradientStopCollection>
+                            <GradientStop Offset="0" Color="{x:Bind WeightPalette.SelectedColors[0], FallbackValue=Transparent, Mode=OneWay}" />
+                            <GradientStop Offset="0.6" Color="{x:Bind WeightPalette.SelectedColors[1], FallbackValue=Transparent, Mode=OneWay}" />
+                            <GradientStop Offset="1" Color="{x:Bind WeightPalette.SelectedColors[2], FallbackValue=Transparent, Mode=OneWay}" />
+                        </GradientStopCollection>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Grid>
+    </Grid>
+</UserControl>

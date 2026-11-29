@@ -1,0 +1,35 @@
+title = "Shadow as a shared resource"
+
+description = '''
+Define a shadow once as a resource and reuse the same look-and-feel on any number of elements with
+`ui:Effects.Shadow="{StaticResource CommonShadow}"`.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/Shadows"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ui:AttachedDropShadow
+    x:Key="CommonShadow"
+    CastTo="{x:Bind ResourceShadowTarget}"
+    Offset="4" />
+
+<Border x:Name="ResourceShadowTarget" />
+
+<Image
+    Width="100"
+    Height="100"
+    ui:Effects.Shadow="{StaticResource CommonShadow}"
+    Source="ms-appx:///Assets/Owl.jpg" />
+
+<Image
+    Width="100"
+    Height="100"
+    ui:Effects.Shadow="{StaticResource CommonShadow}"
+    Source="ms-appx:///Assets/Owl.jpg" />
+'''

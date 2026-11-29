@@ -1,0 +1,56 @@
+title = "Segmented + SwitchPresenter"
+
+description = """
+The `Segmented` control can be combined with a `SwitchPresenter` to provide easy navigation between panels. Each `SegmentedItem` carries a `Tag` that is used to drive the `SwitchPresenter.Value`.
+
+This sample switches panels in code-behind on `SelectionChanged`.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/Segmented"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:Segmented
+    x:Name="segmentedControl"
+    HorizontalAlignment="Stretch"
+    SelectedIndex="0">
+    <ctk:SegmentedItem
+        Content="Square"
+        Icon="{ui:FontIcon Glyph=&#xE739;}"
+        Tag="square" />
+    <ctk:SegmentedItem
+        Content="Circle"
+        Icon="{ui:FontIcon Glyph=&#xEA3A;}"
+        Tag="circle" />
+    <ctk:SegmentedItem
+        Content="Rectangle"
+        Icon="{ui:FontIcon Glyph=&#xE7FB;}"
+        Tag="rect" />
+</ctk:Segmented>
+
+<ctk:SwitchPresenter Value="{x:Bind ((FrameworkElement)segmentedControl.SelectedItem).Tag, Mode=OneWay}">
+    <ctk:Case Value="square">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Border Width="24" Height="24" Background="{ThemeResource AccentFillColorDefaultBrush}" />
+            <TextBlock VerticalAlignment="Center" Text="This is the Square panel" />
+        </StackPanel>
+    </ctk:Case>
+    <ctk:Case Value="circle">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Ellipse Width="24" Height="24" Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+            <TextBlock VerticalAlignment="Center" Text="This is the Circle panel" />
+        </StackPanel>
+    </ctk:Case>
+    <ctk:Case Value="rect">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Rectangle Width="48" Height="24" Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+            <TextBlock VerticalAlignment="Center" Text="This is the Rectangle panel" />
+        </StackPanel>
+    </ctk:Case>
+</ctk:SwitchPresenter>
+'''

@@ -1,0 +1,49 @@
+description = """
+A brush that can be used to display a tiled image as a background.
+
+This sample tiles a polka-dot image to create a seamless repeated background.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Border.Background>
+    <media:TilesBrush TextureUri="Assets/BrushAssets/PolkaDotsBackground.jpg" />
+</Border.Background>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Media
+{
+    [webhosthidden]
+    runtimeclass TilesBrush : XamlCompositionEffectBrushBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TilesBrush"/> class.
+        /// </summary>
+        TilesBrush();
+
+        /// <summary>
+        /// Gets or sets the <see cref="Uri"/> to the texture to use
+        /// </summary>
+        Windows.Foundation.Uri TextureUri;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TextureUriProperty{ get; };
+
+        /// <summary>
+        /// Gets or sets the DPI mode used to render the texture
+        /// </summary>
+        DpiMode DpiMode;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty DpiModeProperty{ get; };
+    };
+}
+"""

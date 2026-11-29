@@ -1,0 +1,48 @@
+title = "NetworkConnectionStateTrigger"
+
+description = """
+The `NetworkConnectionStateTrigger` activates when the internet connection state matches the configured `ConnectionState` (`Connected` or `Disconnected`).
+
+The caption below reflects your current connection; toggle your network connection to see it flip.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Triggers"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<VisualState x:Name="connected">
+    <VisualState.StateTriggers>
+        <triggers:NetworkConnectionStateTrigger ConnectionState="Connected" />
+    </VisualState.StateTriggers>
+    <VisualState.Setters>
+        <Setter Target="connectionStatus.Text" Value="Internet is available" />
+    </VisualState.Setters>
+</VisualState>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    enum ConnectionState
+    {
+        Connected,
+        Disconnected
+    };
+
+    [webhosthidden]
+    runtimeclass NetworkConnectionStateTrigger : Microsoft.UI.Xaml.StateTriggerBase
+    {
+        NetworkConnectionStateTrigger();
+
+        ConnectionState ConnectionState;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ConnectionStateProperty{ get; };
+    }
+}
+"""

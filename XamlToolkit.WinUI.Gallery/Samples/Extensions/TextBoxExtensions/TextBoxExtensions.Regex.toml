@@ -1,0 +1,38 @@
+title = "Text regex"
+
+description = '''
+The `Regex` attached property validates the `TextBox` text against a regular expression, or a
+built-in `ValidationType` (`Email`, `Number`, `Decimal`, `Characters`, `PhoneNumber`).
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/Text"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<TextBox
+    x:Name="PhoneNumberValidator"
+    ui:TextBoxExtensions.Regex="^\s*\+?\s*([0-9][\s-]*){9,}$"
+    Header="Regex for phone number (validates on TextChanged)" />
+
+<StackPanel Orientation="Horizontal" Spacing="4">
+    <TextBlock Text="Is valid:" />
+    <TextBlock FontWeight="SemiBold" Text="{x:Bind PhoneNumberValidator.(ui:TextBoxExtensions.IsValid), Mode=OneWay}" />
+</StackPanel>
+
+<TextBox
+    x:Name="CharactersValidator"
+    ui:TextBoxExtensions.ValidationMode="Dynamic"
+    ui:TextBoxExtensions.ValidationType="Characters"
+    Header="ValidationType=Characters, ValidationMode=Dynamic (invalid characters are removed)"
+    Text="abcdef" />
+
+<TextBox
+    x:Name="EmailValidator"
+    ui:TextBoxExtensions.ValidationType="Email"
+    Header="ValidationType=Email" />
+'''

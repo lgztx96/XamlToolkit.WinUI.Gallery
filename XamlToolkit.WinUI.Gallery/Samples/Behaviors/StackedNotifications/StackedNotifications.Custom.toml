@@ -1,0 +1,39 @@
+title = "Custom notification"
+
+description = '''
+The `StackedNotificationsBehavior` accepts a full `Notification` object with a title, message and
+severity. Clicking the button repeatedly queues multiple notifications to be shown one after another.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<StackPanel Spacing="8">
+    <Button Click="CustomButton_Click" Content="Send custom notification" />
+    <muxc:InfoBar MaxWidth="480">
+        <interactivity:Interaction.Behaviors>
+            <behaviors:StackedNotificationsBehavior x:Name="CustomQueue" />
+        </interactivity:Interaction.Behaviors>
+    </muxc:InfoBar>
+</StackPanel>
+'''
+
+csharp = '''
+private void CustomButton_Click(object sender, RoutedEventArgs e)
+{
+    var notification = new Notification
+    {
+        Title = $"Notification {DateTimeOffset.Now}",
+        Message = GetRandomText(),
+        Severity = InfoBarSeverity.Informational,
+    };
+
+    CustomQueue.Show(notification);
+}
+'''

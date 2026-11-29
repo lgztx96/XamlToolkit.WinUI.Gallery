@@ -1,0 +1,68 @@
+title = "Non-text content"
+
+description = """
+Shows templated, non-text content scrolling inside a `Marquee`. A `ContentTemplate` lays the items out horizontally; the control duplicates the template for the looping animation. Add items at runtime with the button.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/Marquee"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:Marquee
+    x:Name="MarqueeControl"
+    AutoPlay="True"
+    Behavior="Ticker"
+    Content="{x:Bind Data}"
+    Direction="Left"
+    FontSize="18"
+    RepeatBehavior="Forever"
+    Speed="96">
+    <labs:Marquee.ContentTemplate>
+        <DataTemplate x:DataType="local:MarqueeSampleItems">
+            <ItemsControl ItemsSource="{x:Bind Items}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="8" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:MarqueeSampleItem">
+                        <Border Width="100" Height="48" Background="{x:Bind Brush}">
+                            <TextBlock Text="{x:Bind Name}" />
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DataTemplate>
+    </labs:Marquee.ContentTemplate>
+</labs:Marquee>
+'''
+
+csharp = '''
+private void AddItem_Click(object sender, RoutedEventArgs? e)
+{
+    var rand = new Random();
+    Data.Items.Add(new MarqueeSampleItem
+    {
+        Name = $"Item {Data.Items.Count + 1}",
+        Brush = new SolidColorBrush(Color.FromArgb(255, (byte)rand.Next(256), (byte)rand.Next(256), (byte)rand.Next(256))),
+    });
+}
+
+public class MarqueeSampleItems
+{
+    public ObservableCollection<MarqueeSampleItem> Items { get; } = new();
+}
+
+public record MarqueeSampleItem
+{
+    public string? Name { get; set; }
+
+    public Brush? Brush { get; set; }
+}
+'''

@@ -1,0 +1,97 @@
+description = """
+The **StaggeredPanel** lays out items in a column approach where an item is added to whichever column has used the least amount of space.
+
+Unlike `StaggeredLayout` (a `VirtualizingLayout` for `ItemsRepeater`), `StaggeredPanel` is a `Panel` you typically use as the `ItemsPanel` of a `GridView` or `ListView`. `DesiredColumnWidth` sets the target column width.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/StaggeredPanel"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<GridView ItemsSource="{x:Bind ColorsCollection}">
+    <GridView.ItemsPanel>
+        <ItemsPanelTemplate>
+            <ctk:StaggeredPanel DesiredColumnWidth="250" ColumnSpacing="5" RowSpacing="5" />
+        </ItemsPanelTemplate>
+    </GridView.ItemsPanel>
+    <GridView.ItemTemplate>
+        <DataTemplate x:DataType="models:ColorItem">
+            <Border Width="{x:Bind Width}" Height="{x:Bind Height}">
+                <Border.Background>
+                    <SolidColorBrush Color="{x:Bind Color}" />
+                </Border.Background>
+            </Border>
+        </DataTemplate>
+    </GridView.ItemTemplate>
+</GridView>
+"""
+
+csharp = """
+private StaggeredPanel? _staggeredPanel;
+
+Loaded += (s, e) =>
+{
+    _staggeredPanel = gridView.ItemsPanelRoot as StaggeredPanel;
+
+    if (_staggeredPanel is not null)
+    {
+        _staggeredPanel.ColumnSpacing = ColumnSpacing;
+        _staggeredPanel.DesiredColumnWidth = DesiredColumnWidth;
+        _staggeredPanel.RowSpacing = RowSpacing;
+
+        PropertyChanged += StaggeredPanelExample_PropertyChanged;
+    }
+};
+
+private void StaggeredPanelExample_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+{
+    if (e.PropertyName == nameof(ColumnSpacing))
+    {
+        _staggeredPanel!.ColumnSpacing = ColumnSpacing;
+    }
+    else if (e.PropertyName == nameof(DesiredColumnWidth))
+    {
+        _staggeredPanel!.DesiredColumnWidth = DesiredColumnWidth;
+    }
+    else if (e.PropertyName == nameof(RowSpacing))
+    {
+        _staggeredPanel!.RowSpacing = RowSpacing;
+    }
+}
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass StaggeredPanel : Microsoft.UI.Xaml.Controls.Panel
+    {
+        StaggeredPanel();
+
+        Double DesiredColumnWidth;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty DesiredColumnWidthProperty{ get; };
+
+        Microsoft.UI.Xaml.Thickness Padding;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PaddingProperty{ get; };
+
+        Double ColumnSpacing;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ColumnSpacingProperty{ get; };
+
+        Double RowSpacing;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty RowSpacingProperty{ get; };
+    }
+}
+"""

@@ -1,0 +1,75 @@
+description = """
+The **StaggeredLayout** lays items out in a column approach where an item is added to whichever column has used the least amount of space.
+
+It is a `VirtualizingLayout` for `ItemsRepeater`, which provides better virtualization than the `StaggeredPanel` panel. `DesiredColumnWidth` sets the target column width, and `ItemsStretch` controls whether items are stretched to fill a column.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/StaggeredLayout"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<ItemsRepeater ItemsSource="{x:Bind ColorsCollection}">
+    <ItemsRepeater.Layout>
+        <ctk:StaggeredLayout
+            DesiredColumnWidth="250"
+            ColumnSpacing="5"
+            RowSpacing="5"
+            ItemsStretch="None" />
+    </ItemsRepeater.Layout>
+</ItemsRepeater>
+"""
+
+csharp = """
+var random = new Random();
+for (int i = 0; i < 80; i++)
+{
+    ColorsCollection.Add(new ColorItem
+    {
+        Index = i,
+        Height = random.Next(60, 220),
+        Color = Color.FromArgb(255, (byte)random.Next(0, 255), (byte)random.Next(0, 255), (byte)random.Next(0, 255)),
+    });
+}
+"""
+
+cpp = """
+StaggeredLayout layout;
+layout.DesiredColumnWidth(250.0);
+layout.ColumnSpacing(5.0);
+layout.RowSpacing(5.0);
+layout.ItemsStretch(StaggeredLayoutItemsStretch::None);
+repeater.Layout(layout);
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass StaggeredLayout : Microsoft.UI.Xaml.Controls.VirtualizingLayout
+    {
+        StaggeredLayout();
+
+        StaggeredLayoutItemsStretch ItemsStretch;
+        Double DesiredColumnWidth;
+        Double ColumnSpacing;
+        Double RowSpacing;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty DesiredColumnWidthProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ColumnSpacingProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty RowSpacingProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ItemsStretchProperty{ get; };
+    }
+}
+"""

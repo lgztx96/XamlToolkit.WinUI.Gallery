@@ -1,0 +1,86 @@
+title = "Virtualization"
+
+description = """
+`DataTable` is built on `ListView`, so it virtualizes many rows the same way. A fixed height enables
+virtualization, and a `StickyHeaderBehavior` keeps the `DataTable` header pinned while scrolling the
+10,000 generated rows.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/DataTable"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<!--  We need to set height here to enable virtualization  -->
+<ListView
+    Height="300"
+    VerticalAlignment="Top"
+    ItemsSource="{x:Bind InventoryItems}">
+    <ListView.Header>
+        <Border
+            Padding="8,4,0,4"
+            Background="{ThemeResource SolidBackgroundFillColorTertiaryBrush}"
+            CornerRadius="4">
+            <interactivity:Interaction.Behaviors>
+                <behaviors:StickyHeaderBehavior />
+            </interactivity:Interaction.Behaviors>
+            <labs:DataTable ColumnSpacing="16">
+                <labs:DataColumn Content="Id" />
+                <labs:DataColumn CanResize="True" Content="Name" />
+                <labs:DataColumn CanResize="True">
+                    <TextBlock FontWeight="SemiBold" Text="Description" />
+                </labs:DataColumn>
+                <labs:DataColumn Content="Quantity" />
+            </labs:DataTable>
+        </Border>
+    </ListView.Header>
+    <ListView.ItemTemplate>
+        <DataTemplate x:DataType="local:InventoryItem">
+            <!--  We set HorizontalAlignment to Left here as we're not stretching our content with a star column  -->
+            <labs:DataRow HorizontalAlignment="Left">
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind Id}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind Name}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind Description}" />
+                <TextBlock VerticalAlignment="Center" Text="{x:Bind Quantity}" />
+            </labs:DataRow>
+        </DataTemplate>
+    </ListView.ItemTemplate>
+    <ListView.ItemContainerStyle>
+        <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+        </Style>
+    </ListView.ItemContainerStyle>
+</ListView>
+'''
+
+csharp = '''
+private const int NumberOfRows = 10000;
+
+public ObservableCollection<InventoryItem> InventoryItems { get; }
+
+public DataTableVirtualizationExample()
+{
+    var items = new InventoryItem[NumberOfRows];
+    for (int i = 0; i < NumberOfRows; i++)
+    {
+        items[i] = new InventoryItem
+        {
+            Id = i,
+            Name = i.ToString(),
+            Description = i.ToString(),
+            Quantity = i,
+        };
+    }
+
+    items[6].Name = "Hello, testing!";
+    items[1500].Description = "This is a very long description that should have been out of view at the start...";
+
+    InventoryItems = new ObservableCollection<InventoryItem>(items);
+
+    InitializeComponent();
+}
+'''

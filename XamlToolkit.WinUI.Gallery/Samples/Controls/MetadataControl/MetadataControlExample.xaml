@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Controls.MetadataControlExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:XamlToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <StackPanel Spacing="16">
+        <ctk:MetadataControl
+            x:Name="metadataControl"
+            AccessibleSeparator="{x:Bind AccessibleSeparator, Mode=OneWay}"
+            Separator="{x:Bind Separator, Mode=OneWay}">
+            <ctk:MetadataControl.TextBlockStyle>
+                <Style BasedOn="{StaticResource BaseTextBlockStyle}" TargetType="TextBlock">
+                    <Setter Property="TextWrapping" Value="Wrap" />
+                </Style>
+            </ctk:MetadataControl.TextBlockStyle>
+        </ctk:MetadataControl>
+        <TextBlock
+            x:Name="OutputTxt"
+            FontWeight="SemiBold"
+            TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Click="AddLabel_Click" Content="Add label" />
+            <Button Click="AddCommand_Click" Content="Add command" />
+            <Button Click="Clear_Click" Content="Clear" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

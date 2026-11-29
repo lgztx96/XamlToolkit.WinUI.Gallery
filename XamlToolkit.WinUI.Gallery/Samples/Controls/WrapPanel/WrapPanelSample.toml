@@ -1,0 +1,66 @@
+description = """
+The **WrapPanel** positions child elements sequentially from left to right, breaking content to the next line at the edge of the containing box.
+
+`HorizontalSpacing` and `VerticalSpacing` add uniform spacing between items and rows (or columns when vertical). Set `StretchChild="Last"` to stretch the last child across the remaining space.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/WrapPanel"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Controls"
+name = "XamlToolkit.WinUI.Controls.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<ctk:WrapPanel
+    Orientation="Horizontal"
+    HorizontalSpacing="8"
+    VerticalSpacing="8"
+    StretchChild="None">
+    <Border Width="90" Height="60" Background="#7C4DFF" CornerRadius="8" />
+    <Border Width="140" Height="60" Background="#36A9E1" CornerRadius="8" />
+    <Border Width="70" Height="90" Background="#25B5D6" CornerRadius="8" />
+    <Border Width="110" Height="60" Background="#F04F67" CornerRadius="8" />
+    <Border Width="80" Height="60" Background="#FFB900" CornerRadius="8" />
+    <Border Width="160" Height="80" Background="#7C4DFF" CornerRadius="8" />
+    <Border Width="60" Height="60" Background="#36A9E1" CornerRadius="8" />
+    <Border Width="120" Height="90" Background="#25B5D6" CornerRadius="8" />
+</ctk:WrapPanel>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Controls
+{
+    [webhosthidden]
+    runtimeclass WrapPanel : Microsoft.UI.Xaml.Controls.Panel
+    {
+        WrapPanel();
+
+        Microsoft.UI.Xaml.Thickness Padding;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty PaddingProperty{ get; };
+
+        Double HorizontalSpacing;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty HorizontalSpacingProperty{ get; };
+
+        Double VerticalSpacing;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty VerticalSpacingProperty{ get; };
+
+        Microsoft.UI.Xaml.Controls.Orientation Orientation;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty OrientationProperty{ get; };
+
+        StretchChild StretchChild;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty StretchChildProperty{ get; };
+    }
+}
+"""

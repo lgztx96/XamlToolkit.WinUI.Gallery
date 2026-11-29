@@ -1,0 +1,53 @@
+title = "Highlight an element's bounds"
+
+description = """
+A `Border` adorner drawn over a button highlights its exact bounds without changing its layout or
+intercepting input. The border is `IsHitTestVisible="False"` and semi-transparent.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/Adorners"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<Button Content="Test Button">
+    <labs:AdornerLayer.Xaml>
+        <Border
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="Cyan"
+            BorderBrush="Cyan"
+            BorderThickness="2"
+            IsHitTestVisible="False"
+            Opacity="0.3"
+            Visibility="{x:Bind IsAdornerVisible, Mode=OneWay}" />
+    </labs:AdornerLayer.Xaml>
+</Button>
+'''
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    [default_interface]
+    runtimeclass AdornerLayer : Microsoft.UI.Xaml.Controls.Canvas
+    {
+        AdornerLayer();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty XamlProperty{ get; };
+
+        static Microsoft.UI.Xaml.UIElement GetXaml(Microsoft.UI.Xaml.FrameworkElement obj);
+
+        static void SetXaml(Microsoft.UI.Xaml.FrameworkElement obj, Microsoft.UI.Xaml.UIElement value);
+
+        static void RemoveAdorner(AdornerLayer layer, Microsoft.UI.Xaml.UIElement adornerXaml);
+
+        static Windows.Foundation.IAsyncOperation<AdornerLayer> GetAdornerLayerAsync(Microsoft.UI.Xaml.FrameworkElement adornedElement);
+    }
+}
+"""

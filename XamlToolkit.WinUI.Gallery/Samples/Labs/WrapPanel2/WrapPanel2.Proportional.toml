@@ -1,0 +1,50 @@
+title = "Proportional sizing"
+
+description = """
+Demonstrates how Star-sized items maintain their ratios even when the panel is not set to stretch. Here each child uses a `LayoutLength` such as `6*` or `5*` to keep a fixed visual proportion on the line.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/WrapPanel2"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<labs:WrapPanel2 HorizontalAlignment="Stretch" ItemSpacing="2">
+    <Border x:Name="OpCode" Background="#A7FA95">
+        <TextBlock
+            HorizontalAlignment="Center"
+            Foreground="Black"
+            Text="OP Code (6 bits)" />
+    </Border>
+    <Border x:Name="Rs1" Background="#FE8482">
+        <TextBlock
+            HorizontalAlignment="Center"
+            Foreground="Black"
+            Text="RS (5 bits)" />
+    </Border>
+    <Border x:Name="Rs2" Background="#FE8482">
+        <TextBlock
+            HorizontalAlignment="Center"
+            Foreground="Black"
+            Text="RS (5 bits)" />
+    </Border>
+    <Border x:Name="Immediate" Background="#F8FC8B">
+        <TextBlock
+            HorizontalAlignment="Center"
+            Foreground="Black"
+            Text="Immediate (16 bits)" />
+    </Border>
+</labs:WrapPanel2>
+'''
+
+csharp = '''
+// LayoutLength can't be set in XAML (attached property conversion bug); set it in code-behind.
+WrapPanel2.SetLayoutLength(OpCode, new GridLength(6, GridUnitType.Star));
+WrapPanel2.SetLayoutLength(Rs1, new GridLength(5, GridUnitType.Star));
+WrapPanel2.SetLayoutLength(Rs2, new GridLength(5, GridUnitType.Star));
+WrapPanel2.SetLayoutLength(Immediate, new GridLength(16, GridUnitType.Star));
+'''

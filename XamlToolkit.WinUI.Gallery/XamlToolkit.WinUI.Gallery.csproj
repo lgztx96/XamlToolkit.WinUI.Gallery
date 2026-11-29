@@ -1,0 +1,125 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>XamlToolkit.WinUI.Gallery</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x86;x64;ARM64</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <UseWinUI>true</UseWinUI>
+    <XamlToolkitMarkdownVariant>Full</XamlToolkitMarkdownVariant>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <Nullable>enable</Nullable>
+	<PublishAot>true</PublishAot>
+	<WindowsPackageType>None</WindowsPackageType>
+	<SelfContained>true</SelfContained>
+	<PublishSingleFile>true</PublishSingleFile>
+	<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	<CsWinRTAotOptimizerEnabled>true</CsWinRTAotOptimizerEnabled>
+	<UseOptimizedPublish>false</UseOptimizedPublish>
+	<CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
+	<DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  
+</PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\SplashScreen.scale-200.png" />
+    <Content Include="Assets\LockScreenLogo.scale-200.png" />
+    <Content Include="Assets\Square150x150Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.scale-200.png" />
+    <Content Include="Assets\Square44x44Logo.targetsize-24_altform-unplated.png" />
+    <Content Include="Assets\StoreLogo.png" />
+    <Content Include="Assets\Wide310x150Logo.scale-200.png" />
+    <Content Include="Assets\Logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Header.avif" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\checker.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\WestSeattleView.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Ding.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Cheer.mp3" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+
+  <!--
+    Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
+    Tools extension to be activated for this project even if the Windows App SDK Nuget
+    package has not yet been restored.
+  -->
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Diagnostics.Tracing.TraceEvent" Version="4.0.0" />
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="2.7.0" />
+    <PackageReference Include="TextMateSharp" Version="2.0.5" />
+    <PackageReference Include="TextMateSharp.Grammars" Version="2.0.5" />
+    <PackageReference Include="Tomlyn" Version="2.11.1" />
+    <PackageReference Include="XamlToolkit.Labs.WinUI.Native" Version="0.9.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Animations.Native" Version="0.9.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Behaviors.Native" Version="0.9.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Controls.Native" Version="0.9.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Interactivity.Native" Version="0.9.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Markdown" Version="0.1.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Media.Native" Version="0.9.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Rive.Native" Version="0.3.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Terminal" Version="0.2.0-alpha" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\XamlToolkit.WinUI.Gallery.SourceGenerator\XamlToolkit.WinUI.Gallery.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Samples\**\*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Samples\**\*.toml" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Samples\**\*.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Grammars\midl3.tmGrammar.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Themes\github-light.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Icons\*.svg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Owl.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\animated-login-screen.riv" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Owl2.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Owl3.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\StockImages\Flowers.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\StockImages\Headphones.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\StockImages\Paint.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Bloom.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\BigFourSummerHeat2.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\BisonBadlandsChillin2.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\ColumbiaRiverGorge.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\GrandTetons.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\OregonWineryNamaste.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\RunningDogPacificCity.jpg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\ToolkitIcon.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\BrushAssets\Trex.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\BrushAssets\PolkaDotsBackground.jpg" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!--
+    Defining the "HasPackageAndPublishMenuAddedByProject" property here allows the Solution
+    Explorer "Package and Publish" context menu entry to be enabled for this project even if
+    the Windows App SDK Nuget package has not yet been restored.
+  -->
+  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+
+  <!-- Publish Properties -->
+  <PropertyGroup>
+    <!-- Native AOT owns code generation; ReadyToRun would only add a conflicting pass. -->
+    <PublishReadyToRun>False</PublishReadyToRun>
+    <PublishTrimmed Condition="'$(Configuration)' == 'Debug'">False</PublishTrimmed>
+    <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
+    <ApplicationIcon>Assets\Logo.ico</ApplicationIcon>
+  </PropertyGroup>
+</Project>

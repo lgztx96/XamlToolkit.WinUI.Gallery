@@ -1,0 +1,58 @@
+title = "HeaderedTreeView"
+
+description = '''
+The `StickyHeaderBehavior` keeps the header of a `HeaderedTreeView` pinned in view while its tree scrolls.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<ctk:HeaderedTreeView
+    Height="300"
+    VerticalAlignment="Top"
+    ItemsSource="{x:Bind Items, Mode=OneWay}">
+    <ctk:HeaderedTreeView.Header>
+        <Grid MinHeight="100" Background="{ThemeResource AccentFillColorDefaultBrush}">
+            <interactivity:Interaction.Behaviors>
+                <behaviors:StickyHeaderBehavior />
+            </interactivity:Interaction.Behaviors>
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                Text="HeaderedTreeView header" />
+        </Grid>
+    </ctk:HeaderedTreeView.Header>
+    <ctk:HeaderedTreeView.ItemTemplate>
+        <DataTemplate x:DataType="local:ExplorerItem">
+            <muxc:TreeViewItem
+                Content="{x:Bind Name}"
+                IsExpanded="True"
+                ItemsSource="{x:Bind Children}" />
+        </DataTemplate>
+    </ctk:HeaderedTreeView.ItemTemplate>
+</ctk:HeaderedTreeView>
+'''
+
+csharp = '''
+public ObservableCollection<ExplorerItem> Items { get; private set; }
+
+public StickyHeaderBehaviorExample()
+{
+    Items = GetData();
+    InitializeComponent();
+}
+
+public sealed class ExplorerItem
+{
+    public string? Name { get; set; }
+
+    public ObservableCollection<ExplorerItem> Children { get; set; } = new();
+}
+'''

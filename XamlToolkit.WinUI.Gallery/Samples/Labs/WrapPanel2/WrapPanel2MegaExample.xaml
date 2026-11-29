@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Labs.WrapPanel2MegaExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:labs="using:XamlToolkit.Labs.WinUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:sc="using:XamlToolkit.WinUI.Gallery.Samples.Labs"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <Style TargetType="Border">
+            <Setter Property="Background" Value="#55000000" />
+            <Setter Property="BorderBrush" Value="#88000000" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="8" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid MaxHeight="600" Margin="16">
+        <labs:WrapPanel2
+            HorizontalAlignment="{x:Bind sc:WrapPanel2MegaExample.ConvertStringToHorizontalAlignment(LayoutHorizontalAlignment), Mode=OneWay}"
+            VerticalAlignment="{x:Bind sc:WrapPanel2MegaExample.ConvertStringToVerticalAlignment(LayoutVerticalAlignment), Mode=OneWay}"
+            ItemSpacing="{x:Bind ItemSpacing, Mode=OneWay}"
+            ItemsJustification="{x:Bind sc:WrapPanel2MegaExample.ConvertStringToItemsJustification(LayoutItemsJustification), Mode=OneWay}"
+            ItemsStretch="{x:Bind sc:WrapPanel2MegaExample.ConvertStringToItemsStretch(LayoutItemsStretch), Mode=OneWay}"
+            LineSpacing="{x:Bind LineSpacing, Mode=OneWay}"
+            Orientation="{x:Bind sc:WrapPanel2MegaExample.ConvertStringToOrientation(LayoutOrientation), Mode=OneWay}">
+            <Border x:Name="Item2StarA">
+                <TextBlock HorizontalAlignment="Center" Text="2*" />
+            </Border>
+            <Border x:Name="ItemAutoA">
+                <TextBlock HorizontalAlignment="Center" Text="Auto" />
+            </Border>
+            <Border x:Name="Item400pxA">
+                <TextBlock HorizontalAlignment="Center" Text="400px" />
+            </Border>
+            <Border x:Name="Item1StarA">
+                <TextBlock HorizontalAlignment="Center" Text="1*" />
+            </Border>
+            <Border x:Name="Item200px">
+                <TextBlock HorizontalAlignment="Center" Text="200px" />
+            </Border>
+            <Border x:Name="Item300px">
+                <TextBlock HorizontalAlignment="Center" Text="300px" />
+            </Border>
+            <Border x:Name="Item600px">
+                <TextBlock HorizontalAlignment="Center" Text="600px" />
+            </Border>
+            <Border x:Name="Item2StarB">
+                <TextBlock HorizontalAlignment="Center" Text="2*" />
+            </Border>
+            <Border x:Name="Item1Point5Star">
+                <TextBlock HorizontalAlignment="Center" Text="1.5*" />
+            </Border>
+            <Border x:Name="ItemAutoLong">
+                <TextBlock HorizontalAlignment="Center" Text="Auto with longer text" />
+            </Border>
+            <Border x:Name="Item400pxB">
+                <TextBlock HorizontalAlignment="Center" Text="400px" />
+            </Border>
+            <Border x:Name="Item1StarB">
+                <TextBlock HorizontalAlignment="Center" Text="1*" />
+            </Border>
+        </labs:WrapPanel2>
+    </Grid>
+</UserControl>

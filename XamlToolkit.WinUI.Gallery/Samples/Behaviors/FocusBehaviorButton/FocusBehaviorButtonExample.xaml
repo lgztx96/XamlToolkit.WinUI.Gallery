@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Behaviors.FocusBehaviorButtonExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:behaviors="using:XamlToolkit.WinUI.Behaviors"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:interactivity="using:XamlToolkit.WinUI.Interactivity"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+    <Grid>
+        <interactivity:Interaction.Behaviors>
+            <behaviors:FocusBehavior>
+                <behaviors:FocusTarget Control="{x:Bind ButtonOne}" />
+                <behaviors:FocusTarget Control="{x:Bind ButtonTwo}" />
+            </behaviors:FocusBehavior>
+        </interactivity:Interaction.Behaviors>
+
+        <StackPanel Spacing="12">
+            <Button
+                x:Name="ButtonOne"
+                Content="Button 1 (disabled)"
+                IsEnabled="False" />
+            <Button x:Name="ButtonTwo" Content="Button 2" />
+        </StackPanel>
+    </Grid>
+</UserControl>

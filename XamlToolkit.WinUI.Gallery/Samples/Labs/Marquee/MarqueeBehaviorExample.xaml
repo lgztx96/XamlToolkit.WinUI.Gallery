@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Labs.MarqueeBehaviorExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:labs="using:XamlToolkit.Labs.WinUI"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel Padding="16">
+        <TextBlock FontWeight="Bold" Text="This Marquee will loop once when hovered." />
+        <labs:Marquee
+            x:Name="Loop1Marquee"
+            Background="Transparent"
+            Behavior="Ticker"
+            Content="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+            FontSize="18"
+            Speed="256" />
+
+        <TextBlock
+            Margin="0,16,0,0"
+            FontWeight="Bold"
+            Text="This Marquee contains hyperlinks and will pause while hovered." />
+        <labs:Marquee
+            x:Name="MarqueeControl"
+            AutoPlay="True"
+            Background="Transparent"
+            Behavior="Looping"
+            FontSize="18"
+            Speed="96">
+            <labs:Marquee.ContentTemplate>
+                <DataTemplate>
+                    <StackPanel Spacing="4">
+                        <RichTextBlock>
+                            <Paragraph>
+                                <Run Text="Lorem ipsum dolor sit amet, " />
+                                <Hyperlink>consectetur adipiscing elit</Hyperlink>
+                                <Run Text=", sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. " />
+                                <Hyperlink>Ut enim ad minim veniam</Hyperlink>
+                                <Run Text=", quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." />
+                            </Paragraph>
+                        </RichTextBlock>
+                    </StackPanel>
+                </DataTemplate>
+            </labs:Marquee.ContentTemplate>
+        </labs:Marquee>
+    </StackPanel>
+</UserControl>

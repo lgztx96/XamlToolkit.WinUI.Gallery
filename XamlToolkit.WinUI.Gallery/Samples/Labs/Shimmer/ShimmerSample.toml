@@ -1,0 +1,68 @@
+description = """
+The `Shimmer` control renders a shimmering loading placeholder. Overlay it on the space where content will
+appear and toggle its visibility against the loaded content (as the "Content loaded" option demonstrates).
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/Shimmer"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid
+    Width="96"
+    Height="96"
+    CornerRadius="96">
+    <Border x:Name="Picture" Visibility="{x:Bind HasLoaded, Mode=OneWay}">
+        <Border.Background>
+            <ImageBrush ImageSource="ms-appx:///Assets/Owl.jpg" />
+        </Border.Background>
+    </Border>
+    <labs:Shimmer Visibility="{x:Bind local:ShimmerExample.ReverseVisibility(Picture.Visibility), Mode=OneWay}" />
+</Grid>
+
+<Grid
+    Width="60"
+    Height="32"
+    HorizontalAlignment="Center">
+    <Button
+        x:Name="Install"
+        Content="Install"
+        Style="{StaticResource AccentButtonStyle}"
+        Visibility="{x:Bind HasLoaded, Mode=OneWay}" />
+    <labs:Shimmer Visibility="{x:Bind local:ShimmerExample.ReverseVisibility(Install.Visibility), Mode=OneWay}" />
+</Grid>
+"""
+
+csharp = """
+public static Visibility ReverseVisibility(Visibility vis) => vis switch
+{
+    Visibility.Collapsed => Visibility.Visible,
+    Visibility.Visible => Visibility.Collapsed,
+    _ => throw new System.NotImplementedException(),
+};
+"""
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [webhosthidden]
+    runtimeclass Shimmer : Microsoft.UI.Xaml.Controls.Control
+    {
+        Shimmer();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty DurationProperty{ get; };
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsActiveProperty{ get; };
+
+        Windows.Foundation.TimeSpan Duration;
+
+        Boolean IsActive;
+    }
+}
+"""

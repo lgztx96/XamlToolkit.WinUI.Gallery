@@ -1,0 +1,117 @@
+description = """
+A brush which modifies the color values of the brush's background in the application. It maps the color intensities of an image using a gamma function created using an amplitude, exponent, and offset you provide for each channel.
+
+This sample adjusts the red channel amplitude and the alpha offset.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Media"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Media"
+name = "XamlToolkit.WinUI.Media.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Border.Background>
+    <media:BackdropGammaTransferBrush AlphaOffset=".2" RedAmplitude="10" />
+</Border.Background>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Media
+{
+    [webhosthidden]
+    runtimeclass BackdropGammaTransferBrush : XamlCompositionEffectBrushBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BackdropGammaTransferBrush"/> class.
+        /// </summary>
+        BackdropGammaTransferBrush();
+
+        // Alpha channel
+        Double AlphaAmplitude;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AlphaAmplitudeProperty{ get; };
+
+        Boolean AlphaDisable;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AlphaDisableProperty{ get; };
+
+        Double AlphaExponent;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AlphaExponentProperty{ get; };
+
+        Double AlphaOffset;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty AlphaOffsetProperty{ get; };
+
+        // Red channel
+        Double RedAmplitude;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty RedAmplitudeProperty{ get; };
+
+        Boolean RedDisable;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty RedDisableProperty{ get; };
+
+        Double RedExponent;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty RedExponentProperty{ get; };
+
+        Double RedOffset;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty RedOffsetProperty{ get; };
+
+        // Green channel
+        Double GreenAmplitude;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty GreenAmplitudeProperty{ get; };
+
+        Boolean GreenDisable;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty GreenDisableProperty{ get; };
+
+        Double GreenExponent;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty GreenExponentProperty{ get; };
+
+        Double GreenOffset;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty GreenOffsetProperty{ get; };
+
+        // Blue channel
+        Double BlueAmplitude;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty BlueAmplitudeProperty{ get; };
+
+        Boolean BlueDisable;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty BlueDisableProperty{ get; };
+
+        Double BlueExponent;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty BlueExponentProperty{ get; };
+
+        Double BlueOffset;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty BlueOffsetProperty{ get; };
+    };
+}
+"""

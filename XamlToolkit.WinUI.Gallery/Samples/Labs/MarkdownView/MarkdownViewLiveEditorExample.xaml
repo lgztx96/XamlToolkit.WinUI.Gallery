@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Labs.MarkdownViewLiveEditorExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:md="using:XamlToolkit.WinUI.Markdown"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <StackPanel>
+        <TextBlock
+            Margin="0,0,0,12"
+            FontSize="16"
+            FontWeight="Bold"
+            Text="Try it live! Type in the text box below and see the markdown rendered in real-time:" />
+        <Grid Height="420">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <md:MarkdownView
+                x:Name="MarkdownView"
+                Grid.Column="0"
+                Margin="0,0,6,0"
+                Text="{x:Bind MarkdownTextBox.Text, Mode=OneWay}" />
+            <TextBox
+                x:Name="MarkdownTextBox"
+                Grid.Column="1"
+                Margin="6,0,0,0"
+                AcceptsReturn="True"
+                PlaceholderText="Type your markdown here..."
+                ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        </Grid>
+    </StackPanel>
+</UserControl>

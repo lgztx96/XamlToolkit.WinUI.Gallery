@@ -1,0 +1,130 @@
+description = """
+`CanvasView` is an `ItemsControl` that uses a `Canvas` for the layout of its items. It provides
+built-in support for presenting a collection of items bound to specific `Left`/`Top` coordinates
+and for dragging those items around the canvas.
+
+To enable dragging, set `ManipulationMode` on the item template and bind its `Canvas.Left` /
+`Canvas.Top` attached properties **two-way** to your data. The control lifts `Canvas.Left`,
+`Canvas.Top`, `Canvas.ZIndex` and `ManipulationMode` from each templated item onto its container,
+so dragging an item writes its new coordinates straight back to the bound object.
+
+Drag the rectangles below to move them — their coordinates update live.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.Labs.WinUI/CanvasView"
+
+[[packages]]
+namespace = "XamlToolkit.Labs.WinUI"
+name = "XamlToolkit.Labs.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<labs:CanvasView
+    MinHeight="400"
+    HorizontalAlignment="Stretch"
+    ItemsSource="{x:Bind Rectangles}">
+    <labs:CanvasView.ItemTemplate>
+        <DataTemplate x:DataType="local:ObservableRect">
+            <Border
+                Canvas.Left="{x:Bind Left, Mode=TwoWay}"
+                Canvas.Top="{x:Bind Top, Mode=TwoWay}"
+                Width="{x:Bind Width}"
+                Height="{x:Bind Height}"
+                Padding="4"
+                Background="{ThemeResource AccentFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="4"
+                ManipulationMode="TranslateX,TranslateY">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                    Style="{StaticResource BodyStrongTextBlockStyle}"
+                    Text="{x:Bind Label, Mode=OneWay}" />
+            </Border>
+        </DataTemplate>
+    </labs:CanvasView.ItemTemplate>
+</labs:CanvasView>
+"""
+
+csharp = """
+public List<ObservableRect> Rectangles { get; } =
+[
+    new(100, 50, 200, 50),
+    new(300, 150, 75, 75),
+    new(200, 250, 100, 100),
+];
+
+[Windows.UI.Xaml.Data.Bindable]
+public partial class ObservableRect : DependencyObject, INotifyPropertyChanged
+{
+    public ObservableRect(double left, double top, double width, double height)
+    {
+        Left = left;
+        Top = top;
+        Width = width;
+        Height = height;
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public double Left
+    {
+        get => (double)GetValue(LeftProperty);
+        set => SetValue(LeftProperty, value);
+    }
+
+    public static readonly DependencyProperty LeftProperty =
+        DependencyProperty.Register(nameof(Left), typeof(double), typeof(ObservableRect), new PropertyMetadata(0.0, OnPositionChanged));
+
+    public double Top
+    {
+        get => (double)GetValue(TopProperty);
+        set => SetValue(TopProperty, value);
+    }
+
+    public static readonly DependencyProperty TopProperty =
+        DependencyProperty.Register(nameof(Top), typeof(double), typeof(ObservableRect), new PropertyMetadata(0.0, OnPositionChanged));
+
+    public double Width
+    {
+        get => (double)GetValue(WidthProperty);
+        set => SetValue(WidthProperty, value);
+    }
+
+    public static readonly DependencyProperty WidthProperty =
+        DependencyProperty.Register(nameof(Width), typeof(double), typeof(ObservableRect), new PropertyMetadata(0.0));
+
+    public double Height
+    {
+        get => (double)GetValue(HeightProperty);
+        set => SetValue(HeightProperty, value);
+    }
+
+    public static readonly DependencyProperty HeightProperty =
+        DependencyProperty.Register(nameof(Height), typeof(double), typeof(ObservableRect), new PropertyMetadata(0.0));
+
+    public string Label => $"({Left:0}, {Top:0})";
+
+    private static void OnPositionChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is ObservableRect rect)
+        {
+            rect.PropertyChanged?.Invoke(rect, new PropertyChangedEventArgs(nameof(Label)));
+        }
+    }
+}
+"""
+
+idl = """
+namespace XamlToolkit.Labs.WinUI
+{
+    [default_interface]
+    runtimeclass CanvasView : Microsoft.UI.Xaml.Controls.ItemsControl
+    {
+        CanvasView();
+    }
+}
+"""

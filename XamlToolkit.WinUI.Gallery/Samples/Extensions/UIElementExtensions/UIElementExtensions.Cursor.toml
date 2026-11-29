@@ -1,0 +1,19 @@
+title = "Cursor"
+
+description = '''
+Change the mouse cursor over a `FrameworkElement`. Hover over the demo to see the `Hand` cursor.
+'''
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Extensions/Element"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<Border
+    ui:UIElementExtensions.Cursor="Hand"
+    Width="220" Height="120" Background="DeepSkyBlue" />
+'''

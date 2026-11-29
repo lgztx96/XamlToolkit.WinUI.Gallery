@@ -1,0 +1,43 @@
+title = "IsNullOrEmptyStateTrigger"
+
+description = """
+The `IsNullOrEmptyStateTrigger` activates when its `Value` is null, an empty string, or an empty collection.
+
+Clear the text box to reveal the "required" warning, or remove every item from the list to see the empty-list message.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Triggers"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<VisualState x:Name="TextBoxEmptyState">
+    <VisualState.StateTriggers>
+        <triggers:IsNullOrEmptyStateTrigger Value="{x:Bind OurTextBox.Text, Mode=OneWay}" />
+    </VisualState.StateTriggers>
+    <VisualState.Setters>
+        <Setter Target="OurTextBox.BorderBrush" Value="Red" />
+        <Setter Target="OurTextBoxError.Visibility" Value="Visible" />
+    </VisualState.Setters>
+</VisualState>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    [webhosthidden]
+    runtimeclass IsNullOrEmptyStateTrigger : Microsoft.UI.Xaml.StateTriggerBase
+    {
+        IsNullOrEmptyStateTrigger();
+
+        Object Value;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
+    }
+}
+"""

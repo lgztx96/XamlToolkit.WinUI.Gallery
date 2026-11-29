@@ -1,0 +1,37 @@
+title = "AutoSelectBehavior"
+
+description = """
+The `AutoSelectBehavior` automatically selects the entire content of its associated `TextBox` when it is loaded.
+
+The second `TextBox` below has the behavior attached, so its content is selected on load.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<StackPanel MaxWidth="480" Spacing="8">
+    <TextBox Text="My content is not selected when loaded" />
+    <TextBox Text="My content is selected when loaded">
+        <interactivity:Interaction.Behaviors>
+            <behaviors:AutoSelectBehavior />
+        </interactivity:Interaction.Behaviors>
+    </TextBox>
+</StackPanel>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Behaviors
+{
+    [webhosthidden]
+    runtimeclass AutoSelectBehavior : Microsoft.UI.Xaml.DependencyObject, [default] XamlToolkit.WinUI.Interactivity.IBehavior
+    {
+        AutoSelectBehavior();
+    }
+}
+"""

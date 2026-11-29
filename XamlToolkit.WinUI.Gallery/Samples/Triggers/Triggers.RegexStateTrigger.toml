@@ -1,0 +1,66 @@
+title = "RegexStateTrigger"
+
+description = """
+The `RegexStateTrigger` activates when its `Value` matches the configured regular expression `Expression`. `Options` controls flags such as `IgnoreCase`.
+
+Type a valid email address into the box to enable the submit button.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Triggers"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<VisualState x:Name="validEmail">
+    <VisualState.StateTriggers>
+        <!--  Note: Simple example RegEx; see the IsEmail string extension for official RFC 5322 support  -->
+        <triggers:RegexStateTrigger
+            Expression="^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$"
+            Options="IgnoreCase"
+            Value="{x:Bind emailTextBox.Text, Mode=OneWay}" />
+    </VisualState.StateTriggers>
+    <VisualState.Setters>
+        <Setter Target="emailStatus.Text" Value="This is a valid email" />
+        <Setter Target="emailStatus.Foreground" Value="{ThemeResource SystemFillColorSuccessBrush}" />
+        <Setter Target="submitButton.IsEnabled" Value="true" />
+    </VisualState.Setters>
+</VisualState>
+'''
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    enum RegexOptions
+    {
+        None,
+        IgnoreCase,
+        Multiline,
+        Optimize
+    };
+
+    [webhosthidden]
+    runtimeclass RegexStateTrigger : Microsoft.UI.Xaml.StateTriggerBase
+    {
+        RegexStateTrigger();
+
+        String Value;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ValueProperty{ get; };
+
+        String Expression;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty ExpressionProperty{ get; };
+
+        RegexOptions Options;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty OptionsProperty{ get; };
+    }
+}
+"""

@@ -1,0 +1,82 @@
+title = "TypeToObjectConverter"
+
+description = """
+Returns one object or another, depending on whether the type of the provided value matches the provided `Type`.
+
+Select the string item to turn the text green.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Converters"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Converters"
+name = "XamlToolkit.WinUI.Converters.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = '''
+<converters:TypeToObjectConverter
+    x:Key="TypeToObjectConverter"
+    FalseValue="Red"
+    TrueValue="Green"
+    Type="x:String" />
+
+<ComboBox x:Name="Selection" SelectedIndex="0">
+    <ComboBoxItem>
+        <x:Int32>64</x:Int32>
+    </ComboBoxItem>
+    <ComboBoxItem>
+        <x:Double>44.44</x:Double>
+    </ComboBoxItem>
+    <ComboBoxItem>I'm a String!</ComboBoxItem>
+</ComboBox>
+
+<TextBlock Foreground="{x:Bind ((ComboBoxItem)Selection.SelectedItem).Content, Mode=OneWay, Converter={StaticResource TypeToObjectConverter}}" Text="This text is Green when a string is selected" />
+'''
+
+idl = """
+namespace XamlToolkit.WinUI.Converters
+{
+    [webhosthidden]
+    runtimeclass TypeToObjectConverter : Microsoft.UI.Xaml.DependencyObject, Microsoft.UI.Xaml.Data.IValueConverter
+    {
+        TypeToObjectConverter();
+
+        /// <summary>
+        /// Gets or sets the value to be returned when the type of the provided value matches Type.
+        /// </summary>
+        Object TrueValue;
+
+        /// <summary>
+        /// Gets or sets the value to be returned when the type of the provided value does not match Type.
+        /// </summary>
+        Object FalseValue;
+
+        /// <summary>
+        /// Gets or sets the Type used to compare the type of the provided value.
+        /// </summary>
+        Windows.UI.Xaml.Interop.TypeName Type;
+
+        /// <summary>
+        /// Identifies the TrueValue property.
+        /// </summary>
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TrueValueProperty{ get; };
+
+        /// <summary>
+        /// Identifies the FalseValue property.
+        /// </summary>
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty FalseValueProperty{ get; };
+
+        /// <summary>
+        /// Identifies the Type property.
+        /// </summary>
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TypeProperty{ get; };
+    }
+}
+"""

@@ -1,0 +1,74 @@
+title = "ControlSizeTrigger"
+
+description = """
+The `ControlSizeTrigger` activates when the target element's size crosses the configured `MinWidth` / `MaxWidth` (or `MinHeight` / `MaxHeight`) thresholds.
+
+Drag the slider to resize the rectangle; the caption below it flips once the width reaches 400 px.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Triggers"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI"
+name = "XamlToolkit.WinUI.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<VisualStateGroup>
+    <VisualState>
+        <VisualState.StateTriggers>
+            <triggers:ControlSizeTrigger MinWidth="400"
+                                         MaxWidth="501"
+                                         TargetElement="{x:Bind ParentGrid}" />
+        </VisualState.StateTriggers>
+        <VisualState.Setters>
+            <Setter Target="ResizingText.Text" Value="more than 400" />
+        </VisualState.Setters>
+    </VisualState>
+</VisualStateGroup>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI
+{
+    [webhosthidden]
+    runtimeclass ControlSizeTrigger : Microsoft.UI.Xaml.StateTriggerBase
+    {
+        ControlSizeTrigger();
+
+        Boolean CanTrigger;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty CanTriggerProperty{ get; };
+
+        Double MaxWidth;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty MaxWidthProperty{ get; };
+
+        Double MinWidth;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty MinWidthProperty{ get; };
+
+        Double MaxHeight;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty MaxHeightProperty{ get; };
+
+        Double MinHeight;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty MinHeightProperty{ get; };
+
+        Microsoft.UI.Xaml.FrameworkElement TargetElement;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetElementProperty{ get; };
+
+        [noexcept]
+        Boolean IsActive{ get; };
+    }
+}
+"""

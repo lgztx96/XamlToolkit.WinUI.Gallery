@@ -1,0 +1,121 @@
+title = "ViewportBehavior"
+
+description = """
+The `ViewportBehavior` allows you to listen for an element entering or exiting a `ScrollViewer` viewport.
+
+Scroll the viewport below to see `IsInViewport` and `IsFullyInViewport` update live.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid RowSpacing="12">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <TextBlock
+        HorizontalAlignment="Center"
+        IsHitTestVisible="False"
+        Style="{ThemeResource CaptionTextBlockStyle}"
+        Text="Scroll to see the effect" />
+
+    <ScrollViewer
+        Grid.Row="1"
+        MaxWidth="480"
+        MaxHeight="480"
+        BorderBrush="{ThemeResource ControlStrongStrokeColorDefaultBrush}"
+        BorderThickness="1">
+        <Grid Height="2000">
+            <Border
+                Width="200"
+                Height="200"
+                Background="{ThemeResource AccentFillColorTertiaryBrush}">
+                <interactivity:Interaction.Behaviors>
+                    <behaviors:ViewportBehavior x:Name="ViewportBehavior" IsAlwaysOn="True" />
+                </interactivity:Interaction.Behaviors>
+
+                <Rectangle
+                    Width="100"
+                    Height="100"
+                    Fill="{ThemeResource AccentFillColorDefaultBrush}" />
+            </Border>
+        </Grid>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="2" HorizontalAlignment="Center">
+        <TextBlock>
+            <Run Text="IsFullyInViewport:" />
+            <Run FontWeight="SemiBold" Text="{x:Bind ViewportBehavior.IsFullyInViewport, Mode=OneWay}" />
+        </TextBlock>
+
+        <TextBlock>
+            <Run Text="IsInViewport:" />
+            <Run FontWeight="SemiBold" Text="{x:Bind ViewportBehavior.IsInViewport, Mode=OneWay}" />
+        </TextBlock>
+    </StackPanel>
+</Grid>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Behaviors
+{
+    [webhosthidden]
+    runtimeclass ViewportBehavior : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IBehavior
+    {
+        ViewportBehavior();
+
+        /// <summary>
+        /// Gets a value indicating whether associated element is in the ScrollViewer viewport
+        /// </summary>
+        Boolean IsInViewport;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsInViewportProperty { get; };
+
+        /// <summary>
+        /// Gets a value indicating whether associated element is fully in the ScrollViewer viewport
+        /// </summary>
+        Boolean IsFullyInViewport;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsFullyInViewportProperty { get; };
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this behavior will remain attached after the associated element enters the viewport.
+        /// </summary>
+        Boolean IsAlwaysOn;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty IsAlwaysOnProperty { get; };
+
+        /// <summary>
+        /// Associated element enter the ScrollViewer viewport event
+        /// </summary>
+        event Windows.Foundation.EventHandler<Object> EnteringViewport;
+
+        /// <summary>
+        /// Associated element exit the ScrollViewer viewport event
+        /// </summary>
+        event Windows.Foundation.EventHandler<Object> ExitingViewport;
+
+        /// <summary>
+        /// Associated element fully enter the ScrollViewer viewport event
+        /// </summary>
+        event Windows.Foundation.EventHandler<Object> EnteredViewport;
+
+        /// <summary>
+        /// Associated element fully exit the ScrollViewer viewport event
+        /// </summary>
+        event Windows.Foundation.EventHandler<Object> ExitedViewport;
+    }
+}
+"""

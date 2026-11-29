@@ -1,0 +1,64 @@
+title = "FocusBehavior: Lists"
+
+description = """
+Of the given targets, `FocusBehavior` sets the focus on the first control which accepts it.
+
+Empty lists do not receive focus, so here the non-empty `ListView` receives the focus.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Behaviors"
+name = "XamlToolkit.WinUI.Behaviors.Native"
+version = "0.9.0-alpha"
+
+[code]
+xaml = """
+<Grid>
+    <interactivity:Interaction.Behaviors>
+        <behaviors:FocusBehavior>
+            <behaviors:FocusTarget Control="{x:Bind EmptyList}" />
+            <behaviors:FocusTarget Control="{x:Bind NonEmptyList}" />
+        </behaviors:FocusBehavior>
+    </interactivity:Interaction.Behaviors>
+
+    <StackPanel>
+        <ListView x:Name="EmptyList" />
+        <ListView x:Name="NonEmptyList">
+            <ListView.Items>
+                <x:String>Item 1</x:String>
+                <x:String>Item 2</x:String>
+            </ListView.Items>
+        </ListView>
+    </StackPanel>
+</Grid>
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Behaviors
+{
+    [webhosthidden]
+    [contentproperty("Targets")]
+    runtimeclass FocusBehavior : Microsoft.UI.Xaml.DependencyObject, XamlToolkit.WinUI.Interactivity.IBehavior
+    {
+        FocusBehavior();
+
+        /// <summary>
+        /// Gets or sets the ordered list of controls which should receive the focus when the associated object is loaded.
+        /// </summary>
+        FocusTargetList Targets;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty TargetsProperty { get; };
+
+        /// <summary>
+        /// Gets or sets the timeout before the FocusBehavior stops trying to set the focus to a control with a higher priority.
+        /// </summary>
+        Windows.Foundation.TimeSpan FocusEngagementTimeout;
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty FocusEngagementTimeoutProperty { get; };
+    }
+}
+"""
