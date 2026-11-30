@@ -94,7 +94,7 @@
       "name": "entity.name.type"
     },
     "propertyAccessor": {
-      "name": "entity.name.function",
+      "name": "keyword.other.accessor",
       "match": "\\b(get|set)\\b"
     },
     "parameter": {
