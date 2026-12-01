@@ -25,7 +25,6 @@
 	<UseOptimizedPublish>false</UseOptimizedPublish>
 	<CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
 	<DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
-  
 </PropertyGroup>
 
   <ItemGroup>
