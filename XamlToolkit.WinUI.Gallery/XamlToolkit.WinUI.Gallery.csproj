@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-	<Sdk Name="PublishWithSatoriGC"
-	 Version="11.0.2-satori.45942668844.1" />
+
+  <Sdk Name="PublishWithSatoriGC" Version="11.0.2-satori.45942668844.1" />
+
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
