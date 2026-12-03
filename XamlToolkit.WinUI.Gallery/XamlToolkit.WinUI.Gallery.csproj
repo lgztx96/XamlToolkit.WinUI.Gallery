@@ -19,12 +19,22 @@
 	<WindowsPackageType>None</WindowsPackageType>
 	<SelfContained>true</SelfContained>
 	<PublishSingleFile>true</PublishSingleFile>
+	<!--
+	  The Windows SDK MSIX packaging targets auto-enable
+	  AutoIncludeCopyToPublishDirectoryItems for PublishSingleFile, which marks every
+	  default `None` item (including all .xaml sources) CopyToPublishDirectory=PreserveNewest.
+	  Keep it off: the WinUI XAML compiler already embeds the compiled .xbf resources into
+	  the app's PRI, and explicit Content/None items still declare their own copy metadata.
+	-->
+	<AutoIncludeCopyToPublishDirectoryItems>false</AutoIncludeCopyToPublishDirectoryItems>
 	<WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
 	<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 	<CsWinRTAotOptimizerEnabled>true</CsWinRTAotOptimizerEnabled>
 	<UseOptimizedPublish>false</UseOptimizedPublish>
 	<CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
 	<DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+	<!-- Only bundle en-US and zh-CN satellite resources to shrink the publish output. -->
+	<SatelliteResourceLanguages>en-US;zh-CN</SatelliteResourceLanguages>
 </PropertyGroup>
 
   <ItemGroup>
@@ -36,7 +46,7 @@
     <Content Include="Assets\StoreLogo.png" />
     <Content Include="Assets\Wide310x150Logo.scale-200.png" />
     <Content Include="Assets\Logo.png" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="Assets\Header.avif" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Header.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\checker.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\WestSeattleView.jpg" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Ding.mp3" CopyToOutputDirectory="PreserveNewest" />
@@ -124,4 +134,27 @@
     <PublishTrimmed Condition="'$(Configuration)' != 'Debug'">True</PublishTrimmed>
     <ApplicationIcon>Assets\Logo.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <!--
+    Strip files that are not needed at runtime from the publish output:
+    - amd64/ contains ETW diagnostic DLLs (KernelTraceControl.dll, msdia140.dll)
+      from the TraceEvent package that are only used for offline trace processing.
+    - Language directories (except en-us and zh-CN) contain .mui satellite
+      resources for Windows App SDK native DLLs.
+    - The per-library .pri files: their resources are merged into the app's own
+      .pri as embedded data during the resource build, so the copies next to the
+      native DLLs are redundant.
+    - .winmd files are compile-time metadata; keep only Microsoft.UI.Xaml.winmd,
+      which the XAML runtime type lookup uses.
+  -->
+  <Target Name="_CleanupPublishOutput" AfterTargets="Publish" Condition="'$(SkipPublishCleanup)' != 'true'">
+    <RemoveDir Directories="$(PublishDir)amd64" />
+    <ItemGroup>
+      <_LibraryPri Include="$(PublishDir)*.pri" Exclude="$(PublishDir)$(AssemblyName).pri" />
+      <_ExtraWinmd Include="$(PublishDir)*.winmd" Exclude="$(PublishDir)Microsoft.UI.Xaml.winmd" />
+    </ItemGroup>
+    <Delete Files="@(_LibraryPri);@(_ExtraWinmd)" />
+    <!-- Remove language directories except en-us and zh-CN using PowerShell -->
+    <Exec Command="powershell -Command &quot;Get-ChildItem -Path '$(PublishDir)' -Directory | Where-Object { $_.Name -match '^[a-zA-Z]+-[a-zA-Z-]+$' -and $_.Name -ne 'en-us' -and $_.Name -ne 'zh-CN' } | Remove-Item -Recurse -Force&quot;" />
+  </Target>
 </Project>
