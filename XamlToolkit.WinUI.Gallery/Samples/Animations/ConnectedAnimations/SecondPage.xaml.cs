@@ -12,7 +12,11 @@ public sealed partial class SecondPage : Page
     public SecondPage()
     {
         InitializeComponent();
-        Unloaded += static (s, _) => ((SecondPage)s).Bindings.StopTracking();
+        Unloaded += (s, _) =>
+        { 
+            ((SecondPage)s).Bindings.StopTracking();
+            listView.ItemClick -= ListView_ItemClick;
+        };
     }
 
     private void ListView_ItemClick(object sender, ItemClickEventArgs e)

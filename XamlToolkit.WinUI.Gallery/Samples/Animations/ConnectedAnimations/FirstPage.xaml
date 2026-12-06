@@ -19,6 +19,7 @@
             TextWrapping="Wrap" />
 
         <Border
+            x:Name="ConnectedBorder"
             Width="120"
             Height="120"
             HorizontalAlignment="Center"
