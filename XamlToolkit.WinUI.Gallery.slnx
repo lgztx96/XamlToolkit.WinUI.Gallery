@@ -6,6 +6,10 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="XamlToolkit.WinUI.Gallery.SourceGenerator/XamlToolkit.WinUI.Gallery.SourceGenerator.csproj" />
+  <Project Path="XamlToolkit.WinUI.Trace/XamlToolkit.WinUI.Trace.csproj">
+    <Platform Solution="*|ARM64" Project="ARM64" />
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
   <Project Path="XamlToolkit.WinUI.Gallery/XamlToolkit.WinUI.Gallery.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />

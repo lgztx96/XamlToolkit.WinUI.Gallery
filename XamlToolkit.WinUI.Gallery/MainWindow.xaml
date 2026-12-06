@@ -52,15 +52,15 @@
                         TextChanged="OnSearchBoxTextChanged"
                         TextMemberPath="Display" />
                     <Button
-                        x:Name="TraceButton"
+                        x:Name="GcButton"
                         Grid.Column="1"
                         Margin="0,0,5,0"
                         VerticalAlignment="Center"
-                        AutomationProperties.Name="Trace"
-                        Click="OnTraceButtonClick"
-                        Content="&#xE9D9;"
+                        AutomationProperties.Name="GC collect"
+                        Click="OnGcButtonClick"
+                        Content="&#xE74D;"
                         Style="{StaticResource NavigationBackButtonNormalStyle}"
-                        ToolTipService.ToolTip="Open the toolkit trace window (ETW object lifetimes from the toolkit's own provider; listening needs Administrator)" />
+                        ToolTipService.ToolTip="Force GC.Collect twice and wait for finalizers" />
                 </Grid>
             </TitleBar.Content>
         </TitleBar>

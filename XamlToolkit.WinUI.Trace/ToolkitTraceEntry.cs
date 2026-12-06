@@ -1,6 +1,6 @@
 using System;
 
-namespace XamlToolkit.WinUI.Gallery.Diagnostics;
+namespace XamlToolkit.WinUI.Trace.Diagnostics;
 
 /// <summary>
 /// One already-copied ETW event: the event name plus the payload that was snapshotted on the ETW
@@ -11,35 +11,23 @@ namespace XamlToolkit.WinUI.Gallery.Diagnostics;
 /// new fields (or an event this window has never heard of) never throws its way out of a handler.
 /// Note that TraceLogging uint64 values arrive as <see cref="long"/>.
 /// </summary>
-public sealed class ToolkitTraceEntry
+public sealed class ToolkitTraceEntry(DateTime timestamp, int processId, string name, string[] fieldNames, object?[] fieldValues)
 {
-    private readonly string[] _fieldNames;
-    private readonly object?[] _fieldValues;
+    public DateTime Timestamp { get; } = timestamp;
 
-    public ToolkitTraceEntry(DateTime timestamp, int processId, string name, string[] fieldNames, object?[] fieldValues)
-    {
-        Timestamp = timestamp;
-        ProcessId = processId;
-        Name = name;
-        _fieldNames = fieldNames;
-        _fieldValues = fieldValues;
-    }
+    public int ProcessId { get; } = processId;
 
-    public DateTime Timestamp { get; }
+    public string Name { get; } = name;
 
-    public int ProcessId { get; }
-
-    public string Name { get; }
-
-    public string[] FieldNames => _fieldNames;
+    public string[] FieldNames => fieldNames;
 
     public object? Value(string field)
     {
-        for (int i = 0; i < _fieldNames.Length; i++)
+        for (int i = 0; i < fieldNames.Length; i++)
         {
-            if (string.Equals(_fieldNames[i], field, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(fieldNames[i], field, StringComparison.OrdinalIgnoreCase))
             {
-                return i < _fieldValues.Length ? _fieldValues[i] : null;
+                return i < fieldValues.Length ? fieldValues[i] : null;
             }
         }
 

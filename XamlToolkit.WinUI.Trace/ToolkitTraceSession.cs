@@ -6,7 +6,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading;
 
-namespace XamlToolkit.WinUI.Gallery.Diagnostics;
+namespace XamlToolkit.WinUI.Trace.Diagnostics;
 
 /// <summary>How loudly a notice should be shown.</summary>
 public enum ToolkitTraceNoticeKind

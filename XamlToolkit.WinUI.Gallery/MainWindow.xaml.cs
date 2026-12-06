@@ -10,7 +10,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using WinRT;
-using XamlToolkit.WinUI.Gallery.Diagnostics;
 using XamlToolkit.WinUI.Gallery.Helpers;
 
 namespace XamlToolkit.WinUI.Gallery;
@@ -20,8 +19,6 @@ public sealed partial class MainWindow : Window
     private const string HomeTag = "__home__";
 
     private SampleInfo? _currentSample;
-
-    private ToolkitTraceWindow? _traceWindow;
 
     public MainWindow()
     {
@@ -344,15 +341,11 @@ public sealed partial class MainWindow : Window
         }
     }
 
-    private void OnTraceButtonClick(object sender, RoutedEventArgs e)
+    private void OnGcButtonClick(object sender, RoutedEventArgs e)
     {
-        if (_traceWindow is null)
-        {
-            _traceWindow = new ToolkitTraceWindow();
-            _traceWindow.Closed += (_, _) => _traceWindow = null;
-        }
-
-        _traceWindow.Activate();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+        GC.Collect();
     }
 }
 
