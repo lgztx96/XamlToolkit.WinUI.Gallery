@@ -29,8 +29,9 @@
             </Grid>
         </DataTemplate>
     </UserControl.Resources>
+
     <ScrollViewer Height="400">
-        <ItemsRepeater ItemTemplate="{StaticResource StaggeredTemplate}" ItemsSource="{x:Bind ColorsCollection, Mode=OneWay}">
+        <ItemsRepeater x:Name="StaggeredRepeater" ItemsSource="{x:Bind ColorsCollection, Mode=OneWay}">
             <ItemsRepeater.Layout>
                 <ctk:StaggeredLayout
                     ColumnSpacing="{x:Bind ColumnSpacing, Mode=OneWay}"

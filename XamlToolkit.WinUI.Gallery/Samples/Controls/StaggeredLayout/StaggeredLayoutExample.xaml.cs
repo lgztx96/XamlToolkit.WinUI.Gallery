@@ -1,7 +1,9 @@
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.ObjectModel;
 using Windows.UI;
+using WinRT;
 using XamlToolkit.WinUI.Controls;
 
 namespace XamlToolkit.WinUI.Gallery.Samples.Controls;
@@ -12,14 +14,24 @@ namespace XamlToolkit.WinUI.Gallery.Samples.Controls;
 [SampleChoiceOption("ItemsStretchProperty", "None", "Fill", Title = nameof(StaggeredLayout.ItemsStretch))]
 public sealed partial class StaggeredLayoutExample : UserControl
 {
-    public ObservableCollection<ColorItem> ColorsCollection { get; } = new();
+    public ObservableCollection<ColorItem> ColorsCollection { get; set; } = [];
 
+    [DynamicWindowsRuntimeCast(typeof(DataTemplate))]
     partial void InitializeSampleOptions()
     {
         InitializeComponent();
-        Unloaded += static (s, _) => ((StaggeredLayoutExample)s).Bindings.StopTracking();
+        StaggeredRepeater.ItemTemplate = (DataTemplate)Resources["StaggeredTemplate"];
 
-        var random = new Random();
+        Unloaded += static (s, _) =>
+        {
+            var example = (StaggeredLayoutExample)s;
+            example.StaggeredRepeater.ItemsSource = null;
+            example.ColorsCollection = [];
+            example.Bindings?.StopTracking();
+            example.Resources?.Clear();
+        };
+
+        var random = Random.Shared;
         for (int i = 0; i < 80; i++)
         {
             ColorsCollection.Add(new ColorItem
@@ -35,6 +47,6 @@ public sealed partial class StaggeredLayoutExample : UserControl
     {
         "None" => StaggeredLayoutItemsStretch.None,
         "Fill" => StaggeredLayoutItemsStretch.Fill,
-        _ => throw new System.NotImplementedException(),
+        _ => throw new NotImplementedException(),
     };
 }
