@@ -12,7 +12,13 @@ public sealed partial class MultiplePaletteSelectorExample : UserControl
     partial void InitializeSampleOptions()
     {
         InitializeComponent();
-        Unloaded += static (s, _) => ((MultiplePaletteSelectorExample)s).Bindings.StopTracking();
+        Unloaded += static (s, _) =>
+        {
+            var example = (MultiplePaletteSelectorExample)s;
+            example.SampledImage.ImageOpened -= example.SampledImage_ImageOpened;
+            example.PropertyChanged -= example.OnPropertyChanged;
+            example.Bindings.StopTracking();
+        };
         PropertyChanged += OnPropertyChanged;
     }
 

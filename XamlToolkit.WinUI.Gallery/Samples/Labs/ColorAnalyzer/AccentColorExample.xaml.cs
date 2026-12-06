@@ -12,7 +12,13 @@ public sealed partial class AccentColorExample : UserControl
     partial void InitializeSampleOptions()
     {
         InitializeComponent();
-        Unloaded += static (s, _) => ((AccentColorExample)s).Bindings.StopTracking();
+        Unloaded += static (s, _) =>
+        {
+            var example = (AccentColorExample)s;
+            example.SampledImage.ImageOpened -= example.SampledImage_ImageOpened;
+            example.PropertyChanged -= example.OnPropertyChanged;
+            example.Bindings.StopTracking();
+        };
         PropertyChanged += OnPropertyChanged;
     }
 

@@ -12,7 +12,13 @@ public sealed partial class ColorWeightExample : UserControl
     partial void InitializeSampleOptions()
     {
         InitializeComponent();
-        Unloaded += static (s, _) => ((ColorWeightExample)s).Bindings.StopTracking();
+        Unloaded += static (s, _) =>
+        {
+            var example = (ColorWeightExample)s;
+            example.SampledImage.ImageOpened -= example.SampledImage_ImageOpened;
+            example.PropertyChanged -= example.OnPropertyChanged;
+            example.Bindings.StopTracking();
+        };
         PropertyChanged += OnPropertyChanged;
     }
 

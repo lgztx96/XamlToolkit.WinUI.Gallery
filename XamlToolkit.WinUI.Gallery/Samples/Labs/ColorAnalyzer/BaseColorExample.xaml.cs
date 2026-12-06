@@ -12,7 +12,13 @@ public sealed partial class BaseColorExample : UserControl
     partial void InitializeSampleOptions()
     {
         InitializeComponent();
-        Unloaded += static (s, _) => ((BaseColorExample)s).Bindings.StopTracking();
+        Unloaded += static (s, _) =>
+        {
+            var example = (BaseColorExample)s;
+            example.SampledImage.ImageOpened -= example.SampledImage_ImageOpened;
+            example.PropertyChanged -= example.OnPropertyChanged;
+            example.Bindings.StopTracking();
+        };
         PropertyChanged += OnPropertyChanged;
     }
 
