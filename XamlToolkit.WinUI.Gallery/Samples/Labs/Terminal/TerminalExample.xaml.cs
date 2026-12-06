@@ -15,8 +15,11 @@ namespace XamlToolkit.WinUI.Gallery.Samples.Labs;
 /// </summary>
 public sealed partial class TerminalExample : UserControl
 {
-    private readonly TerminalSettings _settings = new();
+    private TerminalSettings _settings = new();
     private TermControl? _terminal;
+    private AppKeyBindings? _keyBindings;
+    private ControlInteractivity? _interactivity;
+    private ConptyConnection? _connection;
 
     public TerminalExample()
     {
@@ -52,11 +55,14 @@ public sealed partial class TerminalExample : UserControl
             guid: Guid.NewGuid(),
             profileGuid: Guid.NewGuid());
 
-        var connection = new ConptyConnection();
-        connection.Initialize(connectionSettings);
-        connection.ReparentWindow(hWnd);
+        _connection = new ConptyConnection();
+        _connection.Initialize(connectionSettings);
+        _connection.ReparentWindow(hWnd);
 
-        _terminal = new TermControl(_settings, _settings, connection)
+        _interactivity = new ControlInteractivity(_settings, _settings, _connection);
+        _interactivity.Closed += OnInteractivityClosed;
+
+        _terminal = new TermControl(_interactivity)
         {
             OwningHwnd = hWnd,
         };
@@ -64,20 +70,48 @@ public sealed partial class TerminalExample : UserControl
         // The control asks its host to do the clipboard work instead of doing it itself.
         _terminal.WriteToClipboard += OnWriteToClipboard;
         _terminal.PasteFromClipboard += OnPasteFromClipboard;
-        _terminal.OpenHyperlink += (_, args) =>
-            _ = Windows.System.Launcher.LaunchUriAsync(new Uri(args.Uri));
+        _terminal.OpenHyperlink += OnOpenHyperlink;
 
         // Without key bindings Ctrl+C / Ctrl+V would go straight to the shell.
-        _terminal.KeyBindings(new AppKeyBindings(_terminal));
+        _keyBindings = new AppKeyBindings(_terminal);
+        _terminal.KeyBindings(_keyBindings);
 
         TerminalHost.Children.Add(_terminal);
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
     {
-        _terminal?.Close();
-        _terminal = null;
+        if (_terminal is not null)
+        {
+            // The TermControl and the ConPTY connection both outlive a simple Close() if
+            // their event handlers still point back at this page. Detach everything so the
+            // page and the terminal session can be collected after navigation.
+            _terminal.WriteToClipboard -= OnWriteToClipboard;
+            _terminal.PasteFromClipboard -= OnPasteFromClipboard;
+            _terminal.OpenHyperlink -= OnOpenHyperlink;
+
+            // TermControl holds IKeyBindings strongly; AppKeyBindings holds TermControl.
+            // Drop the reverse edge first, otherwise Close() and _terminal = null still
+            // leave the TermControl <-> AppKeyBindings cycle alive.
+            _keyBindings?.Detach();
+            _terminal.Close();
+            _keyBindings = null;
+            _terminal = null;
+        }
+        _settings = null!;
+        _interactivity?.Closed -= OnInteractivityClosed;
+        _interactivity = null;
+
+        // TermControl.Close() owns closing the connection/core; dropping the fields lets
+        // the terminal session and render resources go away with the page.
+        _connection = null;
         TerminalHost.Children.Clear();
+    }
+
+    private void OnInteractivityClosed(object sender, object args)
+    {
+        _interactivity?.Closed -= OnInteractivityClosed;
+        _interactivity = null;
     }
 
     private void OnActualThemeChanged(FrameworkElement sender, object args)
@@ -108,6 +142,11 @@ public sealed partial class TerminalExample : UserControl
         }
 
         Clipboard.SetContent(dataPackage);
+    }
+
+    private static void OnOpenHyperlink(object sender, OpenHyperlinkEventArgs args)
+    {
+        _ = Windows.System.Launcher.LaunchUriAsync(new Uri(args.Uri));
     }
 
     private static async void OnPasteFromClipboard(object sender, PasteFromClipboardEventArgs args)
