@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using XamlToolkit.Labs.WinUI;
+using WrapPanelItemsStretch = XamlToolkit.Labs.WinUI.WrapPanelItemsStretch;
 
 namespace XamlToolkit.WinUI.Gallery.Samples.Labs;
 

@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml.Controls;
 using System;
 using XamlToolkit.WinUI.Controls;
+using WrapPanel = XamlToolkit.WinUI.Controls.WrapPanel;
 
 namespace XamlToolkit.WinUI.Gallery.Samples.Controls;
 

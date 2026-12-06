@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml.Controls;
 using System.Collections.Generic;
 using XamlToolkit.WinUI.Gallery.Controls;
+using XamlToolkit.WinUI.Gallery.Samples.Controls;
 
 namespace XamlToolkit.WinUI.Gallery;
 
