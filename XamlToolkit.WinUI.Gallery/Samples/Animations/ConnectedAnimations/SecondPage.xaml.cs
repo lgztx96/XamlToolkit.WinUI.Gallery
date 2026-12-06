@@ -1,5 +1,4 @@
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Navigation;
 using System.Collections.ObjectModel;
 
@@ -21,7 +20,7 @@ public sealed partial class SecondPage : Page
 
     private void ListView_ItemClick(object sender, ItemClickEventArgs e)
     {
-        Frame.Navigate(typeof(ThirdPage), e.ClickedItem, new SuppressNavigationTransitionInfo());
+        Frame.Navigate(typeof(ThirdPage), e.ClickedItem);
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)

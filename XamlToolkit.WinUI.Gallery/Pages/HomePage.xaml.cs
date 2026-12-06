@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,6 +27,9 @@ public sealed partial class HomePage : Page
             .ToList();
 
         InitializeComponent();
+
+        // Keep Home out of the page cache: it is rebuilt on each return from a sample.
+        NavigationCacheMode = NavigationCacheMode.Disabled;
     }
 
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]

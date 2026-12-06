@@ -3,7 +3,6 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using Microsoft.UI.Xaml.Media.Animation;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Navigation;
 using System;
@@ -23,6 +22,12 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+
+        // Keep only the page currently in the visual tree. A cached HomePage keeps its
+        // ItemsRepeater cards and their x:Bind objects (plus the native visual tree) alive,
+        // which hides whether a sample page actually leaked.
+        ContentFrame.CacheSize = 0;
+
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(AppTitleBar);
         AppWindow.TitleBar.PreferredHeightOption = TitleBarHeightOption.Tall;
@@ -138,7 +143,13 @@ public sealed partial class MainWindow : Window
     [DynamicWindowsRuntimeCast(typeof(NavigationViewItem))]
     public void NavigateHome()
     {
-        ContentFrame.Navigate(typeof(Pages.HomePage));
+        if (ContentFrame.CurrentSourcePageType != typeof(Pages.HomePage))
+        {
+            ContentFrame.Navigate(typeof(Pages.HomePage));
+        }
+
+        // Home is the root of the gallery; drop descriptors/transition state from old pages.
+        ContentFrame.BackStack.Clear();
         _currentSample = null;
 
         foreach (var item in NavView.MenuItems)
@@ -186,6 +197,7 @@ public sealed partial class MainWindow : Window
                 ContentFrame.Navigate(typeof(Pages.HomePage));
             }
 
+            ContentFrame.BackStack.Clear();
             _currentSample = null;
         }
     }
@@ -289,7 +301,7 @@ public sealed partial class MainWindow : Window
     {
         if (!ReferenceEquals(_currentSample, info))
         {
-            ContentFrame.Navigate(typeof(Page), info, new DrillInNavigationTransitionInfo());
+            ContentFrame.Navigate(typeof(Page), info);
             _currentSample = info;
         }
 
