@@ -1,6 +1,6 @@
 namespace XamlToolkit.WinUI.Gallery.Samples.Controls;
 
-[SamplePage("SwitchPresenter", "Layouts", "A ContentPresenter that acts like a switch statement for showing different UI based on a condition.", "XamlToolkit.WinUI.Controls", Order = 7, Icon = "ms-appx:///Assets/Icons/SwitchPresenter.svg")]
+[SamplePage("SwitchPresenter", "Layouts", "A ContentPresenter that acts like a switch statement for showing different UI based on a condition.", "XamlToolkit.WinUI.Controls", Order = 7, Icon = "ms-appx:///Assets/Icons/SwitchPresenter.png")]
 [SampleSource("https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Controls/SwitchPresenter")]
 [SamplePackage("XamlToolkit.WinUI.Controls", "XamlToolkit.WinUI.Controls.Native", "0.9.0-alpha")]
 [SampleDoc("Samples/Controls/SwitchPresenter/SwitchPresenter.md")]

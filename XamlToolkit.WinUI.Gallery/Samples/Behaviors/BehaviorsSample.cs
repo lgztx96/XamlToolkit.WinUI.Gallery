@@ -1,6 +1,6 @@
 namespace XamlToolkit.WinUI.Gallery.Samples.Behaviors;
 
-[SamplePage("Behaviors", "Behaviors", "A behavior is a class that attaches to a XAML control and invokes an Action when triggered.", "XamlToolkit.WinUI.Behaviors", Order = 1, Icon = "ms-appx:///Assets/Icons/Behaviors.svg")]
+[SamplePage("Behaviors", "Behaviors", "A behavior is a class that attaches to a XAML control and invokes an Action when triggered.", "XamlToolkit.WinUI.Behaviors", Order = 1, Icon = "ms-appx:///Assets/Icons/Behaviors.png")]
 [SampleSource("https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Behaviors")]
 [SamplePackage("XamlToolkit.WinUI.Behaviors", "XamlToolkit.WinUI.Behaviors.Native", "0.9.0-alpha")]
 [SampleDoc("Samples/Behaviors/Behaviors.md")]

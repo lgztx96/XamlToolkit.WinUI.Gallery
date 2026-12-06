@@ -68,12 +68,6 @@
                         Offset="4" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
-            <Style
-                x:Key="GridViewItemStyle"
-                BasedOn="{StaticResource DefaultGridViewItemStyle}"
-                TargetType="GridViewItem">
-                <Setter Property="Margin" Value="0,0,12,12" />
-            </Style>
         </ResourceDictionary>
 
     </Page.Resources>
@@ -136,69 +130,68 @@
         </StackPanel>
         <ScrollViewer
             Grid.Row="1"
+            Padding="36,0,36,24"
             CanContentRenderOutsideBounds="True"
+            Canvas.ZIndex="-1"
+            HorizontalScrollBarVisibility="Disabled"
             VerticalScrollBarVisibility="Auto">
-            <ItemsControl Canvas.ZIndex="-1" ItemsSource="{x:Bind Groups}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate x:DataType="models:SampleGroup">
-                        <StackPanel Margin="36,24,36,0" Spacing="12">
-                            <TextBlock Style="{ThemeResource BodyStrongTextBlockStyle}" Text="{x:Bind Title}" />
-                            <GridView
-                                IsItemClickEnabled="True"
-                                ItemClick="OnSampleCardClick"
-                                ItemContainerStyle="{StaticResource GridViewItemStyle}"
-                                ItemsSource="{x:Bind Items}"
-                                SelectionMode="None">
-                                <GridView.Resources>
-                                    <CornerRadius x:Key="GridViewItemCornerRadius">8</CornerRadius>
-                                </GridView.Resources>
-                                <GridView.ItemTemplate>
-                                    <DataTemplate x:DataType="models:SampleInfo">
-                                        <Grid
-                                            Width="300"
-                                            Height="96"
-                                            Padding="8"
-                                            HorizontalAlignment="Stretch"
-                                            Background="{ThemeResource ControlFillColorDefaultBrush}"
-                                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                                            BorderThickness="1"
-                                            ColumnSpacing="16"
-                                            CornerRadius="{StaticResource OverlayCornerRadius}">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <ImageIcon
-                                                Width="40"
-                                                Height="40"
-                                                VerticalAlignment="Center">
-                                                <ImageIcon.Source>
-                                                    <SvgImageSource UriSource="{x:Bind Icon}" />
-                                                </ImageIcon.Source>
-                                            </ImageIcon>
-                                            <StackPanel
-                                                Grid.Column="1"
-                                                VerticalAlignment="Center"
-                                                Spacing="4">
-                                                <TextBlock
-                                                    Style="{ThemeResource BodyStrongTextBlockStyle}"
-                                                    Text="{x:Bind Title}"
-                                                    TextTrimming="CharacterEllipsis" />
-                                                <TextBlock
-                                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                                    MaxLines="2"
-                                                    Style="{ThemeResource CaptionTextBlockStyle}"
-                                                    Text="{x:Bind Description}"
-                                                    TextTrimming="WordEllipsis" />
-                                            </StackPanel>
-                                        </Grid>
-                                    </DataTemplate>
-                                </GridView.ItemTemplate>
-                            </GridView>
-                        </StackPanel>
+            <ItemsRepeater ItemsSource="{x:Bind Samples}">
+                <ItemsRepeater.Layout>
+                    <UniformGridLayout
+                        ItemsStretch="None"
+                        MinColumnSpacing="12"
+                        MinItemHeight="96"
+                        MinItemWidth="300"
+                        MinRowSpacing="12" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="models:SampleInfo">
+                        <Button
+                            Width="300"
+                            Height="96"
+                            Padding="8"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Stretch"
+                            VerticalContentAlignment="Stretch"
+                            AutomationProperties.Name="{x:Bind Title}"
+                            Background="{ThemeResource ControlFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            Click="OnSampleCardClick"
+                            CornerRadius="{StaticResource OverlayCornerRadius}">
+                            <Grid ColumnSpacing="16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter
+                                    Width="40"
+                                    Height="40"
+                                    VerticalAlignment="Center"
+                                    HorizontalContentAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    Content="{x:Bind IconElement}" />
+                                <StackPanel
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Spacing="4">
+                                    <TextBlock
+                                        Style="{ThemeResource BodyStrongTextBlockStyle}"
+                                        Text="{x:Bind Title}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <TextBlock
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        MaxLines="2"
+                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                        Text="{x:Bind Description}"
+                                        TextTrimming="WordEllipsis" />
+                                </StackPanel>
+                            </Grid>
+                        </Button>
                     </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
         </ScrollViewer>
     </Grid>
 </Page>

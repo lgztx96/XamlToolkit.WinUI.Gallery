@@ -96,7 +96,7 @@
     <Content Include="Samples\**\*.md" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Grammars\midl3.tmGrammar.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Themes\github-light.json" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="Assets\Icons\*.svg" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Icons\*.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Owl.jpg" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\animated-login-screen.riv" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Owl2.jpg" CopyToOutputDirectory="PreserveNewest" />

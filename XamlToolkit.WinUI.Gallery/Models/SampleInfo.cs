@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml.Controls;
 using System;
+using XamlToolkit.WinUI.Gallery.Helpers;
 
 namespace XamlToolkit.WinUI.Gallery;
 
@@ -28,8 +29,19 @@ public sealed partial class SampleInfo(
 
     public int Order { get; set; } = order;
 
-    /// <summary>URI (e.g. <c>ms-appx:///Assets/Icons/Name.svg</c>) to the sample's home-page card icon.</summary>
+    /// <summary>
+    /// Icon for the sample's home-page card and navigation item. Accepts a raster image URI
+    /// (e.g. <c>ms-appx:///Assets/Icons/Name.png</c>, generated from the matching SVG source)
+    /// or a Segoe Fluent Icons glyph string such as <c>"\uE8F1"</c>. Glyphs use no image
+    /// resources and are the cheapest option.
+    /// </summary>
     public string Icon { get; set; } = icon;
+
+    /// <summary>
+    /// Icon element rendered by the home-page card. A fresh element is created for each
+    /// card, while the underlying SVG image source is shared by <see cref="SampleIconFactory"/>.
+    /// </summary>
+    public IconElement IconElement => SampleIconFactory.CreateIconElement(Icon);
 
     public Type PageType { get; set; } = pageType;
 
@@ -59,6 +71,11 @@ public sealed class SamplePageAttribute(
     /// <summary>Controls the sort order within a category (lower first).</summary>
     public int Order { get; set; }
 
-    /// <summary>URI (e.g. <c>ms-appx:///Assets/Icons/Name.svg</c>) to the sample's home-page card icon.</summary>
+    /// <summary>
+    /// Icon for the sample's home-page card and navigation item. Accepts a raster image URI
+    /// (e.g. <c>ms-appx:///Assets/Icons/Name.png</c>, generated from the matching SVG source)
+    /// or a Segoe Fluent Icons glyph string such as <c>"\uE8F1"</c>. Glyphs use no image
+    /// resources and are the cheapest option.
+    /// </summary>
     public string? Icon { get; set; }
 }

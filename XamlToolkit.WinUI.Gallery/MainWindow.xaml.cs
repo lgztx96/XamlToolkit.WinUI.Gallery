@@ -112,7 +112,7 @@ public sealed partial class MainWindow : Window
 
                 if (!string.IsNullOrEmpty(sample.Icon))
                 {
-                    navItem.Icon = CreateNavIcon(sample.Icon);
+                    navItem.Icon = SampleIconFactory.CreateIconElement(sample.Icon);
                 }
 
                 categoryItem.MenuItems.Add(navItem);
@@ -121,12 +121,6 @@ public sealed partial class MainWindow : Window
             NavView.MenuItems.Add(categoryItem);
         }
     }
-
-    // Only sample sub-items carry a bitmap icon; top-level entries stay on the glyph set.
-    private static ImageIcon CreateNavIcon(string uri) => new()
-    {
-        Source = new SvgImageSource(new Uri(uri))
-    };
 
     private static string GetCategoryGlyph(string category) => category switch
     {

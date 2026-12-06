@@ -1,6 +1,6 @@
 namespace XamlToolkit.WinUI.Gallery.Samples.Triggers;
 
-[SamplePage("Triggers", "Triggers", "State triggers that activate visual states based on conditions such as element size, value equality, null or empty, network state, regex matching and hand preference.", "XamlToolkit.WinUI", Order = 1, Icon = "ms-appx:///Assets/Icons/Triggers.svg")]
+[SamplePage("Triggers", "Triggers", "State triggers that activate visual states based on conditions such as element size, value equality, null or empty, network state, regex matching and hand preference.", "XamlToolkit.WinUI", Order = 1, Icon = "ms-appx:///Assets/Icons/Triggers.png")]
 [SampleSource("https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI/Triggers")]
 [SamplePackage("XamlToolkit.WinUI", "XamlToolkit.WinUI.Native", "0.9.0-alpha")]
 [SampleExample("Samples/Triggers/Triggers.ControlSizeTrigger.toml", typeof(ControlSizeTriggerExample))]

@@ -1,6 +1,6 @@
 namespace XamlToolkit.WinUI.Gallery.Samples.Converters;
 
-[SamplePage("Converters", "Converters", "Commonly used converters that modify data as it passes through the binding engine.", "XamlToolkit.WinUI.Converters", Order = 1, Icon = "ms-appx:///Assets/Icons/Converters.svg")]
+[SamplePage("Converters", "Converters", "Commonly used converters that modify data as it passes through the binding engine.", "XamlToolkit.WinUI.Converters", Order = 1, Icon = "ms-appx:///Assets/Icons/Converters.png")]
 [SampleSource("https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Converters")]
 [SamplePackage("XamlToolkit.WinUI.Converters", "XamlToolkit.WinUI.Converters.Native", "0.9.0-alpha")]
 [SampleExample("Samples/Converters/Converters.BoolNegationConverter.toml", typeof(BoolNegationConverterExample))]

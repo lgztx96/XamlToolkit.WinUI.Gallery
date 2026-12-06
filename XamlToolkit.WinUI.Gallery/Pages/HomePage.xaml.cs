@@ -3,33 +3,35 @@ using Microsoft.UI.Xaml.Controls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using WinRT;
 
 namespace XamlToolkit.WinUI.Gallery.Pages;
 
 public sealed partial class HomePage : Page
 {
-    public List<SampleGroup> Groups { get; }
+    /// <summary>
+    /// Flat, category-sorted list consumed by the page's ItemsRepeater. A single
+    /// virtualizing layout (the same pattern as the WinUI Gallery's AllControlsPage)
+    /// creates only the visible sample cards.
+    /// </summary>
+    public List<SampleInfo> Samples { get; }
 
     public HomePage()
     {
         // Populate the bindable data before InitializeComponent so x:Bind can pick it up.
-        Groups = SampleRegistry.Samples
-            .GroupBy(static s => s.Category, StringComparer.OrdinalIgnoreCase)
-            .OrderBy(static g => g.Key, StringComparer.OrdinalIgnoreCase)
-            .Select(static g => new SampleGroup(
-                g.Key,
-                 g
-                 .OrderBy(static s => s.Order)
-                 .ThenBy(static s => s.Title, StringComparer.OrdinalIgnoreCase)
-                 .ToList()))
+        Samples = SampleRegistry.Samples
+            .OrderBy(static s => s.Category, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(static s => s.Order)
+            .ThenBy(static s => s.Title, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
         InitializeComponent();
     }
 
-    private void OnSampleCardClick(object sender, ItemClickEventArgs e)
+    [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
+    private void OnSampleCardClick(object sender, RoutedEventArgs e)
     {
-        if (e.ClickedItem is SampleInfo info)
+        if (sender is FrameworkElement { DataContext: SampleInfo info })
         {
             App.MainWindow.NavigateToSample(info);
         }

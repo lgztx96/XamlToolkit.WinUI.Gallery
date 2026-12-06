@@ -1,6 +1,6 @@
 namespace XamlToolkit.WinUI.Gallery.Samples.Labs;
 
-[SamplePage("Terminal", "Labs", "Embeds Windows Terminal's TermControl in a WinUI 3 page — a real cmd.exe runs behind it through a ConPTY connection.", "Microsoft.Terminal.Control", Order = 15, Icon = "ms-appx:///Assets/Icons/Terminal.svg")]
+[SamplePage("Terminal", "Labs", "Embeds Windows Terminal's TermControl in a WinUI 3 page — a real cmd.exe runs behind it through a ConPTY connection.", "Microsoft.Terminal.Control", Order = 15, Icon = "ms-appx:///Assets/Icons/Terminal.png")]
 [SampleSource("https://github.com/lgztx96/XamlToolkit.WinUI.Terminal")]
 [SamplePackage("Microsoft.Terminal.Control", "XamlToolkit.WinUI.Terminal", "0.2.0-alpha")]
 [SampleExample("Samples/Labs/Terminal/Terminal.toml", typeof(TerminalExample))]
