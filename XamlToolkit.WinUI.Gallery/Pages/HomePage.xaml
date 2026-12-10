@@ -159,7 +159,8 @@
                             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                             BorderThickness="1"
                             Click="OnSampleCardClick"
-                            CornerRadius="{StaticResource OverlayCornerRadius}">
+                            CornerRadius="{StaticResource OverlayCornerRadius}"
+                            Tag="{x:Bind}">
                             <Grid ColumnSpacing="16">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto" />

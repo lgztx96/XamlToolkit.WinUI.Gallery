@@ -35,7 +35,7 @@ public sealed partial class HomePage : Page
     [DynamicWindowsRuntimeCast(typeof(FrameworkElement))]
     private void OnSampleCardClick(object sender, RoutedEventArgs e)
     {
-        if (sender is FrameworkElement { DataContext: SampleInfo info })
+        if (sender is FrameworkElement { Tag: SampleInfo info })
         {
             App.MainWindow.NavigateToSample(info);
         }
