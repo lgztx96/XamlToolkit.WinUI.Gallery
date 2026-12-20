@@ -35,6 +35,7 @@
 	<DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
 	<!-- Only bundle en-US and zh-CN satellite resources to shrink the publish output. -->
 	<SatelliteResourceLanguages>en-US;zh-CN</SatelliteResourceLanguages>
+	<XamlToolkitUseStaticLibraries>true</XamlToolkitUseStaticLibraries>
 </PropertyGroup>
 
   <ItemGroup>
@@ -68,22 +69,23 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.4.0" />
     <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2957" />
-    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
-    <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="2.7.0" />
-    <PackageReference Include="TextMateSharp" Version="2.0.5" />
-    <PackageReference Include="TextMateSharp.Grammars" Version="2.0.5" />
-    <PackageReference Include="Tomlyn" Version="2.11.1" />
-    <PackageReference Include="XamlToolkit.Labs.WinUI.Native" Version="0.9.0-alpha" />
-    <PackageReference Include="XamlToolkit.WinUI.Animations.Native" Version="0.9.0-alpha" />
-    <PackageReference Include="XamlToolkit.WinUI.Behaviors.Native" Version="0.9.0-alpha" />
-    <PackageReference Include="XamlToolkit.WinUI.Controls.Native" Version="0.9.0-alpha" />
-    <PackageReference Include="XamlToolkit.WinUI.Interactivity.Native" Version="0.9.0-alpha" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.InteractiveExperiences" Version="2.7.2" />
+    <PackageReference Include="TextMateSharp" Version="3.0.2" />
+    <PackageReference Include="TextMateSharp.Grammars" Version="3.0.2" />
+    <PackageReference Include="Tomlyn" Version="2.11.6" />
+    <PackageReference Include="XamlToolkit.Labs.WinUI.Native" Version="0.10.0-alpha" ExcludeAssets="native" />
+    <PackageReference Include="XamlToolkit.WinUI.Animations.Native" Version="0.10.0-alpha" ExcludeAssets="native" />
+    <PackageReference Include="XamlToolkit.WinUI.Behaviors.Native" Version="0.10.0-alpha" ExcludeAssets="native" />
+    <PackageReference Include="XamlToolkit.WinUI.Controls.Native" Version="0.10.0-alpha" ExcludeAssets="native" />
+    <PackageReference Include="XamlToolkit.WinUI.Interactivity.Native" Version="0.10.0-alpha" ExcludeAssets="native" />
     <PackageReference Include="XamlToolkit.WinUI.Markdown" Version="0.1.0-alpha" />
-    <PackageReference Include="XamlToolkit.WinUI.Media.Native" Version="0.9.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Media.Native" Version="0.10.0-alpha" ExcludeAssets="native" />
     <PackageReference Include="XamlToolkit.WinUI.Rive.Native" Version="0.3.0-alpha" />
-    <PackageReference Include="XamlToolkit.WinUI.Terminal" Version="0.2.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Terminal" Version="0.3.0-alpha" />
   </ItemGroup>
 
   <ItemGroup>
