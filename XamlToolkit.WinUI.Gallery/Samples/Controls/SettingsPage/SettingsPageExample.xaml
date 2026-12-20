@@ -91,7 +91,7 @@
                 <TextBlock
                     Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                     IsTextSelectionEnabled="True"
-                    Text="Version 0.9.0" />
+                    Text="Version 0.10.0" />
                 <ctk:SettingsExpander.Items>
                     <ctk:SettingsCard HorizontalContentAlignment="Left" ContentAlignment="Left">
                         <StackPanel Margin="-12,0,0,0" Orientation="Vertical">

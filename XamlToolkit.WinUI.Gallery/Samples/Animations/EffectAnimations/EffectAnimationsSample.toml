@@ -13,7 +13,7 @@ source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlTool
 [[packages]]
 namespace = "XamlToolkit.WinUI.Media.Animations"
 name = "XamlToolkit.WinUI.Media.Native"
-version = "0.9.0-alpha"
+version = "0.10.0-alpha"
 
 [code]
 xaml = """
