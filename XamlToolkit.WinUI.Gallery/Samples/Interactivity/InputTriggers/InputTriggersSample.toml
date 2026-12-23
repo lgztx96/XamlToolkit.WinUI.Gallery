@@ -1,0 +1,190 @@
+description = """
+Event-specific triggers subscribe directly to one event of the element they are attached to, so they work with Native AOT and trimming without event-name reflection. Move the pointer over the blue surface, drag the yellow surface, click or focus the button, press F5, or toggle the check box to see each trigger update the status text.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.10.0-alpha"
+
+[code]
+xaml = """
+<StackPanel MinHeight="180" Spacing="12">
+    <TextBlock
+        x:Name="PointerStatus"
+        FontWeight="SemiBold"
+        Text="Pointer: waiting..." />
+
+    <Border
+        Height="110"
+        Background="{StaticResource RoyalBlueBrush}"
+        BorderBrush="{StaticResource HighlightBrush}"
+        BorderThickness="4"
+        CornerRadius="4">
+        <TextBlock
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Foreground="{StaticResource PaleGreyBrush}"
+            IsHitTestVisible="False"
+            Text="Pointer / tap surface" />
+        <Interactivity:Interaction.Behaviors>
+            <Interactivity:PointerEnteredTriggerBehavior>
+                <Interactivity:ChangeDependencyPropertyAction
+                    TargetObject="{x:Bind PointerStatus}"
+                    Property="{x:Bind muxc:TextBlock.TextProperty}"
+                    Value="PointerEntered" />
+            </Interactivity:PointerEnteredTriggerBehavior>
+            <Interactivity:PointerExitedTriggerBehavior>
+                <Interactivity:ChangeDependencyPropertyAction
+                    TargetObject="{x:Bind PointerStatus}"
+                    Property="{x:Bind muxc:TextBlock.TextProperty}"
+                    Value="PointerExited" />
+            </Interactivity:PointerExitedTriggerBehavior>
+            <Interactivity:TappedTriggerBehavior>
+                <Interactivity:ChangeDependencyPropertyAction
+                    TargetObject="{x:Bind PointerStatus}"
+                    Property="{x:Bind muxc:TextBlock.TextProperty}"
+                    Value="Tapped" />
+            </Interactivity:TappedTriggerBehavior>
+        </Interactivity:Interaction.Behaviors>
+    </Border>
+
+    <StackPanel Orientation="Horizontal" Spacing="12">
+        <Button Content="Click / press F5">
+            <Button.KeyboardAccelerators>
+                <KeyboardAccelerator Key="F5">
+                    <Interactivity:Interaction.Behaviors>
+                        <Interactivity:KeyboardAcceleratorInvokedTriggerBehavior>
+                            <Interactivity:ChangeDependencyPropertyAction
+                                TargetObject="{x:Bind ButtonStatus}"
+                                Property="{x:Bind muxc:TextBlock.TextProperty}"
+                                Value="KeyboardAcceleratorInvoked (F5)" />
+                        </Interactivity:KeyboardAcceleratorInvokedTriggerBehavior>
+                    </Interactivity:Interaction.Behaviors>
+                </KeyboardAccelerator>
+            </Button.KeyboardAccelerators>
+            <Interactivity:Interaction.Behaviors>
+                <Interactivity:ClickTriggerBehavior>
+                    <Interactivity:ChangeDependencyPropertyAction
+                        TargetObject="{x:Bind ButtonStatus}"
+                        Property="{x:Bind muxc:TextBlock.TextProperty}"
+                        Value="Click" />
+                </Interactivity:ClickTriggerBehavior>
+            </Interactivity:Interaction.Behaviors>
+        </Button>
+
+        <TextBlock
+            x:Name="ButtonStatus"
+            VerticalAlignment="Center"
+            Text="Button: waiting..." />
+    </StackPanel>
+</StackPanel>
+"""
+
+csharp = """
+public sealed partial class InputTriggersExample : UserControl
+{
+    public InputTriggersExample()
+    {
+        InitializeComponent();
+        Unloaded += static (s, _) => ((InputTriggersExample)s).Bindings.StopTracking();
+    }
+}
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    [webhosthidden]
+    runtimeclass PointerEnteredTriggerBehavior : Trigger
+    { 
+        PointerEnteredTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass PointerExitedTriggerBehavior : Trigger 
+    { 
+        PointerExitedTriggerBehavior(); 
+    }
+
+    [webhosthidden]
+    runtimeclass PointerPressedTriggerBehavior : Trigger 
+    {
+        PointerPressedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass PointerMovedTriggerBehavior : Trigger 
+    { 
+        PointerMovedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass PointerCanceledTriggerBehavior : Trigger 
+    { 
+        PointerCanceledTriggerBehavior(); 
+    }
+
+    [webhosthidden]
+    runtimeclass PointerCaptureLostTriggerBehavior : Trigger 
+    { 
+        PointerCaptureLostTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass TappedTriggerBehavior : Trigger 
+    { 
+        TappedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass ManipulationStartedTriggerBehavior : Trigger 
+    { 
+        ManipulationStartedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass ManipulationCompletedTriggerBehavior : Trigger 
+    { 
+        ManipulationCompletedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass GotFocusTriggerBehavior : Trigger 
+    { 
+        GotFocusTriggerBehavior(); 
+    }
+
+    [webhosthidden]
+    runtimeclass LostFocusTriggerBehavior : Trigger 
+    { 
+        LostFocusTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass ClickTriggerBehavior : Trigger 
+    { 
+        ClickTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass CheckedTriggerBehavior : Trigger 
+    { 
+        CheckedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass UncheckedTriggerBehavior : Trigger 
+    { 
+        UncheckedTriggerBehavior(); 
+    }
+
+    [webhosthidden]
+    runtimeclass KeyboardAcceleratorInvokedTriggerBehavior : Trigger 
+    { 
+        KeyboardAcceleratorInvokedTriggerBehavior();
+    }
+}
+"""

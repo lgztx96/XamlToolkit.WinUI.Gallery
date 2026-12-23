@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="XamlToolkit.WinUI.Gallery.Samples.Interactivity.InputTriggersExample"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Interactivity="using:XamlToolkit.WinUI.Interactivity"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+    mc:Ignorable="d">
+    <StackPanel MinHeight="240" Spacing="12">
+        <TextBlock
+            x:Name="PointerStatus"
+            FontWeight="SemiBold"
+            Text="Pointer surface: waiting..." />
+        <Border
+            Height="110"
+            Background="{StaticResource RoyalBlueBrush}"
+            BorderBrush="{StaticResource HighlightBrush}"
+            BorderThickness="4"
+            CornerRadius="4">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{StaticResource PaleGreyBrush}"
+                IsHitTestVisible="False"
+                Text="Pointer / tap surface" />
+            <Interactivity:Interaction.Behaviors>
+                <Interactivity:PointerEnteredTriggerBehavior>
+                    <Interactivity:ChangeDependencyPropertyAction
+                        TargetObject="{x:Bind PointerStatus}"
+                        Property="{x:Bind muxc:TextBlock.TextProperty}"
+                        Value="PointerEntered" />
+                </Interactivity:PointerEnteredTriggerBehavior>
+                <Interactivity:PointerExitedTriggerBehavior>
+                    <Interactivity:ChangeDependencyPropertyAction
+                        TargetObject="{x:Bind PointerStatus}"
+                        Property="{x:Bind muxc:TextBlock.TextProperty}"
+                        Value="PointerExited" />
+                </Interactivity:PointerExitedTriggerBehavior>
+                <Interactivity:PointerPressedTriggerBehavior>
+                    <Interactivity:ChangeDependencyPropertyAction
+                        TargetObject="{x:Bind PointerStatus}"
+                        Property="{x:Bind muxc:TextBlock.TextProperty}"
+                        Value="PointerPressed" />
+                </Interactivity:PointerPressedTriggerBehavior>
+                <Interactivity:PointerMovedTriggerBehavior>
+                    <Interactivity:ChangeDependencyPropertyAction
+                        TargetObject="{x:Bind PointerStatus}"
+                        Property="{x:Bind muxc:TextBlock.TextProperty}"
+                        Value="PointerMoved" />
+                </Interactivity:PointerMovedTriggerBehavior>
+                <Interactivity:TappedTriggerBehavior>
+                    <Interactivity:ChangeDependencyPropertyAction
+                        TargetObject="{x:Bind PointerStatus}"
+                        Property="{x:Bind muxc:TextBlock.TextProperty}"
+                        Value="Tapped" />
+                </Interactivity:TappedTriggerBehavior>
+            </Interactivity:Interaction.Behaviors>
+        </Border>
+
+        <TextBlock
+            x:Name="ManipulationStatus"
+            FontWeight="SemiBold"
+            Text="Manipulation surface: waiting..." />
+
+        <Border
+            Height="90"
+            Background="{StaticResource PaleYellowBrush}"
+            BorderBrush="{StaticResource HighlightBrush}"
+            BorderThickness="2"
+            CornerRadius="4"
+            ManipulationMode="TranslateX,TranslateY">
+            <TextBlock
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Foreground="{StaticResource DarkGreyBrush}"
+                IsHitTestVisible="False"
+                Text="Drag / manipulation surface" />
+            <Interactivity:Interaction.Behaviors>
+                <Interactivity:ManipulationStartedTriggerBehavior>
+                    <Interactivity:ChangeDependencyPropertyAction
+                        TargetObject="{x:Bind ManipulationStatus}"
+                        Property="{x:Bind muxc:TextBlock.TextProperty}"
+                        Value="ManipulationStarted" />
+                </Interactivity:ManipulationStartedTriggerBehavior>
+                <Interactivity:ManipulationCompletedTriggerBehavior>
+                    <Interactivity:ChangeDependencyPropertyAction
+                        TargetObject="{x:Bind ManipulationStatus}"
+                        Property="{x:Bind muxc:TextBlock.TextProperty}"
+                        Value="ManipulationCompleted" />
+                </Interactivity:ManipulationCompletedTriggerBehavior>
+                <Interactivity:PointerCanceledTriggerBehavior>
+                    <Interactivity:ChangeDependencyPropertyAction
+                        TargetObject="{x:Bind ManipulationStatus}"
+                        Property="{x:Bind muxc:TextBlock.TextProperty}"
+                        Value="PointerCanceled" />
+                </Interactivity:PointerCanceledTriggerBehavior>
+                <Interactivity:PointerCaptureLostTriggerBehavior>
+                    <Interactivity:ChangeDependencyPropertyAction
+                        TargetObject="{x:Bind ManipulationStatus}"
+                        Property="{x:Bind muxc:TextBlock.TextProperty}"
+                        Value="PointerCaptureLost" />
+                </Interactivity:PointerCaptureLostTriggerBehavior>
+            </Interactivity:Interaction.Behaviors>
+        </Border>
+
+        <StackPanel Orientation="Horizontal" Spacing="12">
+            <Button Content="Click / focus / press F5">
+                <Button.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="F5">
+                        <Interactivity:Interaction.Behaviors>
+                            <Interactivity:KeyboardAcceleratorInvokedTriggerBehavior>
+                                <Interactivity:ChangeDependencyPropertyAction
+                                    TargetObject="{x:Bind ButtonStatus}"
+                                    Property="{x:Bind muxc:TextBlock.TextProperty}"
+                                    Value="KeyboardAcceleratorInvoked (F5)" />
+                            </Interactivity:KeyboardAcceleratorInvokedTriggerBehavior>
+                        </Interactivity:Interaction.Behaviors>
+                    </KeyboardAccelerator>
+                </Button.KeyboardAccelerators>
+                <Interactivity:Interaction.Behaviors>
+                    <Interactivity:ClickTriggerBehavior>
+                        <Interactivity:ChangeDependencyPropertyAction
+                            TargetObject="{x:Bind ButtonStatus}"
+                            Property="{x:Bind muxc:TextBlock.TextProperty}"
+                            Value="Click" />
+                    </Interactivity:ClickTriggerBehavior>
+                    <Interactivity:GotFocusTriggerBehavior>
+                        <Interactivity:ChangeDependencyPropertyAction
+                            TargetObject="{x:Bind ButtonStatus}"
+                            Property="{x:Bind muxc:TextBlock.TextProperty}"
+                            Value="GotFocus" />
+                    </Interactivity:GotFocusTriggerBehavior>
+                    <Interactivity:LostFocusTriggerBehavior>
+                        <Interactivity:ChangeDependencyPropertyAction
+                            TargetObject="{x:Bind ButtonStatus}"
+                            Property="{x:Bind muxc:TextBlock.TextProperty}"
+                            Value="LostFocus" />
+                    </Interactivity:LostFocusTriggerBehavior>
+                </Interactivity:Interaction.Behaviors>
+            </Button>
+            <TextBlock
+                x:Name="ButtonStatus"
+                VerticalAlignment="Center"
+                Text="Button: waiting..." />
+            <CheckBox
+                Padding="8,0,0,0"
+                VerticalAlignment="Center"
+                VerticalContentAlignment="Center"
+                Content="Checked / Unchecked">
+                <Interactivity:Interaction.Behaviors>
+                    <Interactivity:CheckedTriggerBehavior>
+                        <Interactivity:ChangeDependencyPropertyAction
+                            TargetObject="{x:Bind ToggleStatus}"
+                            Property="{x:Bind muxc:TextBlock.TextProperty}"
+                            Value="Checked" />
+                    </Interactivity:CheckedTriggerBehavior>
+                    <Interactivity:UncheckedTriggerBehavior>
+                        <Interactivity:ChangeDependencyPropertyAction
+                            TargetObject="{x:Bind ToggleStatus}"
+                            Property="{x:Bind muxc:TextBlock.TextProperty}"
+                            Value="Unchecked" />
+                    </Interactivity:UncheckedTriggerBehavior>
+                </Interactivity:Interaction.Behaviors>
+            </CheckBox>
+            <TextBlock
+                x:Name="ToggleStatus"
+                VerticalAlignment="Center"
+                Text="Toggle: waiting..." />
+        </StackPanel>
+    </StackPanel>
+</UserControl>
