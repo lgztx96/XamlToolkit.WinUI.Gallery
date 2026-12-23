@@ -90,6 +90,8 @@ public sealed partial class SampleHost : UserControl
     private static void OnMetadataSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         => ((SampleHost)d).LoadMetadata((string)e.NewValue);
 
+    private IReadOnlyDictionary<string, string>? _pendingCode;
+
     private void LoadMetadata(string? path)
     {
         if (string.IsNullOrEmpty(path))
@@ -98,8 +100,27 @@ public sealed partial class SampleHost : UserControl
         }
 
         var metadata = SampleMetadataLoader.Load(path);
+        var sections = metadata.Code?.ToSections() ?? new Dictionary<string, string>();
 
-        CodeViewer.SetCode(metadata.Code?.ToSections() ?? new Dictionary<string, string>());
+        // The code viewer stays empty until it is expanded so that pages with many examples
+        // don't allocate the highlighted text runs for code that is never shown.
+        if (SourcecodeExpander.IsExpanded)
+        {
+            CodeViewer.SetCode(sections);
+        }
+        else
+        {
+            _pendingCode = sections;
+        }
+    }
+
+    private void SourcecodeExpander_Expanding(Expander sender, ExpanderExpandingEventArgs args)
+    {
+        if (_pendingCode is not null)
+        {
+            CodeViewer.SetCode(_pendingCode);
+            _pendingCode = null;
+        }
     }
 
     private void ThemeBtn_OnClick(object sender, RoutedEventArgs e)

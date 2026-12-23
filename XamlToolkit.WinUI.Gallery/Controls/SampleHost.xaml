@@ -140,14 +140,14 @@
                 HorizontalContentAlignment="Stretch"
                 BorderBrush="Transparent"
                 BorderThickness="0,1,0,0"
-                CornerRadius="0,0,8,8">
+                CornerRadius="0,0,8,8"
+                Expanding="SourcecodeExpander_Expanding">
                 <Expander.Resources>
                     <x:Double x:Key="ExpanderChevronButtonSize">0</x:Double>
                     <Thickness x:Key="ExpanderHeaderBorderThickness">0,0,0,0</Thickness>
                 </Expander.Resources>
                 <Grid
                     x:Name="CodeViewerHost"
-                    x:Load="{x:Bind SourcecodeExpander.IsExpanded, Mode=OneWay}"
                     BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
                     BorderThickness="0,1,0,0">
                     <controls:SampleCodeViewer x:Name="CodeViewer" MinHeight="220" />
