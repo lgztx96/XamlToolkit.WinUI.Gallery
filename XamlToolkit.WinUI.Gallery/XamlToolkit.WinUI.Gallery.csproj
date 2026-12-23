@@ -86,7 +86,7 @@
     <PackageReference Include="XamlToolkit.WinUI.Behaviors.Native" Version="0.10.0-alpha" ExcludeAssets="$(XamlToolkitNativeExcludeAssets)" />
     <PackageReference Include="XamlToolkit.WinUI.Controls.Native" Version="0.10.0-alpha" ExcludeAssets="$(XamlToolkitNativeExcludeAssets)" />
     <PackageReference Include="XamlToolkit.WinUI.Interactivity.Native" Version="0.10.0-alpha" ExcludeAssets="$(XamlToolkitNativeExcludeAssets)" />
-    <PackageReference Include="XamlToolkit.WinUI.Markdown" Version="0.1.0-alpha" />
+    <PackageReference Include="XamlToolkit.WinUI.Markdown" Version="0.2.0-alpha" />
     <PackageReference Include="XamlToolkit.WinUI.Media.Native" Version="0.10.0-alpha" ExcludeAssets="$(XamlToolkitNativeExcludeAssets)" />
     <PackageReference Include="XamlToolkit.WinUI.Rive.Native" Version="0.3.0-alpha" />
     <PackageReference Include="XamlToolkit.WinUI.Terminal" Version="0.3.0-alpha" />
