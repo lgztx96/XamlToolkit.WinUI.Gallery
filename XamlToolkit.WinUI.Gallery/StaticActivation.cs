@@ -1,3 +1,4 @@
+#if XAMLTOOLKIT_STATIC_LIBS
 using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -127,3 +128,4 @@ internal static unsafe partial class StaticActivation
     [UnmanagedCallConv(CallConvs = [typeof(CallConvStdcall)])]
     private static partial IntPtr xamltoolkit_labs_winui_get_activation_factory(char* name, nuint length);
 }
+#endif
