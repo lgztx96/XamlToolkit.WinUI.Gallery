@@ -1,0 +1,245 @@
+description = """
+Event-specific triggers for lifecycle, size, image, selection, item and suggestion events. Toggle the switch to load or unload the panel, move the width slider, watch the images load or fail, change the selection, click or invoke an item, and type a fruit in the AutoSuggestBox.
+"""
+
+source = "https://github.com/lgztx96/CommunityToolkit.WinUI/tree/master/XamlToolkit.WinUI.Interactivity"
+
+[[packages]]
+namespace = "XamlToolkit.WinUI.Interactivity"
+name = "XamlToolkit.WinUI.Interactivity.Native"
+version = "0.10.0-alpha"
+
+[code]
+xaml = """
+<StackPanel Padding="4" Spacing="16">
+    <Border
+        Padding="16"
+        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="8">
+        <StackPanel Spacing="16">
+            <StackPanel Spacing="4">
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="Lifecycle Triggers" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="Loaded, Unloaded and SizeChanged events." />
+            </StackPanel>
+
+            <ToggleSwitch
+                x:Name="PanelSwitch"
+                IsOn="True"
+                OffContent="Panel unloaded"
+                OnContent="Panel loaded" />
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Panel width" />
+                <Slider
+                    x:Name="PanelWidthSlider"
+                    Minimum="80"
+                    Maximum="300"
+                    Value="160"
+                    VerticalAlignment="Center" />
+            </StackPanel>
+
+            <Border
+                x:Name="LifecyclePanel"
+                Width="{x:Bind PanelWidthSlider.Value, Mode=OneWay}"
+                Height="48"
+                HorizontalAlignment="Left"
+                Background="{StaticResource RoyalBlueBrush}"
+                CornerRadius="6"
+                x:Load="{x:Bind PanelSwitch.IsOn, Mode=OneWay}">
+                <TextBlock
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="{StaticResource PaleGreyBrush}"
+                    Text="Lifecycle Panel" />
+                <Interactivity:Interaction.Behaviors>
+                    <Interactivity:LoadedTriggerBehavior>
+                        <Interactivity:ChangeDependencyPropertyAction
+                            TargetObject="{x:Bind LifecycleStatus}"
+                            Property="{x:Bind muxc:TextBlock.TextProperty}"
+                            Value="Loaded" />
+                    </Interactivity:LoadedTriggerBehavior>
+                    <Interactivity:UnloadedTriggerBehavior>
+                        <Interactivity:ChangeDependencyPropertyAction
+                            TargetObject="{x:Bind LifecycleStatus}"
+                            Property="{x:Bind muxc:TextBlock.TextProperty}"
+                            Value="Unloaded" />
+                    </Interactivity:UnloadedTriggerBehavior>
+                </Interactivity:Interaction.Behaviors>
+            </Border>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Lifecycle" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                <TextBlock x:Name="LifecycleStatus" FontWeight="SemiBold" Text="Waiting..." />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+
+    <Border
+        Padding="16"
+        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+        BorderThickness="1"
+        CornerRadius="8">
+        <StackPanel Spacing="16">
+            <StackPanel Spacing="4">
+                <TextBlock FontSize="16" FontWeight="SemiBold" Text="Image Triggers" />
+                <TextBlock
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    Text="ImageOpened and ImageFailed events." />
+            </StackPanel>
+
+            <Image
+                Width="120"
+                Height="80"
+                HorizontalAlignment="Left"
+                Source="ms-appx:///Assets/Bloom.jpg"
+                Stretch="UniformToFill">
+                <Interactivity:Interaction.Behaviors>
+                    <Interactivity:ImageOpenedTriggerBehavior>
+                        <Interactivity:ChangeDependencyPropertyAction
+                            TargetObject="{x:Bind ImageOpenedStatus}"
+                            Property="{x:Bind muxc:TextBlock.TextProperty}"
+                            Value="ImageOpened" />
+                    </Interactivity:ImageOpenedTriggerBehavior>
+                </Interactivity:Interaction.Behaviors>
+            </Image>
+
+            <TextBlock x:Name="ImageOpenedStatus" Text="Waiting..." />
+        </StackPanel>
+    </Border>
+</StackPanel>
+"""
+
+csharp = """
+public sealed partial class ControlTriggersExample : UserControl
+{
+    private static readonly string[] Fruits = ["Apple", "Apricot", "Banana", "Blueberry", "Cherry"];
+
+    public ControlTriggersExample()
+    {
+        ItemClickCommand = new RelayCommand<string>(item => ItemClickStatus.Text = $"ItemClick: {item}");
+        ItemInvokedCommand = new RelayCommand<SampleDataType>(item => ItemInvokedStatus.Text = $"ItemInvoked: {item?.Text}");
+        SuggestionChosenCommand = new RelayCommand<string>(item => SuggestionStatus.Text = $"SuggestionChosen: {item}");
+
+        InitializeComponent();
+        Unloaded += ControlTriggersExample_Unloaded;
+    }
+
+    public string[] ClickItems { get; } = ["Item 1", "Item 2", "Item 3"];
+
+    public SampleDataType[] InvokedItems { get; } =
+    [
+        new() { Text = "One" },
+        new() { Text = "Two" },
+        new() { Text = "Three" },
+    ];
+
+    public ICommand ItemClickCommand { get; }
+
+    public ICommand ItemInvokedCommand { get; }
+
+    public ICommand SuggestionChosenCommand { get; }
+
+    private void SuggestionBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
+    {
+        if (args.Reason != AutoSuggestionBoxTextChangeReason.UserInput)
+        {
+            return;
+        }
+
+        string query = sender.Text.Trim();
+        sender.ItemsSource = query.Length == 0
+            ? Fruits
+            : Fruits.Where(fruit => fruit.StartsWith(query, StringComparison.OrdinalIgnoreCase)).ToList();
+    }
+
+    private void ControlTriggersExample_Unloaded(object sender, RoutedEventArgs e)
+    {
+        Bindings.StopTracking();
+    }
+}
+"""
+
+idl = """
+namespace XamlToolkit.WinUI.Interactivity
+{
+    [webhosthidden]
+    runtimeclass LoadedTriggerBehavior : Trigger 
+    { 
+        LoadedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass UnloadedTriggerBehavior : Trigger 
+    { 
+        UnloadedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass SizeChangedTriggerBehavior : Trigger 
+    { 
+        SizeChangedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass ImageOpenedTriggerBehavior : Trigger 
+    { 
+        ImageOpenedTriggerBehavior(); 
+    }
+
+    [webhosthidden]
+    runtimeclass ImageFailedTriggerBehavior : Trigger 
+    { 
+        ImageFailedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass SelectionChangedTriggerBehavior : Trigger 
+    {
+        SelectionChangedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass QuerySubmittedTriggerBehavior : Trigger 
+    { 
+        QuerySubmittedTriggerBehavior();
+    }
+
+    [webhosthidden]
+    runtimeclass ItemClickTriggerBehavior : Trigger
+    {
+        ItemClickTriggerBehavior();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty UseClickedItemProperty{ get; };
+
+        Boolean UseClickedItem;
+    }
+
+    [webhosthidden]
+    runtimeclass ItemInvokedTriggerBehavior : Trigger
+    {
+        ItemInvokedTriggerBehavior();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty UseInvokedItemProperty{ get; };
+
+        Boolean UseInvokedItem;
+    }
+
+    [webhosthidden]
+    runtimeclass SuggestionChosenTriggerBehavior : Trigger
+    {
+        SuggestionChosenTriggerBehavior();
+
+        [noexcept]
+        static Microsoft.UI.Xaml.DependencyProperty UseSelectedItemProperty{ get; };
+
+        Boolean UseSelectedItem;
+    }
+}
+"""
